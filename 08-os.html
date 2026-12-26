@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MulightOS — Interactive GitHub Desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --glass: rgba(20, 23, 31, 0.78);
+      --glass-strong: rgba(16, 18, 25, 0.9);
+      --border: rgba(255, 255, 255, 0.16);
+      --ink: #f5f7fa;
+      --muted: #a1a8b8;
+      --accent: #38bdf8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.42), transparent 44%),
+        radial-gradient(circle at 82% 24%, rgba(245, 158, 11, 0.25), transparent 42%),
+        radial-gradient(circle at 60% 85%, rgba(16, 185, 129, 0.22), transparent 45%),
+        linear-gradient(145deg, #0b1020 0%, #111827 52%, #090b10 100%);
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    /* Top OS Menu Bar */
+    .menubar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      padding: 0 18px;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10, 12, 18, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+    }
+    .menu-left, .menu-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .menu-brand { font-weight: 700; letter-spacing: -0.02em; }
+    .menu-btn {
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .menu-link {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Desktop canvas */
+    .desktop {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      padding-top: 36px;
+    }
+
+    /* Desktop Shortcut Icons (Right-side classic Mac style) */
+    .desk-icons {
+      position: absolute;
+      top: 56px;
+      right: 24px;
+      display: grid;
+      gap: 16px;
+      z-index: 5;
+    }
+    .desk-icon {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      width: 88px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .desk-icon:hover { background: rgba(255, 255, 255, 0.12); }
+    .icon-glyph {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+    }
+    .icon-name {
+      font-size: 12px;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      line-height: 1.25;
+    }
+
+    /* Draggable Window */
+    .os-window {
+      position: absolute;
+      border-radius: 16px;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 300px;
+      max-width: calc(100vw - 24px);
+      max-height: calc(100dvh - 135px);
+      transition: opacity 160ms ease, transform 180ms var(--ease);
+    }
+    .os-window.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95) translateY(16px);
+    }
+    .win-bar {
+      height: 40px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: grab;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .win-bar:active { cursor: grabbing; }
+    .traffic {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .traffic button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .dot-close { background: #ff5f57; }
+    .dot-min { background: #febc2e; }
+    .dot-max { background: #28c840; }
+    .win-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      pointer-events: none;
+    }
+    .win-body {
+      flex: 1;
+      overflow: auto;
+    }
+
+    /* Finder App Layout */
+    .finder-layout {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      height: 470px;
+    }
+    .finder-side {
+      padding: 14px 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .finder-side button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .finder-side button:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .finder-side button[aria-selected="true"] {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .finder-content {
+      padding: 16px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+    .finder-card {
+      appearance: none;
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 150ms var(--ease), background-color 150ms ease, border-color 150ms ease;
+    }
+    .finder-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.085);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .fc-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .fc-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .fc-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #c2c8d6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Project Inspector Window */
+    .inspector-body {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .inspector-hero {
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .inspector-hero h2 { margin: 6px 0 0; font-size: 22px; letter-spacing: -0.02em; }
+    .inspector-body p { margin: 0; font-size: 14px; line-height: 1.65; color: #d1d6e2; }
+    .inspector-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .os-cta {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #090b10;
+      background: #ffffff;
+      transition: transform 140ms var(--ease);
+    }
+    .os-cta:hover { transform: translateY(-1px); }
+    .os-cta-ghost {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Terminal Window */
+    .term-body {
+      padding: 14px 16px;
+      background: rgba(8, 10, 14, 0.92);
+      height: 290px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #d1fae5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .term-log { white-space: pre-wrap; margin: 0; }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .term-input-row input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* About Window */
+    .about-body {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      text-align: center;
+    }
+    .about-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Bottom Dock */
+    .dock {
+      position: fixed;
+      left: 20px;
+      bottom: 16px;
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 20px;
+      background: rgba(20, 23, 31, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .dock-item {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 9px 13px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: transform 180ms var(--ease), background-color 140ms ease;
+    }
+    .dock-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .dock-item.is-open::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+    }
+
+    @media (max-width: 820px) {
+      .desk-icons { display: none; }
+      .os-window { left: 12px !important; width: calc(100vw - 24px) !important; }
+      .finder-layout { grid-template-columns: 1fr; height: 420px; }
+      .finder-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .dock { bottom: 68px; left: 12px; right: 12px; justify-content: center; overflow-x: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .os-window, .finder-card, .dock-item, .os-cta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="menubar">
+    <div class="menu-left">
+      <span class="menu-brand">MulightOS</span>
+      <button type="button" class="menu-btn" data-open="win-finder" id="mb-finder">作品库</button>
+      <button type="button" class="menu-btn" data-open="win-terminal" id="mb-term">终端</button>
+      <button type="button" class="menu-btn" data-open="win-about" id="mb-about">关于</button>
+    </div>
+    <div class="menu-right">
+      <a class="menu-link" href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X / @Mulgiht ↗</a>
+      <a class="menu-link" href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <span class="mono" id="os-clock">00:00</span>
+    </div>
+  </header>
+
+  <main class="desktop" id="desktop">
+    <!-- Desktop Shortcuts -->
+    <div class="desk-icons" id="desk-icons"></div>
+
+    <!-- Window 1: Projects Finder -->
+    <section class="os-window" id="win-finder" style="left: 36px; top: 62px; width: 760px; z-index: 20;">
+      <div class="win-bar" data-drag="win-finder">
+        <div class="traffic">
+          <button type="button" class="dot-close" data-close="win-finder" aria-label="Close"></button>
+          <button type="button" class="dot-min" data-close="win-finder" aria-label="Minimize"></button>
+          <button type="button" class="dot-max" aria-label="Expand"></button>
+        </div>
+        <span class="win-title" id="finder-title">Mulight 作品库 — Finder</span>
+        <span class="mono" style="font-size:12px; color: var(--muted)" id="finder-count">19</span>
+      </div>
+      <div class="finder-layout">
+        <aside class="finder-side" id="finder-side"></aside>
+        <div class="finder-content" id="finder-content"></div>
+      </div>
+    </section>
+
+    <!-- Window 2: Project Inspector -->
+    <section class="os-window" id="win-inspector" style="left: min(690px, calc(100vw - 434px)); top: 108px; width: 410px; z-index: 30;">
+      <div class="win-bar" data-drag="win-inspector">
+        <div class="traffic">
+          <button type="button" class="dot-close" data-close="win-inspector" aria-label="Close"></button>
+          <button type="button" class="dot-min" data-close="win-inspector" aria-label="Minimize"></button>
+          <button type="button" class="dot-max" aria-label="Expand"></button>
+        </div>
+        <span class="win-title mono" id="insp-wintitle">ai-puppet-studio.app</span>
+        <span style="width:36px;"></span>
+      </div>
+      <div class="win-body inspector-body" id="inspector-body"></div>
+    </section>
+
+    <!-- Window 3: Interactive Terminal -->
+    <section class="os-window is-hidden" id="win-terminal" style="left: 160px; top: 150px; width: 540px; z-index: 25;">
+      <div class="win-bar" data-drag="win-terminal">
+        <div class="traffic">
+          <button type="button" class="dot-close" data-close="win-terminal" aria-label="Close"></button>
+          <button type="button" class="dot-min" data-close="win-terminal" aria-label="Minimize"></button>
+          <button type="button" class="dot-max" aria-label="Expand"></button>
+        </div>
+        <span class="win-title mono">mulight@github:~ — zsh</span>
+        <span style="width:36px;"></span>
+      </div>
+      <div class="term-body mono" id="term-body">
+        <pre class="term-log" id="term-log"></pre>
+        <form class="term-input-row" id="term-form">
+          <span style="color:#34d399;">$</span>
+          <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="help / ls / featured / open puppet" />
+        </form>
+      </div>
+    </section>
+
+    <!-- Window 4: About Mulight -->
+    <section class="os-window is-hidden" id="win-about" style="left: 420px; top: 130px; width: 340px; z-index: 24;">
+      <div class="win-bar" data-drag="win-about">
+        <div class="traffic">
+          <button type="button" class="dot-close" data-close="win-about" aria-label="Close"></button>
+          <button type="button" class="dot-min" data-close="win-about" aria-label="Minimize"></button>
+          <button type="button" class="dot-max" aria-label="Expand"></button>
+        </div>
+        <span class="win-title" id="about-wintitle">关于 Mulight</span>
+        <span style="width:36px;"></span>
+      </div>
+      <div class="about-body" id="about-body"></div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Application dock" id="dock"></nav>
+
+  <script type="module">
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
+    import { mountSwitcher } from './shared/switcher.js';
+
+    mountSwitcher('08');
+
+    let activeCat = 'all';
+    let selectedProject = PROJECTS[1]; // ai-puppet-studio
+    let topZ = 40;
+
+    function focusWin(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-hidden');
+      topZ += 1;
+      el.style.zIndex = String(topZ);
+      updateDockState();
+    }
+
+    function closeWin(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('is-hidden');
+      updateDockState();
+    }
+
+    function updateDockState() {
+      document.querySelectorAll('.dock-item[data-open]').forEach(btn => {
+        const win = document.getElementById(btn.dataset.open);
+        btn.classList.toggle('is-open', win && !win.classList.contains('is-hidden'));
+      });
+    }
+
+    // Draggable windows
+    document.querySelectorAll('.os-window').forEach(win => {
+      win.addEventListener('mousedown', () => {
+        topZ += 1;
+        win.style.zIndex = String(topZ);
+      });
+    });
+
+    document.querySelectorAll('[data-drag]').forEach(bar => {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      const win = document.getElementById(bar.dataset.drag);
+      bar.addEventListener('mousedown', e => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        sx = e.clientX; sy = e.clientY;
+        ox = win.offsetLeft; oy = win.offsetTop;
+        topZ += 1; win.style.zIndex = String(topZ);
+      });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const nx = Math.max(8, Math.min(window.innerWidth - 120, ox + (e.clientX - sx)));
+        const ny = Math.max(40, Math.min(window.innerHeight - 90, oy + (e.clientY - sy)));
+        win.style.left = nx + 'px';
+        win.style.top = ny + 'px';
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeWin(btn.dataset.close));
+    });
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => focusWin(btn.dataset.open));
+    });
+
+    function renderInspector() {
+      const lang = getLang();
+      const p = selectedProject;
+      document.getElementById('insp-wintitle').textContent = `${p.name}.app`;
+      document.getElementById('inspector-body').innerHTML = `
+        <div class="inspector-hero" style="background: radial-gradient(circle at 85% 15%, ${p.accent}44, transparent 60%), rgba(255,255,255,0.04);">
+          <div class="mono" style="font-size:12px; color:${p.accent};">${p.code} · ${p.kind[lang]} · ★ ${p.stars}</div>
+          <h2>${p.title[lang]}</h2>
+        </div>
+        <p>${p.desc[lang]}</p>
+        <div class="mono" style="font-size:12px; color: var(--muted);">
+          ${p.lang} · ${p.updated} · github.com/HeyMulight/${p.name}
+        </div>
+        <div class="inspector-actions">
+          ${p.demoUrl ? `<a class="os-cta" href="${p.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
+          <a class="${p.demoUrl ? 'os-cta-ghost' : 'os-cta'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看源码 ↗' : 'GitHub Repo ↗'}</a>
+        </div>
+      `;
+    }
+
+    function render() {
+      const lang = getLang();
+      const totals = getTotals();
+      const list = activeCat === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === activeCat);
+
+      document.getElementById('mb-finder').textContent = lang === 'zh' ? '作品库' : 'Finder';
+      document.getElementById('mb-term').textContent = lang === 'zh' ? '终端' : 'Terminal';
+      document.getElementById('mb-about').textContent = lang === 'zh' ? '关于' : 'About';
+      document.getElementById('finder-title').textContent = lang === 'zh' ? 'Mulight 作品库 — Finder' : 'Mulight Works — Finder';
+      document.getElementById('finder-count').textContent = `${list.length} / ${totals.count}`;
+      document.getElementById('about-wintitle').textContent = lang === 'zh' ? '关于 Mulight' : 'About Mulight';
+
+      // Desktop Icons
+      const shortcuts = [
+        { label: lang === 'zh' ? 'AI 人偶工坊' : 'AI Puppet', bg: '#0284c7', code: '2D', proj: PROJECTS[1] },
+        { label: lang === 'zh' ? '未来城市 3D' : 'City Forge', bg: '#059669', code: '3D', proj: PROJECTS[2] },
+        { label: lang === 'zh' ? '50 音效库' : '50 SFX', bg: '#ea580c', code: 'FX', proj: PROJECTS[3] },
+        { label: lang === 'zh' ? '冥界无尽录' : 'Hades Game', bg: '#e11d48', code: 'GM', proj: PROJECTS[5] }
+      ];
+      document.getElementById('desk-icons').innerHTML = shortcuts.map((s, idx) => `
+        <button type="button" class="desk-icon" data-shortcut="${idx}">
+          <span class="icon-glyph mono" style="background:${s.bg};">${s.code}</span>
+          <span class="icon-name">${s.label}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-shortcut]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedProject = shortcuts[Number(btn.dataset.shortcut)].proj;
+          renderInspector();
+          focusWin('win-inspector');
+        });
+      });
+
+      // Finder Sidebar
+      document.getElementById('finder-side').innerHTML = CATEGORIES.map(c => {
+        const cnt = c.id === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.category === c.id).length;
+        return `<button type="button" data-cat="${c.id}" aria-selected="${activeCat === c.id}"><span>${c[lang]}</span><span class="mono" style="opacity:0.65;font-size:12px;">${cnt}</span></button>`;
+      }).join('');
+      document.querySelectorAll('#finder-side button').forEach(btn => {
+        btn.addEventListener('click', () => { activeCat = btn.dataset.cat; render(); });
+      });
+
+      // Finder Grid
+      document.getElementById('finder-content').innerHTML = list.map(p => `
+        <button type="button" class="finder-card" data-pid="${p.id}">
+          <div class="fc-top mono">
+            <span><span class="fc-dot" style="background:${p.accent}"></span>${p.lang}</span>
+            <span>${p.stars > 0 ? '★' + p.stars : (p.demoUrl ? 'LIVE' : p.updated)}</span>
+          </div>
+          <div class="fc-title">${p.title[lang]}</div>
+          <div class="fc-desc">${p.desc[lang]}</div>
+        </button>
+      `).join('');
+      document.querySelectorAll('.finder-card').forEach(card => {
+        card.addEventListener('click', () => {
+          selectedProject = PROJECTS.find(p => p.id === card.dataset.pid) || PROJECTS[0];
+          renderInspector();
+          focusWin('win-inspector');
+        });
+      });
+
+      // About Body
+      document.getElementById('about-body').innerHTML = `
+        <img class="about-avatar" src="${PROFILE.avatar}" alt="Mulight" />
+        <div>
+          <strong style="font-size:18px;">${PROFILE.name} · ${PROFILE.zhName}</strong>
+          <div style="font-size:13px; color: var(--muted); margin-top:4px;">${PROFILE.shortRole[lang]}</div>
+        </div>
+        <div class="mono" style="font-size:12px; color:#d1d6e2;">${totals.count} Projects · ★ ${totals.stars} · ${totals.demos} Live Demos</div>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <a class="os-cta" href="${PROFILE.xUrl}" target="_blank" rel="noreferrer">X ${PROFILE.xHandle} ↗</a>
+          <a class="os-cta-ghost" href="${PROFILE.githubUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      `;
+
+      // Dock
+      document.getElementById('dock').innerHTML = `
+        <button type="button" class="dock-item" data-open="win-finder">${lang === 'zh' ? '作品库' : 'Finder'}</button>
+        <button type="button" class="dock-item" data-open="win-inspector">${lang === 'zh' ? '详情预览' : 'Inspector'}</button>
+        <button type="button" class="dock-item" data-open="win-terminal">${lang === 'zh' ? '终端' : 'Terminal'}</button>
+        <button type="button" class="dock-item" data-open="win-about">${lang === 'zh' ? '关于我' : 'About'}</button>
+      `;
+      document.querySelectorAll('#dock [data-open]').forEach(btn => {
+        btn.addEventListener('click', () => focusWin(btn.dataset.open));
+      });
+
+      renderInspector();
+      updateDockState();
+    }
+
+    // Mini Terminal Logic
+    const termLog = document.getElementById('term-log');
+    termLog.textContent = 'MulightOS zsh v2.6 — type "help", "ls", "featured", or "open puppet"\n';
+    document.getElementById('term-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('term-input');
+      const raw = input.value.trim();
+      input.value = '';
+      if (!raw) return;
+      const [cmd, ...rest] = raw.toLowerCase().split(/\s+/);
+      let out = '';
+      if (cmd === 'help') {
+        out = 'Commands: ls | featured | open <keyword> | whoami | clear';
+      } else if (cmd === 'clear') {
+        termLog.textContent = '';
+        return;
+      } else if (cmd === 'whoami') {
+        out = `${PROFILE.name} (@${PROFILE.login}) — ${PROFILE.tagline[getLang()]}`;
+      } else if (cmd === 'ls' || cmd === 'featured') {
+        const subset = cmd === 'featured' ? PROJECTS.filter(p => p.featured) : PROJECTS;
+        out = subset.map(p => `${p.code}  ${p.name.padEnd(28, ' ')} ★${p.stars}${p.demoUrl ? '  [LIVE]' : ''}`).join('\n');
+      } else if (cmd === 'open') {
+        const key = rest.join(' ');
+        const hit = PROJECTS.find(p => p.name.toLowerCase().includes(key) || p.title.zh.toLowerCase().includes(key));
+        if (hit) {
+          selectedProject = hit;
+          renderInspector();
+          focusWin('win-inspector');
+          out = `Opened ${hit.name}.app in Inspector.`;
+        } else {
+          out = `Not found: "${key}". Try "ls" first.`;
+        }
+      } else {
+        out = `Unknown command: ${cmd}. Type "help".`;
+      }
+      termLog.textContent += `\n$ ${raw}\n${out}\n`;
+      document.getElementById('term-body').scrollTop = 99999;
+    });
+
+    function tickClock() {
+      const d = new Date();
+      document.getElementById('os-clock').textContent =
+        String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    window.addEventListener('mulight:langchange', render);
+    render();
+    syncLiveStars(render);
+  </script>
+</body>
+</html>
