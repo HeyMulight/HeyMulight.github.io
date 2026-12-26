@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulight — ML-26 Hardware Workstation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #d9d6ce;
+      --chassis: #e8e5de;
+      --chassis-dark: #cbc7bd;
+      --ink: #1a1b1e;
+      --muted: #5a5954;
+      --oled: #101215;
+      --oled-line: rgba(255, 255, 255, 0.12);
+      --orange: #e64815;
+      --orange-deep: #ad3109;
+      --key-light: #f6f4ef;
+      --key-dark: #23252a;
+      --border: rgba(26, 27, 30, 0.14);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    /* Top bar */
+    .topbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px rgba(230, 72, 21, 0.55);
+    }
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .topbar-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 160ms ease;
+    }
+    .topbar-links a:hover { color: var(--ink); }
+
+    /* Main hardware deck */
+    .shell {
+      max-width: 1240px;
+      margin: 12px auto 110px;
+      padding: 0 24px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .workstation {
+      background: linear-gradient(180deg, #edeae3 0%, var(--chassis) 55%, #dedad1 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 28px 60px -28px rgba(20, 18, 14, 0.32),
+        0 2px 0 rgba(255, 255, 255, 0.85) inset,
+        0 -3px 0 rgba(0, 0, 0, 0.08) inset;
+      padding: 28px;
+      display: grid;
+      gap: 24px;
+    }
+
+    /* Hardware header row: model label + speaker grille + sound toggle */
+    .hw-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hw-title-group h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    .hw-title-group p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .hw-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .speaker-grille {
+      display: grid;
+      grid-template-columns: repeat(9, 4px);
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.04);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .speaker-grille span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(26, 27, 30, 0.34);
+    }
+
+    .rocker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--key-light);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #bfbba9, 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+    .rocker:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #bfbba9;
+    }
+    .rocker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+      transition: background-color 160ms ease;
+    }
+    .rocker[aria-pressed="true"] .rocker-dot {
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(230, 72, 21, 0.7);
+    }
+
+    /* Upper deck: OLED screen + rotary encoders */
+    .upper-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .oled {
+      background: var(--oled);
+      color: #f4f4f5;
+      border-radius: 18px;
+      padding: 24px 26px;
+      border: 2px solid #26282e;
+      box-shadow:
+        inset 0 4px 18px rgba(0, 0, 0, 0.85),
+        0 2px 0 rgba(255, 255, 255, 0.65);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      min-height: 270px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .oled-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #a1a1aa;
+      border-bottom: 1px solid var(--oled-line);
+      padding-bottom: 12px;
+    }
+    .oled-code { color: var(--orange); font-weight: 600; }
+
+    .oled-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 20px;
+      align-items: center;
+    }
+    .oled-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+    .oled-desc {
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #d4d4d8;
+      max-width: 54ch;
+    }
+
+    .oled-scope {
+      width: 160px;
+      height: 112px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--oled-line);
+      display: block;
+    }
+
+    .oled-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--oled-line);
+    }
+    .oled-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+    .oled-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-oled-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 140ms var(--ease), filter 140ms ease;
+    }
+    .btn-oled-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-oled-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 140ms ease;
+    }
+    .btn-oled-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Right Encoder Bay */
+    .encoder-bay {
+      background: #dad6cc;
+      border-radius: 18px;
+      border: 1px solid rgba(26, 27, 30, 0.1);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
+      padding: 20px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 18px;
+    }
+    .knobs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      justify-items: center;
+    }
+    .knob-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .knob {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: radial-gradient(circle at 32% 28%, #ffffff, #cbc7bd 72%, #b7b3a8 100%);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16), inset 0 1px 1px #ffffff;
+      position: relative;
+      cursor: pointer;
+      transition: transform 220ms var(--ease);
+    }
+    .knob::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      width: 4px;
+      height: 18px;
+      border-radius: 99px;
+      transform: translateX(-50%);
+      background: var(--orange);
+    }
+    .knob.dark-knob {
+      background: radial-gradient(circle at 32% 28%, #40444d, #23252a 70%, #15161a 100%);
+    }
+    .knob.dark-knob::after { background: #ffffff; }
+    .knob-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .transport {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .t-btn {
+      padding: 10px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--key-light);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #b8b4a8;
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+    .t-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8b4a8; }
+
+    /* Category Segmented Selector */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #cfcbc0;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .segmented button[aria-selected="true"] {
+      background: var(--key-light);
+      color: var(--ink);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .search-box {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--key-light);
+      color: var(--ink);
+      font-size: 13px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--orange); }
+
+    /* Tactile Key Matrix */
+    .key-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .pad-key {
+      appearance: none;
+      text-align: left;
+      border: 1px solid rgba(26, 27, 30, 0.14);
+      border-radius: 14px;
+      padding: 14px 15px 15px;
+      background: var(--key-light);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow:
+        0 4px 0 #b8b4a8,
+        0 8px 16px -10px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 90ms ease, box-shadow 90ms ease, border-color 140ms ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 104px;
+    }
+    .pad-key:hover { border-color: rgba(26, 27, 30, 0.35); }
+    .pad-key:active,
+    .pad-key.is-selected {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #b8b4a8, inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+    .pad-key.is-featured {
+      background: var(--key-dark);
+      color: #f4f4f5;
+      border-color: #111215;
+      box-shadow: 0 4px 0 #090a0c, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .pad-key.is-featured.is-selected {
+      box-shadow: 0 1px 0 #090a0c, inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .pad-key.is-hero-key {
+      background: var(--orange);
+      color: #ffffff;
+      border-color: var(--orange-deep);
+      box-shadow: 0 4px 0 var(--orange-deep), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .pad-key.is-hero-key.is-selected {
+      box-shadow: 0 1px 0 var(--orange-deep);
+    }
+
+    .pad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.78;
+    }
+    .pad-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.22;
+    }
+    .pad-key.is-selected .pad-led {
+      background: var(--orange);
+      opacity: 1;
+      box-shadow: 0 0 8px var(--orange);
+    }
+    .pad-key.is-hero-key.is-selected .pad-led {
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+    .pad-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 8px 0 4px;
+      line-height: 1.25;
+    }
+    .pad-sub {
+      font-size: 12px;
+      opacity: 0.72;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Quick Manual Index below console */
+    .manual {
+      background: #f2efe9;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+    }
+    .manual h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .manual-list {
+      display: grid;
+      border-top: 1px solid var(--border);
+    }
+    .manual-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1.3fr) minmax(0, 2fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .manual-row a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .manual-row a:hover { color: var(--orange); }
+    .manual-desc {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .manual-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .upper-deck { grid-template-columns: 1fr; }
+      .oled-main { grid-template-columns: 1fr; }
+      .oled-scope { width: 100%; height: 76px; }
+      .manual-row { grid-template-columns: 1fr auto; }
+      .manual-row .mono-col, .manual-row .manual-desc { display: none; }
+    }
+    @media (max-width: 560px) {
+      .workstation { padding: 18px; border-radius: 20px; }
+      .speaker-grille { display: none; }
+      .key-matrix { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .knob, .pad-key, .rocker, .t-btn, .btn-oled-primary { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">
+      <span class="brand-led" aria-hidden="true"></span>
+      <span>Mulight · ML-26</span>
+    </a>
+    <nav class="topbar-links">
+      <a href="#pads" id="nav-pads">作品键区</a>
+      <a href="#manual" id="nav-manual">完整清单</a>
+      <a href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X / @Mulgiht ↗</a>
+      <a href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="workstation" aria-label="Hardware project workstation">
+      <div class="hw-header">
+        <div class="hw-title-group">
+          <h1 id="hero-title">Mulight 作品合成工作台</h1>
+          <p id="hero-sub"></p>
+        </div>
+        <div class="hw-controls-right">
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <button type="button" class="rocker" id="sound-toggle" aria-pressed="true">
+            <span class="rocker-dot" aria-hidden="true"></span>
+            <span id="sound-label">合成音效：开</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="upper-deck">
+        <div class="oled">
+          <div class="oled-top mono">
+            <span class="oled-code" id="oled-code">ML-01</span>
+            <span id="oled-kind">AI SKILL</span>
+            <span id="oled-stats">19 WORKS</span>
+          </div>
+          <div class="oled-main">
+            <div>
+              <h2 class="oled-title" id="oled-title"></h2>
+              <p class="oled-desc" id="oled-desc"></p>
+            </div>
+            <canvas class="oled-scope" id="scope" width="320" height="224" aria-hidden="true"></canvas>
+          </div>
+          <div class="oled-foot">
+            <div class="oled-meta mono" id="oled-meta"></div>
+            <div class="oled-actions" id="oled-actions"></div>
+          </div>
+        </div>
+
+        <aside class="encoder-bay" aria-label="Rotary controls">
+          <div class="knobs">
+            <div class="knob-wrap">
+              <button type="button" class="knob" id="knob-select" aria-label="Next project"></button>
+              <span class="knob-label mono" id="knob-select-label">选曲 / TRACK</span>
+            </div>
+            <div class="knob-wrap">
+              <button type="button" class="knob dark-knob" id="knob-tone" aria-label="Change synth waveform"></button>
+              <span class="knob-label mono" id="knob-tone-label">音色 / TRI</span>
+            </div>
+          </div>
+          <div class="transport">
+            <button type="button" class="t-btn mono" id="btn-prev">← PREV</button>
+            <button type="button" class="t-btn mono" id="btn-next">NEXT →</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="filter-strip" id="pads">
+        <div class="segmented" role="tablist" id="cat-tabs"></div>
+        <input type="search" class="search-box" id="search-input" placeholder="筛选仓库名或关键词…" />
+      </div>
+
+      <div class="key-matrix" id="key-matrix"></div>
+    </section>
+
+    <section class="manual" id="manual">
+      <h2 id="manual-heading">工程索引手册</h2>
+      <div class="manual-list" id="manual-list"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
+    import { mountSwitcher } from './shared/switcher.js';
+
+    mountSwitcher('02');
+
+    let activeCat = 'all';
+    let query = '';
+    let selectedId = PROJECTS[0].id;
+    let soundOn = true;
+    let knobDeg = -60;
+    const waves = ['triangle', 'sine', 'square', 'sawtooth'];
+    const waveLabels = ['TRI', 'SIN', 'SQR', 'SAW'];
+    let waveIdx = 0;
+    let audioCtx = null;
+    let waveEnergy = 0.25;
+    let wavePhase = 0;
+
+    function playNote(freq) {
+      waveEnergy = 1.0;
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = waves[waveIdx];
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } catch (_) {}
+    }
+
+    function filtered() {
+      const q = query.trim().toLowerCase();
+      return PROJECTS.filter(p => {
+        if (activeCat !== 'all' && p.category !== activeCat) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.title.zh.toLowerCase().includes(q) ||
+          p.title.en.toLowerCase().includes(q) ||
+          p.desc.zh.toLowerCase().includes(q) ||
+          p.desc.en.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function render() {
+      const lang = getLang();
+      const list = filtered();
+      const totals = getTotals();
+      const current = PROJECTS.find(p => p.id === selectedId) || list[0] || PROJECTS[0];
+      selectedId = current.id;
+
+      document.getElementById('nav-pads').textContent = lang === 'zh' ? '作品键区' : 'Pads';
+      document.getElementById('nav-manual').textContent = lang === 'zh' ? '完整清单' : 'Index';
+      document.getElementById('hero-title').textContent = lang === 'zh' ? 'Mulight 作品合成工作台' : 'Mulight Hardware Deck';
+      document.getElementById('hero-sub').textContent = PROFILE.tagline[lang];
+      document.getElementById('sound-label').textContent =
+        lang === 'zh' ? `合成音效：${soundOn ? '开' : '关'}` : `Synth audio: ${soundOn ? 'On' : 'Off'}`;
+      document.getElementById('sound-toggle').setAttribute('aria-pressed', String(soundOn));
+      document.getElementById('knob-select-label').textContent = lang === 'zh' ? '选曲 / TRACK' : 'TRACK DIAL';
+      document.getElementById('knob-tone-label').textContent = `${lang === 'zh' ? '音色' : 'WAVE'} / ${waveLabels[waveIdx]}`;
+      document.getElementById('search-input').placeholder = lang === 'zh' ? '搜索项目名称或说明…' : 'Filter projects…';
+      document.getElementById('manual-heading').textContent =
+        lang === 'zh' ? `全部精选仓库（${totals.count} 个 · ${totals.stars} Stars · ${totals.demos} 个在线 Demo）` : `Curated Index (${totals.count} repos · ${totals.stars} Stars · ${totals.demos} live demos)`;
+
+      // OLED
+      document.getElementById('oled-code').textContent = `${current.code} · ${current.name}`;
+      document.getElementById('oled-kind').textContent = current.kind[lang];
+      document.getElementById('oled-stats').textContent = `${totals.count} REPOS · ★${totals.stars}`;
+      document.getElementById('oled-title').textContent = current.title[lang];
+      document.getElementById('oled-desc').textContent = current.desc[lang];
+      document.getElementById('oled-meta').innerHTML = `
+        <span>${current.lang}</span>
+        <span>★ ${current.stars}</span>
+        <span>${current.updated}</span>
+      `;
+      document.getElementById('oled-actions').innerHTML = `
+        ${current.demoUrl ? `<a class="btn-oled-primary" href="${current.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '打开在线体验 ↗' : 'Launch Demo ↗'}</a>` : ''}
+        <a class="${current.demoUrl ? 'btn-oled-ghost' : 'btn-oled-primary'}" href="${current.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'View on GitHub ↗'}</a>
+      `;
+
+      // Categories
+      document.getElementById('cat-tabs').innerHTML = CATEGORIES.map(c => `
+        <button type="button" role="tab" data-cat="${c.id}" aria-selected="${activeCat === c.id}">${c[lang]}</button>
+      `).join('');
+      document.querySelectorAll('#cat-tabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          render();
+        });
+      });
+
+      // Pad Matrix
+      const matrix = document.getElementById('key-matrix');
+      matrix.innerHTML = list.map((p, idx) => {
+        const cls = [
+          'pad-key',
+          idx === 0 && activeCat === 'all' && !query ? 'is-hero-key' : (p.featured ? 'is-featured' : ''),
+          p.id === selectedId ? 'is-selected' : ''
+        ].join(' ');
+        return `
+          <button type="button" class="${cls}" data-id="${p.id}">
+            <div class="pad-top mono">
+              <span>${p.code}</span>
+              <span class="pad-led" aria-hidden="true"></span>
+            </div>
+            <div class="pad-title">${p.title[lang]}</div>
+            <div class="pad-sub mono">
+              <span>${p.demoUrl ? (lang === 'zh' ? '可在线玩' : 'Live') : p.lang}</span>
+              <span>${p.stars > 0 ? '★' + p.stars : p.updated}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      matrix.querySelectorAll('.pad-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = PROJECTS.find(p => p.id === btn.dataset.id);
+          if (!item) return;
+          selectedId = item.id;
+          knobDeg += 28;
+          document.getElementById('knob-select').style.transform = `rotate(${knobDeg}deg)`;
+          playNote(item.freq);
+          render();
+        });
+      });
+
+      // Manual Index
+      document.getElementById('manual-list').innerHTML = list.map(p => `
+        <div class="manual-row">
+          <span class="mono mono-col" style="color: var(--muted)">${p.code}</span>
+          <a href="${p.repoUrl}" target="_blank" rel="noreferrer">${p.title[lang]}</a>
+          <span class="manual-desc">${p.desc[lang]}</span>
+          <div class="manual-links mono">
+            ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color: var(--orange)">Demo ↗</a>` : ''}
+            <a href="${p.repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Scope animation
+    const scopeCanvas = document.getElementById('scope');
+    const sctx = scopeCanvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function drawScope() {
+      const w = scopeCanvas.width;
+      const h = scopeCanvas.height;
+      sctx.clearRect(0, 0, w, h);
+      sctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      sctx.lineWidth = 1;
+      sctx.beginPath();
+      sctx.moveTo(0, h / 2);
+      sctx.lineTo(w, h / 2);
+      sctx.stroke();
+
+      wavePhase += reduceMotion ? 0 : 0.08;
+      waveEnergy = Math.max(0.22, waveEnergy * 0.96);
+
+      const cur = PROJECTS.find(p => p.id === selectedId) || PROJECTS[0];
+      sctx.strokeStyle = cur.accent || '#e64815';
+      sctx.lineWidth = 3;
+      sctx.beginPath();
+      const cycles = 2 + (cur.freq / 320);
+      for (let x = 0; x <= w; x += 4) {
+        const t = (x / w) * Math.PI * 2 * cycles + wavePhase;
+        const env = Math.sin((x / w) * Math.PI);
+        const y = h / 2 + Math.sin(t) * (h * 0.34 * waveEnergy * env);
+        if (x === 0) sctx.moveTo(x, y);
+        else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+      if (!reduceMotion) requestAnimationFrame(drawScope);
+    }
+
+    function stepTrack(delta) {
+      const list = filtered();
+      if (!list.length) return;
+      const idx = list.findIndex(p => p.id === selectedId);
+      const next = list[(idx + delta + list.length) % list.length];
+      selectedId = next.id;
+      knobDeg += delta * 32;
+      document.getElementById('knob-select').style.transform = `rotate(${knobDeg}deg)`;
+      playNote(next.freq);
+      render();
+    }
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      soundOn = !soundOn;
+      render();
+    });
+    document.getElementById('knob-select').addEventListener('click', () => stepTrack(1));
+    document.getElementById('btn-next').addEventListener('click', () => stepTrack(1));
+    document.getElementById('btn-prev').addEventListener('click', () => stepTrack(-1));
+    document.getElementById('knob-tone').addEventListener('click', () => {
+      waveIdx = (waveIdx + 1) % waves.length;
+      document.getElementById('knob-tone').style.transform = `rotate(${waveIdx * 70 - 60}deg)`;
+      const cur = PROJECTS.find(p => p.id === selectedId) || PROJECTS[0];
+      playNote(cur.freq);
+      render();
+    });
+    document.getElementById('search-input').addEventListener('input', e => {
+      query = e.target.value;
+      render();
+    });
+    window.addEventListener('mulight:langchange', render);
+
+    render();
+    drawScope();
+    syncLiveStars(render);
+  </script>
+</body>
+</html>
