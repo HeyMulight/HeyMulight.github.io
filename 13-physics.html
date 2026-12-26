@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulight — Gravity Physics Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --ink: #121316;
+      --muted: #5a5d66;
+      --surface: #ffffff;
+      --line: rgba(18, 19, 22, 0.12);
+      --accent: #e64815;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    /* Full-bleed interactive physics stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 580px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(230, 72, 21, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08), transparent 45%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    #arena {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #arena:active { cursor: grabbing; }
+
+    /* Top HUD (pointer-events none except controls) */
+    .hud-top {
+      position: relative;
+      z-index: 10;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+    }
+    .brand {
+      pointer-events: auto;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .hud-controls {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .seg button[aria-selected="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .toy-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms var(--ease), background-color 140ms ease;
+    }
+    .toy-btn:hover { background: #ffffff; transform: translateY(-1px); }
+    .toy-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Background Monumental Hero Copy (cleanly behind falling toys) */
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(92px, 14vh, 145px) 24px 0;
+      text-align: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-backdrop h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 8.2vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: rgba(18, 19, 22, 0.92);
+    }
+    .hero-backdrop p {
+      margin: 14px 0 0;
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    /* Accessible Index below fold */
+    .catalog {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 28px 120px;
+    }
+    .catalog h2 {
+      margin: 0 0 22px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+    }
+    .cat-list {
+      display: grid;
+      border-top: 1px solid var(--line);
+    }
+    .cat-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cat-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .cat-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cat-desc { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .cat-links { display: flex; gap: 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .cat-links a { color: var(--ink); text-decoration: none; }
+    .cat-links a:hover { color: var(--accent); }
+
+    /* Native Light-Dismiss Dialog (Modern Web Guidance) */
+    dialog#project-dialog {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 0;
+      width: min(500px, calc(100vw - 32px));
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    dialog#project-dialog::backdrop {
+      background: rgba(15, 16, 20, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .dlg-banner {
+      padding: 24px 24px 18px;
+      color: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dlg-banner h3 { margin: 4px 0 0; font-size: 24px; letter-spacing: -0.03em; }
+    .dlg-close {
+      border: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .dlg-body {
+      padding: 20px 24px 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .dlg-body p { margin: 0; font-size: 15px; line-height: 1.65; color: #363942; }
+    .dlg-meta { font-size: 13px; color: var(--muted); display: flex; gap: 16px; }
+    .dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dlg-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--ink);
+    }
+    .dlg-btn-sub {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      background: #eceae3;
+    }
+
+    @media (max-width: 720px) {
+      .hud-top { padding: 14px 16px; }
+      .cat-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .toy-btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="stage-wrap">
+    <header class="hud-top">
+      <div style="display:flex; align-items:center; gap:16px; pointer-events:auto;">
+        <a class="brand" href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">Mulight · Physics Lab</a>
+        <a href="https://x.com/Mulgiht" target="_blank" rel="noreferrer" style="font-size:13px; font-weight:600; color:var(--muted); text-decoration:none;">X @Mulgiht ↗</a>
+      </div>
+      <div class="hud-controls">
+        <div class="seg" role="tablist" id="cat-seg"></div>
+        <button type="button" class="toy-btn" id="zero-g" aria-pressed="false">失重模式</button>
+        <button type="button" class="toy-btn" id="shake-btn">震一下</button>
+        <button type="button" class="toy-btn" id="redrop-btn">重新掉落</button>
+      </div>
+    </header>
+
+    <div class="hero-backdrop">
+      <h1 id="hero-title">抓起一个项目甩着玩</h1>
+      <p id="hero-sub"></p>
+    </div>
+
+    <canvas id="arena"></canvas>
+  </section>
+
+  <section class="catalog">
+    <h2 id="catalog-title">全部精选项目列表</h2>
+    <div class="cat-list" id="cat-list"></div>
+  </section>
+
+  <dialog id="project-dialog" closedby="any" aria-labelledby="dlg-title">
+    <div class="dlg-banner" id="dlg-banner">
+      <div>
+        <div id="dlg-code" style="font-size:12px; opacity:0.85;"></div>
+        <h3 id="dlg-title"></h3>
+      </div>
+      <button type="button" class="dlg-close" id="dlg-close" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-body">
+      <p id="dlg-desc"></p>
+      <div class="dlg-meta" id="dlg-meta"></div>
+      <div class="dlg-actions" id="dlg-actions"></div>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, syncLiveStars } from './data/projects.js';
+    import { mountSwitcher } from './shared/switcher.js';
+
+    mountSwitcher('13');
+
+    const canvas = document.getElementById('arena');
+    const ctx = canvas.getContext('2d');
+    const dialog = document.getElementById('project-dialog');
+
+    let activeCat = 'all';
+    let zeroG = false;
+    let bodies = [];
+    let w = 0, h = 0;
+
+    function filtered() {
+      return activeCat === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === activeCat);
+    }
+
+    function openDialog(p) {
+      const lang = getLang();
+      document.getElementById('dlg-banner').style.background = `linear-gradient(135deg, #121316 0%, ${p.accent} 165%)`;
+      document.getElementById('dlg-code').textContent = `${p.code} · ${p.kind[lang]}`;
+      document.getElementById('dlg-title').textContent = p.title[lang];
+      document.getElementById('dlg-desc').textContent = p.desc[lang];
+      document.getElementById('dlg-meta').innerHTML = `
+        <span>${p.lang}</span>
+        <span>★ ${p.stars}</span>
+        <span>${p.updated}</span>
+      `;
+      document.getElementById('dlg-actions').innerHTML = `
+        ${p.demoUrl ? `<a class="dlg-btn" href="${p.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线体验 ↗' : 'Launch Demo ↗'}</a>` : ''}
+        <a class="${p.demoUrl ? 'dlg-btn-sub' : 'dlg-btn'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'View on GitHub ↗'}</a>
+      `;
+      dialog.showModal();
+    }
+
+    // Light dismiss fallback for browsers without closedby="any" (Safari, older engines)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', e => {
+        if (e.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+        if (!inside) dialog.close();
+      });
+    }
+    document.getElementById('dlg-close').addEventListener('click', () => dialog.close());
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnBodies() {
+      const lang = getLang();
+      const list = filtered();
+      ctx.font = '700 15px "Space Grotesk", "PingFang SC", sans-serif';
+      const floorY = Math.max(300, h - 72);
+      bodies = list.map((p, i) => {
+        const label = p.stars > 0 ? `${p.title[lang]}  ★${p.stars}` : p.title[lang];
+        const isBig = p.stars >= 5 || p.featured;
+        const padX = isBig ? 42 : 34;
+        const bw = Math.min(w - 32, Math.max(138, ctx.measureText(label).width + padX));
+        const bh = isBig ? 54 : 46;
+        const x = 24 + ((i * 137) % Math.max(80, w - bw - 48));
+        const y = zeroG
+          ? 230 + ((i * 67) % Math.max(90, floorY - 300))
+          : -24 - (i % 6) * 46 - Math.floor(i / 6) * 84;
+        return {
+          project: p,
+          label,
+          w: bw,
+          h: bh,
+          x,
+          y,
+          vx: (Math.random() - 0.5) * (zeroG ? 2.4 : 4.5),
+          vy: zeroG ? (Math.random() - 0.5) * 2.2 : 1.5 + Math.random() * 2.5,
+          angle: (Math.random() - 0.5) * 0.14,
+          va: (Math.random() - 0.5) * 0.01
+        };
+      });
+    }
+
+    // Pointer hover, drag & click detection
+    let drag = null, hoverBody = null, ox = 0, oy = 0, lx = 0, ly = 0, startX = 0, startY = 0, downTime = 0, moved = false;
+
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function hitTest(pt) {
+      for (let i = bodies.length - 1; i >= 0; i--) {
+        const b = bodies[i];
+        if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) {
+          return { body: b, index: i };
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      const pt = getPt(e);
+      const hit = hitTest(pt);
+      if (hit) {
+        const b = hit.body;
+        drag = b;
+        ox = pt.x - b.x; oy = pt.y - b.y;
+        lx = pt.x; ly = pt.y;
+        startX = pt.x; startY = pt.y;
+        downTime = performance.now();
+        moved = false;
+        canvas.setPointerCapture(e.pointerId);
+        bodies.splice(hit.index, 1);
+        bodies.push(b);
+      }
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      const pt = getPt(e);
+      if (!drag) {
+        const hit = hitTest(pt);
+        hoverBody = hit ? hit.body : null;
+        canvas.style.cursor = hoverBody ? 'pointer' : 'default';
+        return;
+      }
+      canvas.style.cursor = 'grabbing';
+      const dist = Math.hypot(pt.x - startX, pt.y - startY);
+      if (dist > 12) moved = true;
+      drag.vx = (pt.x - lx) * 0.72;
+      drag.vy = (pt.y - ly) * 0.72;
+      drag.x = pt.x - ox;
+      drag.y = pt.y - oy;
+      drag.angle = Math.max(-0.22, Math.min(0.22, drag.vx * 0.012));
+      lx = pt.x; ly = pt.y;
+    });
+
+    canvas.addEventListener('pointerup', e => {
+      if (drag) {
+        const pt = getPt(e);
+        const dist = Math.hypot(pt.x - startX, pt.y - startY);
+        const elapsed = performance.now() - downTime;
+        if (!moved || (elapsed < 220 && dist < 16)) {
+          openDialog(drag.project);
+        }
+      }
+      drag = null;
+      canvas.style.cursor = hoverBody ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      if (!drag) {
+        hoverBody = null;
+        canvas.style.cursor = 'default';
+      }
+    });
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      const floorY = h - 72;
+
+      for (const b of bodies) {
+        if (b !== drag) {
+          if (zeroG) {
+            b.vx *= 0.994;
+            b.vy *= 0.994;
+            b.vy += Math.sin(performance.now() * 0.001 + b.x * 0.02) * 0.015;
+          } else {
+            b.vy += 0.45;
+            b.vx *= 0.992;
+          }
+          b.x += b.vx;
+          b.y += b.vy;
+          b.angle += b.va;
+          b.va *= 0.94;
+          b.angle *= 0.96;
+
+          if (b.x < 14) { b.x = 14; b.vx *= -0.65; }
+          if (b.x + b.w > w - 14) { b.x = w - 14 - b.w; b.vx *= -0.65; }
+          if (zeroG && b.y < 80) { b.y = 80; b.vy *= -0.7; }
+          if (b.y + b.h > floorY) {
+            b.y = floorY - b.h;
+            b.vy *= -0.48;
+            b.vx *= 0.9;
+          }
+        }
+      }
+
+      // Pairwise separation
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i], b = bodies[j];
+          const dx = (a.x + a.w / 2) - (b.x + b.w / 2);
+          const dy = (a.y + a.h / 2) - (b.y + b.h / 2);
+          const px = (a.w + b.w) / 2 - Math.abs(dx);
+          const py = (a.h + b.h) / 2 - Math.abs(dy);
+          if (px > 0 && py > 0) {
+            if (px < py) {
+              const s = dx < 0 ? -px * 0.5 : px * 0.5;
+              if (a !== drag) { a.x += s; a.vx += s * 0.14; }
+              if (b !== drag) { b.x -= s; b.vx -= s * 0.14; }
+            } else {
+              const s = dy < 0 ? -py * 0.5 : py * 0.5;
+              if (a !== drag) { a.y += s; a.vy *= 0.72; }
+              if (b !== drag) { b.y -= s; b.vy *= 0.72; }
+            }
+          }
+        }
+      }
+
+      // Render tactile pill blocks
+      for (const b of bodies) {
+        ctx.save();
+        ctx.translate(b.x + b.w / 2, b.y + b.h / 2);
+        ctx.rotate(b.angle);
+
+        ctx.shadowColor = 'rgba(18, 19, 22, 0.16)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 6;
+        ctx.fillStyle = b.project.featured ? b.project.accent : '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2);
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        const isHover = b === hoverBody || b === drag;
+        ctx.lineWidth = isHover ? 2.5 : 1.5;
+        ctx.strokeStyle = isHover ? '#121316' : (b.project.featured ? 'rgba(18,19,22,0.16)' : 'rgba(18,19,22,0.18)');
+        ctx.stroke();
+
+        // Color dot for light pills
+        if (!b.project.featured) {
+          ctx.fillStyle = b.project.accent;
+          ctx.beginPath();
+          ctx.arc(-b.w / 2 + 18, 0, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#121316';
+        ctx.font = '700 14px "Space Grotesk", "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.label, b.project.featured ? 0 : 6, 1);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function renderUI() {
+      const lang = getLang();
+      document.getElementById('hero-title').textContent = lang === 'zh' ? '抓起一个项目甩着玩' : 'Toss a Project Around';
+      document.getElementById('hero-sub').textContent =
+        lang === 'zh'
+          ? '按住积木满屏拖拽碰撞，轻点任意一块打开项目详情与在线体验。'
+          : 'Drag and fling any block across the room, or click one to inspect its repo and live demo.';
+      document.getElementById('zero-g').textContent = lang === 'zh' ? (zeroG ? '失重：开' : '失重模式') : (zeroG ? 'Zero-G: On' : 'Zero-G');
+      document.getElementById('shake-btn').textContent = lang === 'zh' ? '震一下' : 'Shake';
+      document.getElementById('redrop-btn').textContent = lang === 'zh' ? '重新掉落' : 'Re-drop';
+      document.getElementById('catalog-title').textContent = lang === 'zh' ? '完整精选索引（可直接点击）' : 'Complete Curated Index';
+
+      document.getElementById('cat-seg').innerHTML = CATEGORIES.map(c => `
+        <button type="button" role="tab" data-cat="${c.id}" aria-selected="${activeCat === c.id}">${c[lang]}</button>
+      `).join('');
+      document.querySelectorAll('#cat-seg button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderUI();
+          spawnBodies();
+        });
+      });
+
+      const list = filtered();
+      document.getElementById('cat-list').innerHTML = list.map(p => `
+        <div class="cat-row">
+          <div class="cat-name">
+            <span class="cat-swatch" style="background:${p.accent}"></span>
+            <span>${p.title[lang]}</span>
+          </div>
+          <div class="cat-desc">${p.desc[lang]}</div>
+          <div class="cat-links">
+            ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color:var(--accent)">Demo ↗</a>` : ''}
+            <a href="${p.repoUrl}" target="_blank" rel="noreferrer">GitHub ★${p.stars} ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('zero-g').addEventListener('click', () => {
+      zeroG = !zeroG;
+      document.getElementById('zero-g').setAttribute('aria-pressed', String(zeroG));
+      if (zeroG) {
+        for (const b of bodies) { b.vy -= 5 + Math.random() * 5; b.vx += (Math.random() - 0.5) * 6; }
+      }
+      renderUI();
+    });
+
+    document.getElementById('shake-btn').addEventListener('click', () => {
+      for (const b of bodies) {
+        b.vy -= 10 + Math.random() * 9;
+        b.vx += (Math.random() - 0.5) * 14;
+        b.va = (Math.random() - 0.5) * 0.12;
+      }
+    });
+
+    document.getElementById('redrop-btn').addEventListener('click', () => {
+      if (zeroG) {
+        zeroG = false;
+        document.getElementById('zero-g').setAttribute('aria-pressed', 'false');
+        renderUI();
+      }
+      spawnBodies();
+    });
+    window.addEventListener('resize', () => { resize(); spawnBodies(); });
+    window.addEventListener('mulight:langchange', () => { renderUI(); spawnBodies(); });
+
+    resize();
+    renderUI();
+    spawnBodies();
+    tick();
+    syncLiveStars(() => { renderUI(); spawnBodies(); });
+  </script>
+</body>
+</html>
