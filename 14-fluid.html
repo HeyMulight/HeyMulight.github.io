@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulight — Liquid Light Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0e121b;
+      --ink: #f5f7fb;
+      --muted: #98a2b3;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #38bdf8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    .display { font-family: "Syne", "PingFang SC", sans-serif; }
+
+    /* Fixed Header (transparent on hero, clean glass once scrolled) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: background-color 200ms ease, border-color 200ms ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.is-scrolled {
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--line);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wordmark {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+    }
+    .nav-links a,
+    .nav-links button {
+      background: transparent;
+      border: 0;
+      color: rgba(245, 247, 251, 0.8);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      transition: color 150ms ease;
+    }
+    .nav-links a:hover,
+    .nav-links button:hover { color: #ffffff; }
+
+    /* Full-bleed Liquid Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    #fluid-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 14, 0.25) 0%, rgba(7, 9, 14, 0.12) 45%, rgba(7, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 130px 28px 64px;
+      display: grid;
+      gap: 28px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(3.4rem, 9.5vw, 8.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+      max-width: 14ch;
+    }
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-copy {
+      margin: 0;
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.55;
+      color: rgba(245, 247, 251, 0.85);
+      max-width: 44ch;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #07090e;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms var(--ease);
+    }
+    .hero-cta:hover { transform: translateY(-2px); }
+
+    /* Interactive Light Mood Selector on Hero Horizon */
+    .mood-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+    }
+    .mood-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 9, 14, 0.42);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.84);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .mood-pill[aria-selected="true"] {
+      background: #ffffff;
+      color: #07090e;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Featured Asymmetric Exhibition Below Fold */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 88px 28px 0;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: -0.035em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .exhibit-list {
+      display: grid;
+      gap: 36px;
+    }
+    .exhibit-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      padding: 28px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--line);
+      transition: border-color 200ms ease;
+    }
+    .exhibit-item:hover { border-color: rgba(255, 255, 255, 0.28); }
+    .exhibit-item:nth-child(even) .exhibit-art { order: 2; }
+
+    .exhibit-art {
+      position: relative;
+      height: 280px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .exhibit-art-title {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .exhibit-art-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .exhibit-info {
+      display: grid;
+      gap: 14px;
+    }
+    .exhibit-info h3 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      letter-spacing: -0.025em;
+    }
+    .exhibit-info p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #c5ccd9;
+      max-width: 52ch;
+    }
+    .exhibit-meta {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .exhibit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+    }
+    .btn-light {
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #07090e;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms var(--ease);
+    }
+    .btn-light:hover { transform: translateY(-1px); }
+    .btn-outline {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* Complete Archive Section */
+    .archive-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 88px 28px 130px;
+    }
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 24px;
+    }
+    .filter-bar button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .filter-bar button[aria-selected="true"] {
+      background: #ffffff;
+      color: #07090e;
+    }
+
+    .archive-rows {
+      border-top: 1px solid var(--line);
+    }
+    .archive-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 2.2fr) 175px auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 150ms ease;
+    }
+    .archive-row:hover { background: rgba(255, 255, 255, 0.03); }
+    .ar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .ar-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .ar-meta {
+      font-size: 13px;
+      color: #c5ccd9;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .ar-links {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ar-links a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .ar-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .exhibit-item { grid-template-columns: 1fr; padding: 20px; }
+      .exhibit-item:nth-child(even) .exhibit-art { order: 0; }
+      .exhibit-art { height: 200px; }
+      .archive-row { grid-template-columns: 1fr auto; gap: 10px; }
+      .ar-desc, .ar-meta { display: none; }
+    }
+    @media (max-width: 560px) {
+      .header-inner, .hero-inner, .section, .archive-section { padding-left: 16px; padding-right: 16px; }
+      .nav-links { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="wordmark display" href="#top">MULIGHT</a>
+      <nav class="nav-links">
+        <a href="#featured" id="nav-feat">精选展厅</a>
+        <a href="#archive" id="nav-arch">全部仓库</a>
+        <button type="button" id="motion-toggle">暂停光场</button>
+        <a href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X ↗</a>
+        <a href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <canvas id="fluid-canvas" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title display" id="hero-title">光影、代码与可玩的实验场</h1>
+      <div class="hero-row">
+        <p class="hero-copy" id="hero-copy"></p>
+        <a class="hero-cta" href="#featured" id="hero-cta">进入精选作品 ↓</a>
+      </div>
+      <div class="mood-strip" role="tablist" id="mood-strip" aria-label="Fluid atmosphere presets"></div>
+    </div>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="section-head">
+      <h2 class="display" id="feat-heading">代表作展厅</h2>
+      <p id="feat-sub"></p>
+    </div>
+    <div class="exhibit-list" id="exhibit-list"></div>
+  </section>
+
+  <section class="archive-section" id="archive">
+    <div class="section-head">
+      <h2 class="display" id="arch-heading">全部精选仓库</h2>
+      <p id="arch-sub"></p>
+    </div>
+    <div class="filter-bar" role="tablist" id="filter-bar"></div>
+    <div class="archive-rows" id="archive-rows"></div>
+  </section>
+
+  <script type="module">
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
+    import { mountSwitcher } from './shared/switcher.js';
+
+    mountSwitcher('14');
+
+    const MOODS = [
+      { id: 0, zh: '极光液银 · AI Puppet', en: 'Liquid Cyan · AI Puppet', colors: ['#38bdf8', '#2563eb', '#06b6d4'] },
+      { id: 1, zh: '炽焰琥珀 · 冥界无尽录', en: 'Ember Crimson · Hades', colors: ['#f43f5e', '#f59e0b', '#9f1239'] },
+      { id: 2, zh: '翡翠琉璃 · 未来城市', en: 'Emerald Glass · City Forge', colors: ['#10b981', '#0ea5e9', '#065f46'] },
+      { id: 3, zh: '日落金芒 · 六境 6K', en: 'Solar Gold · Liujing 6K', colors: ['#f59e0b', '#fb7185', '#7c2d12'] }
+    ];
+
+    let moodIdx = 0;
+    let activeCat = 'all';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let motionPaused = reduceMotion;
+
+    // Header scroll elevation
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 36);
+    }, { passive: true });
+
+    // Liquid Fluid Canvas
+    const canvas = document.getElementById('fluid-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 0, ch = 0, mx = 0.5, my = 0.45, tx = 0.5, ty = 0.45, t = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      cw = canvas.clientWidth;
+      ch = canvas.clientHeight;
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFluidFrame();
+    }
+
+    window.addEventListener('pointermove', e => {
+      tx = e.clientX / Math.max(1, window.innerWidth);
+      ty = e.clientY / Math.max(1, window.innerHeight);
+    }, { passive: true });
+
+    function drawFluidFrame() {
+      const [c1, c2, c3] = MOODS[moodIdx].colors;
+      mx += (tx - mx) * 0.05;
+      my += (ty - my) * 0.05;
+
+      ctx.fillStyle = '#07090e';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const blobs = [
+        { x: cw * (0.24 + Math.sin(t * 0.7) * 0.14), y: ch * (0.34 + Math.cos(t * 0.6) * 0.12), r: Math.max(cw, ch) * 0.42, c: c1, a: 'aa' },
+        { x: cw * (0.76 + Math.cos(t * 0.65) * 0.14), y: ch * (0.48 + Math.sin(t * 0.8) * 0.14), r: Math.max(cw, ch) * 0.45, c: c2, a: '99' },
+        { x: cw * (0.52 + Math.sin(t * 0.5 + 1.4) * 0.18), y: ch * (0.72 + Math.cos(t * 0.55) * 0.1), r: Math.max(cw, ch) * 0.36, c: c3, a: '88' },
+        { x: cw * mx, y: ch * my, r: Math.max(cw, ch) * 0.28, c: '#ffffff', a: '36' }
+      ];
+
+      ctx.globalCompositeOperation = 'screen';
+      for (const b of blobs) {
+        const g = ctx.createRadialGradient(b.x, b.y, 12, b.x, b.y, b.r);
+        g.addColorStop(0, b.c + b.a);
+        g.addColorStop(0.5, b.c + '26');
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function animate() {
+      if (!motionPaused) {
+        t += 0.012;
+        drawFluidFrame();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function render() {
+      const lang = getLang();
+      const totals = getTotals();
+
+      document.getElementById('nav-feat').textContent = lang === 'zh' ? '精选展厅' : 'Exhibition';
+      document.getElementById('nav-arch').textContent = lang === 'zh' ? '全部仓库' : 'Archive';
+      document.getElementById('motion-toggle').textContent =
+        motionPaused
+          ? (lang === 'zh' ? '播放光场' : 'Play fluid')
+          : (lang === 'zh' ? '暂停光场' : 'Pause fluid');
+
+      document.getElementById('hero-title').textContent =
+        lang === 'zh' ? '光影、代码与可玩的实验场' : 'Light, Code & Playable Worlds';
+      document.getElementById('hero-copy').textContent = PROFILE.tagline[lang];
+      document.getElementById('hero-cta').textContent = lang === 'zh' ? '进入精选作品 ↓' : 'Explore Selected Works ↓';
+
+      document.getElementById('mood-strip').innerHTML = MOODS.map(m => `
+        <button type="button" role="tab" class="mood-pill" data-mood="${m.id}" aria-selected="${moodIdx === m.id}">${m[lang]}</button>
+      `).join('');
+      document.querySelectorAll('.mood-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          moodIdx = Number(btn.dataset.mood);
+          drawFluidFrame();
+          render();
+        });
+      });
+
+      document.getElementById('feat-heading').textContent = lang === 'zh' ? '代表作展厅' : 'Selected Exhibition';
+      document.getElementById('feat-sub').textContent =
+        lang === 'zh'
+          ? `${totals.demos} 个支持浏览器直接在线交互的作品`
+          : `${totals.demos} interactive builds playable directly in browser`;
+
+      const featured = PROJECTS.filter(p => p.featured).slice(0, 6);
+      document.getElementById('exhibit-list').innerHTML = featured.map(p => `
+        <article class="exhibit-item">
+          <div class="exhibit-art" style="background: radial-gradient(circle at 75% 22%, ${p.accent}88, transparent 60%), linear-gradient(155deg, #131826, #090c13);">
+            <span class="exhibit-art-sub">${p.kind[lang]} · ${p.lang}</span>
+            <div>
+              <div class="exhibit-art-title display">${p.title[lang]}</div>
+              <div class="exhibit-art-sub" style="margin-top:8px;">HeyMulight/${p.name}</div>
+            </div>
+          </div>
+          <div class="exhibit-info">
+            <h3>${p.title[lang]}</h3>
+            <p>${p.desc[lang]}</p>
+            <div class="exhibit-meta">
+              <span>${p.lang}</span>
+              <span>★ ${p.stars}</span>
+              <span>${p.updated}</span>
+            </div>
+            <div class="exhibit-actions">
+              ${p.demoUrl ? `<a class="btn-light" href="${p.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Open Live Demo ↗'}</a>` : ''}
+              <a class="${p.demoUrl ? 'btn-outline' : 'btn-light'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'View on GitHub ↗'}</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('arch-heading').textContent = lang === 'zh' ? '全部精选仓库' : 'Complete Archive';
+      document.getElementById('arch-sub').textContent =
+        lang === 'zh'
+          ? `共 ${totals.count} 个 2026 核心公开项目 · 累计 ★ ${totals.stars}`
+          : `${totals.count} curated 2026 repositories · ★ ${totals.stars} total stars`;
+
+      document.getElementById('filter-bar').innerHTML = CATEGORIES.map(c => `
+        <button type="button" role="tab" data-cat="${c.id}" aria-selected="${activeCat === c.id}">${c[lang]}</button>
+      `).join('');
+      document.querySelectorAll('#filter-bar button').forEach(btn => {
+        btn.addEventListener('click', () => { activeCat = btn.dataset.cat; render(); });
+      });
+
+      const list = activeCat === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === activeCat);
+      document.getElementById('archive-rows').innerHTML = list.map(p => `
+        <div class="archive-row">
+          <a class="ar-title" href="${p.repoUrl}" target="_blank" rel="noreferrer">${p.title[lang]}</a>
+          <div class="ar-desc">${p.desc[lang]}</div>
+          <div class="ar-meta">${p.lang} · ★${p.stars}</div>
+          <div class="ar-links">
+            ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color:${p.accent}">Demo ↗</a>` : ''}
+            <a href="${p.repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('motion-toggle').addEventListener('click', () => {
+      motionPaused = !motionPaused;
+      render();
+    });
+    window.addEventListener('resize', resize);
+    window.addEventListener('mulight:langchange', render);
+
+    resize();
+    render();
+    animate();
+    syncLiveStars(render);
+  </script>
+</body>
+</html>
