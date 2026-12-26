@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulight — 沐光创意开源展厅</title>
+  <meta name="description" content="AI 创意工程师 Mulight 的开源作品与互动实验场：WebGL2 骨骼人偶、Three.js 未来城市、6K 全景短片、独立游戏、50 SFX 音效库与 AI Skills。" />
+  <link rel="canonical" href="https://heymulight.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heymulight.com/" />
+  <meta property="og:title" content="Mulight — 光影、代码与可玩的实验场" />
+  <meta property="og:description" content="5 种平行宇宙互动形态 · 19 个精选开源项目：3D 空间、独立游戏、音效工坊与 AI Agent Skills。" />
+  <meta property="og:image" content="https://heymulight.com/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Mulgiht" />
+  <meta name="twitter:creator" content="@Mulgiht" />
+  <meta name="twitter:title" content="Mulight — 光影、代码与可玩的实验场" />
+  <meta name="twitter:description" content="5 种平行宇宙互动形态 · 19 个精选开源项目：3D 空间、独立游戏、音效工坊与 AI Agent Skills。" />
+  <meta name="twitter:image" content="https://heymulight.com/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a10;
+      --surface: #11141e;
+      --surface-elev: #171b27;
+      --ink: #f5f7fb;
+      --muted: #98a2b3;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #38bdf8;
+      --orange: #e64815;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --text-heading: clamp(1.75rem, 3.4vw, 2.75rem);
+      --text-body: 15px;
+      --text-sm: 13px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: var(--text-body);
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .display { font-family: "Syne", "PingFang SC", sans-serif; }
+
+    /* Fixed Header — borderless on hero, crisp separation once scrolled */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(8, 10, 16, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--line);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wordmark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a,
+    .nav-links button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(245, 247, 251, 0.8);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      padding: 0;
+      transition: color 150ms ease;
+    }
+    .nav-links a:hover,
+    .nav-links button:hover { color: #ffffff; }
+
+    /* ============================================================
+       STAGE 1: FULL-BLEED LIQUID LIGHT HERO (14)
+       ============================================================ */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    #fluid-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 16, 0.24) 0%, rgba(8, 10, 16, 0.08) 44%, rgba(8, 10, 16, 0.94) 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 132px 28px 68px;
+      display: grid;
+      gap: 28px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.65rem, 7.2vw, 6.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      max-width: 16ch;
+      text-wrap: balance;
+    }
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-copy {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(245, 247, 251, 0.86);
+      max-width: 48ch;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #080a10;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms var(--ease);
+    }
+    .hero-cta:hover { transform: translateY(-2px); }
+
+    .mood-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mood-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 10, 16, 0.45);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.84);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .mood-pill[aria-selected="true"] {
+      background: #ffffff;
+      color: #080a10;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       STAGE 2: HYBRID HARDWARE + CARTRIDGE SHOWCASE DECK (02 + 04)
+       ============================================================ */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 96px 28px 0;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .hybrid-deck {
+      border-radius: 28px;
+      background: linear-gradient(165deg, #171b27 0%, #0e111a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 36px 80px -30px rgba(0, 0, 0, 0.72);
+      padding: 28px;
+      display: grid;
+      gap: 24px;
+    }
+
+    /* Upper Console Reader (OLED + Scope + Controls) */
+    .console-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .oled-panel {
+      border-radius: 20px;
+      background: #07090e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 24px 26px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .oled-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.32;
+      transition: background 240ms ease;
+    }
+    .oled-meta-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .oled-body {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+      align-content: center;
+    }
+    .oled-body h3 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+    .oled-body p {
+      margin: 0;
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: #cfd6e3;
+      max-width: 56ch;
+    }
+    .oled-foot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .oled-specs {
+      display: flex;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .oled-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #080a10;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms var(--ease);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Hardware Tactile Right Bay (Scope + Synth Controls) */
+    .tactile-bay {
+      border-radius: 20px;
+      background: linear-gradient(180deg, #e5e2da 0%, #d4d0c6 100%);
+      color: #17181c;
+      padding: 20px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.75);
+    }
+    .bay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .bay-toggle {
+      appearance: none;
+      border: 1px solid rgba(23, 24, 28, 0.18);
+      background: #f5f3ee;
+      color: #17181c;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #b8b4a8;
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+    .bay-toggle:active { transform: translateY(2px); box-shadow: none; }
+    .scope-frame {
+      border-radius: 12px;
+      background: #0d0f14;
+      border: 2px solid #262933;
+      overflow: hidden;
+      min-height: 112px;
+    }
+    #deck-scope {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .bay-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .hw-btn {
+      appearance: none;
+      border: 1px solid rgba(23, 24, 28, 0.16);
+      background: #f5f3ee;
+      color: #17181c;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #b8b4a8;
+      transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+    .hw-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8b4a8; }
+    .hw-btn.is-orange {
+      background: var(--orange);
+      color: #ffffff;
+      border-color: #b53209;
+      box-shadow: 0 3px 0 #9f2a06;
+    }
+    .hw-btn.is-orange:active { box-shadow: 0 1px 0 #9f2a06; }
+
+    /* Cartridge / Tactile Pad Rack */
+    .cart-rack {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cart-slot {
+      appearance: none;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--ink);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 144px;
+      transition: transform 200ms var(--ease), border-color 160ms ease, background-color 160ms ease;
+    }
+    .cart-slot:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .cart-slot.is-active {
+      transform: translateY(-6px);
+      border-color: var(--c-accent);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--c-accent) 55%, #000);
+    }
+    .cart-top-rail {
+      height: 5px;
+      width: 100%;
+      background: var(--c-accent);
+    }
+    .cart-inner {
+      padding: 14px 15px 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cart-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .cart-kind {
+      font-size: 12px;
+      color: color-mix(in srgb, var(--c-accent) 82%, #ffffff);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       STAGE 3: COMPLETE FILTERABLE ARCHIVE
+       ============================================================ */
+    .archive-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .seg-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .seg-tabs button[aria-selected="true"] {
+      background: #ffffff;
+      color: #080a10;
+    }
+    .search-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
+      color: #ffffff;
+      font-size: var(--text-sm);
+      min-width: 230px;
+      outline: none;
+    }
+    .search-input:focus { border-color: rgba(255, 255, 255, 0.4); }
+
+    .archive-list {
+      border-top: 1px solid var(--line);
+    }
+    .archive-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 2.2fr) 170px auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 150ms ease;
+    }
+    .archive-row:hover { background: rgba(255, 255, 255, 0.03); }
+    .ar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ar-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .ar-desc { color: var(--muted); font-size: var(--text-body); line-height: 1.5; }
+    .ar-meta { font-size: var(--text-sm); color: #cfd6e3; text-align: right; white-space: nowrap; }
+    .ar-links { display: flex; gap: 14px; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+    .ar-links a { color: #ffffff; text-decoration: none; }
+    .ar-links a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       STAGE 4: INTERACTIVE GRAVITY PHYSICS FINALE (13)
+       ============================================================ */
+    .physics-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 96px 28px 40px;
+    }
+    .physics-shell {
+      position: relative;
+      height: 470px;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(230, 72, 21, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.12), transparent 45%),
+        #f4f1ea;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #121316;
+    }
+    #pit-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .pit-hud {
+      position: relative;
+      z-index: 5;
+      padding: 20px 24px 28px;
+      background: linear-gradient(180deg, rgba(244, 241, 234, 0.96) 65%, rgba(244, 241, 234, 0) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .pit-hud h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.025em;
+      color: #121316;
+    }
+    .pit-hud p {
+      margin: 4px 0 0;
+      font-size: var(--text-sm);
+      color: #555863;
+    }
+    .pit-controls {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pit-btn {
+      appearance: none;
+      border: 1px solid rgba(18, 19, 22, 0.15);
+      background: rgba(255, 255, 255, 0.88);
+      color: #121316;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, transform 140ms var(--ease);
+    }
+    .pit-btn:hover { background: #ffffff; transform: translateY(-1px); }
+    .pit-btn[aria-pressed="true"] { background: var(--orange); color: #ffffff; border-color: var(--orange); }
+
+    /* ============================================================
+       STAGE 5: PARALLEL UNIVERSES PORTAL FOOTER (Route 1)
+       ============================================================ */
+    .universe-footer {
+      max-width: 1280px;
+      margin: 48px auto 116px;
+      padding: 36px 28px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 28px;
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .portal-card {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 6px;
+      transition: transform 180ms var(--ease), border-color 160ms ease, background-color 160ms ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .portal-card strong { font-size: 15px; }
+    .portal-card span { font-size: var(--text-sm); color: var(--muted); }
+
+    .foot-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .foot-meta a { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+    /* Light-Dismiss Detail Dialog (Modern Web Guidance) */
+    dialog#detail-dialog {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 0;
+      width: min(500px, calc(100vw - 32px));
+      background: #12151f;
+      color: var(--ink);
+      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+    dialog#detail-dialog::backdrop {
+      background: rgba(4, 6, 10, 0.65);
+      backdrop-filter: blur(8px);
+    }
+    .dlg-top {
+      padding: 24px 24px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dlg-top h3 { margin: 4px 0 0; font-size: 24px; letter-spacing: -0.03em; color: #ffffff; }
+    .dlg-x {
+      border: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .dlg-content {
+      padding: 20px 24px 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .dlg-content p { margin: 0; font-size: var(--text-body); line-height: 1.65; color: #cfd6e3; }
+
+    @media (max-width: 980px) {
+      .console-top { grid-template-columns: 1fr; }
+      .cart-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .archive-row { grid-template-columns: 1fr auto; gap: 10px; }
+      .ar-desc, .ar-meta { display: none; }
+    }
+    @media (max-width: 560px) {
+      .header-inner, .hero-inner, .section, .physics-section, .universe-footer { padding-left: 16px; padding-right: 16px; }
+      .hybrid-deck { padding: 18px; border-radius: 22px; }
+      .nav-links { gap: 14px; }
+      .nav-links .hide-sm { display: none; }
+      .physics-shell { height: 520px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="wordmark display" href="#top">MULIGHT</a>
+      <nav class="nav-links">
+        <a href="#console" id="nav-console" class="hide-sm">互动展台</a>
+        <a href="#archive" id="nav-archive" class="hide-sm">全部仓库</a>
+        <a href="#playground" id="nav-play" class="hide-sm">物理沙盒</a>
+        <button type="button" id="motion-toggle">暂停光场</button>
+        <a href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X ↗</a>
+        <a href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Liquid Light Hero -->
+  <section class="hero" id="top">
+    <canvas id="fluid-canvas" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title display" id="hero-title">光影、代码与可玩的实验场</h1>
+      <div class="hero-bottom">
+        <p class="hero-copy" id="hero-copy"></p>
+        <a class="hero-cta" href="#console" id="hero-cta">启动作品控制台 ↓</a>
+      </div>
+      <div class="mood-bar" role="tablist" id="mood-bar" aria-label="Fluid mood presets"></div>
+    </div>
+  </section>
+
+  <!-- 2. Hybrid Hardware + Cartridge Console Deck -->
+  <section class="section" id="console">
+    <div class="section-head">
+      <h2 class="display" id="console-heading">旗舰作品控制台</h2>
+      <p id="console-sub"></p>
+    </div>
+
+    <div class="hybrid-deck">
+      <div class="console-top">
+        <div class="oled-panel">
+          <div class="oled-glow" id="oled-glow" aria-hidden="true"></div>
+          <div class="oled-meta-top">
+            <span id="oled-code" style="font-weight:700;">ML-01</span>
+            <span id="oled-kind">AI SKILL</span>
+          </div>
+          <div class="oled-body">
+            <h3 id="oled-title"></h3>
+            <p id="oled-desc"></p>
+          </div>
+          <div class="oled-foot">
+            <div class="oled-specs" id="oled-specs"></div>
+            <div class="oled-actions" id="oled-actions"></div>
+          </div>
+        </div>
+
+        <aside class="tactile-bay" aria-label="Synth audio and track controls">
+          <div class="bay-head">
+            <span id="bay-name">ML-26 SYNTH DECK</span>
+            <button type="button" class="bay-toggle" id="sound-toggle" aria-pressed="true">音效：开</button>
+          </div>
+          <div class="scope-frame">
+            <canvas id="deck-scope" width="400" height="170" aria-hidden="true"></canvas>
+          </div>
+          <div class="bay-controls">
+            <button type="button" class="hw-btn" id="deck-prev">← 上一盒</button>
+            <button type="button" class="hw-btn is-orange" id="deck-wave">音色 TRI</button>
+            <button type="button" class="hw-btn" id="deck-next">下一盒 →</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="cart-rack" id="cart-rack" aria-label="Featured project cartridges"></div>
+    </div>
+  </section>
+
+  <!-- 3. Complete Filterable Archive -->
+  <section class="section" id="archive">
+    <div class="section-head">
+      <h2 class="display" id="archive-heading">全部精选仓库</h2>
+      <p id="archive-sub"></p>
+    </div>
+
+    <div class="archive-controls">
+      <div class="seg-tabs" role="tablist" id="cat-tabs"></div>
+      <input type="search" class="search-input" id="search-input" placeholder="筛选项目或技术栈…" />
+    </div>
+
+    <div class="archive-list" id="archive-list"></div>
+  </section>
+
+  <!-- 4. Interactive Gravity Physics Finale -->
+  <section class="physics-section" id="playground">
+    <div class="physics-shell">
+      <div class="pit-hud">
+        <div>
+          <h3 id="pit-title">重力项目池 · 抓住随便甩</h3>
+          <p id="pit-sub"></p>
+        </div>
+        <div class="pit-controls">
+          <button type="button" class="pit-btn" id="pit-zerog" aria-pressed="false">失重模式</button>
+          <button type="button" class="pit-btn" id="pit-shake">震一下</button>
+          <button type="button" class="pit-btn" id="pit-redrop">重新掉落</button>
+        </div>
+      </div>
+      <canvas id="pit-canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- 5. Parallel Universes Portal Footer -->
+  <footer class="universe-footer">
+    <div>
+      <h2 class="display" id="portal-heading" style="margin:0 0 8px; font-size:22px;">平行宇宙 · 全屏切换独立形态</h2>
+      <p id="portal-sub" style="margin:0; color:var(--muted); font-size:14px;"></p>
+    </div>
+    <div class="portal-grid" id="portal-grid"></div>
+    <div class="foot-meta">
+      <span id="foot-copy">Mulight (@HeyMulight) · heymulight.com</span>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <a href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X / @Mulgiht ↗</a>
+        <a href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Light-Dismiss Project Modal -->
+  <dialog id="detail-dialog" closedby="any" aria-labelledby="dlg-title">
+    <div class="dlg-top" id="dlg-top">
+      <div>
+        <div id="dlg-code" style="font-size:12px; opacity:0.85;"></div>
+        <h3 id="dlg-title"></h3>
+      </div>
+      <button type="button" class="dlg-x" id="dlg-close" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-content">
+      <p id="dlg-desc"></p>
+      <div id="dlg-meta" style="font-size:13px; color:var(--muted); display:flex; gap:16px;"></div>
+      <div id="dlg-actions" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
+    import { mountSwitcher } from './shared/switcher.js';
+
+    mountSwitcher('main');
+
+    const MOODS = [
+      { id: 0, zh: '极光液银 · AI Puppet', en: 'Liquid Cyan · AI Puppet', colors: ['#38bdf8', '#2563eb', '#06b6d4'] },
+      { id: 1, zh: '炽焰琥珀 · 冥界无尽录', en: 'Ember Crimson · Hades', colors: ['#f43f5e', '#f59e0b', '#9f1239'] },
+      { id: 2, zh: '翡翠琉璃 · 未来城市', en: 'Emerald Glass · City Forge', colors: ['#10b981', '#0ea5e9', '#065f46'] },
+      { id: 3, zh: '日落金芒 · 六境 6K', en: 'Solar Gold · Liujing 6K', colors: ['#f59e0b', '#fb7185', '#7c2d12'] }
+    ];
+
+    const FEATURED = PROJECTS.filter(p => p.featured);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let moodIdx = 0;
+    let motionPaused = reduceMotion;
+    let selectedFeaturedId = FEATURED[1].id; // AI Puppet Studio
+    let activeCat = 'all';
+    let query = '';
+    let soundOn = true;
+    const waves = ['triangle', 'sine', 'square', 'sawtooth'];
+    const waveNames = ['TRI', 'SIN', 'SQR', 'SAW'];
+    let waveIdx = 0;
+    let audioCtx = null;
+    let scopeEnergy = 0.28;
+    let scopePhase = 0;
+
+    function playTone(freq) {
+      scopeEnergy = 1.0;
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = waves[waveIdx];
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } catch (_) {}
+    }
+
+    // Header scroll separation
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 36);
+    }, { passive: true });
+
+    // Light-dismiss dialog
+    const dialog = document.getElementById('detail-dialog');
+    function openDetail(p) {
+      const lang = getLang();
+      document.getElementById('dlg-top').style.background = `linear-gradient(135deg, #10131c 0%, ${p.accent} 165%)`;
+      document.getElementById('dlg-code').textContent = `${p.code} · ${p.kind[lang]}`;
+      document.getElementById('dlg-title').textContent = p.title[lang];
+      document.getElementById('dlg-desc').textContent = p.desc[lang];
+      document.getElementById('dlg-meta').innerHTML = `<span>${p.lang}</span><span>★ ${p.stars}</span><span>${p.updated}</span>`;
+      document.getElementById('dlg-actions').innerHTML = `
+        ${p.demoUrl ? `<a class="btn-primary" href="${p.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
+        <a class="${p.demoUrl ? 'btn-ghost' : 'btn-primary'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '打开 GitHub 仓库 ↗' : 'View on GitHub ↗'}</a>
+      `;
+      dialog.showModal();
+    }
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', e => {
+        if (e.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+        if (!inside) dialog.close();
+      });
+    }
+    document.getElementById('dlg-close').addEventListener('click', () => dialog.close());
+
+    /* ---------- 1. FLUID CANVAS ---------- */
+    const fluidCanvas = document.getElementById('fluid-canvas');
+    const fctx = fluidCanvas.getContext('2d');
+    let fw = 0, fh = 0, mx = 0.5, my = 0.45, tx = 0.5, ty = 0.45, ft = 0;
+
+    function resizeFluid() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      fw = fluidCanvas.clientWidth;
+      fh = fluidCanvas.clientHeight;
+      fluidCanvas.width = fw * dpr;
+      fluidCanvas.height = fh * dpr;
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFluid();
+    }
+    window.addEventListener('pointermove', e => {
+      tx = e.clientX / Math.max(1, window.innerWidth);
+      ty = e.clientY / Math.max(1, window.innerHeight);
+    }, { passive: true });
+
+    function drawFluid() {
+      const [c1, c2, c3] = MOODS[moodIdx].colors;
+      mx += (tx - mx) * 0.05;
+      my += (ty - my) * 0.05;
+      fctx.fillStyle = '#080a10';
+      fctx.fillRect(0, 0, fw, fh);
+      const blobs = [
+        { x: fw * (0.24 + Math.sin(ft * 0.7) * 0.14), y: fh * (0.34 + Math.cos(ft * 0.6) * 0.12), r: Math.max(fw, fh) * 0.42, c: c1, a: 'aa' },
+        { x: fw * (0.76 + Math.cos(ft * 0.65) * 0.14), y: fh * (0.48 + Math.sin(ft * 0.8) * 0.14), r: Math.max(fw, fh) * 0.45, c: c2, a: '99' },
+        { x: fw * (0.52 + Math.sin(ft * 0.5 + 1.4) * 0.18), y: fh * (0.72 + Math.cos(ft * 0.55) * 0.1), r: Math.max(fw, fh) * 0.36, c: c3, a: '88' },
+        { x: fw * mx, y: fh * my, r: Math.max(fw, fh) * 0.28, c: '#ffffff', a: '34' }
+      ];
+      fctx.globalCompositeOperation = 'screen';
+      for (const b of blobs) {
+        const g = fctx.createRadialGradient(b.x, b.y, 12, b.x, b.y, b.r);
+        g.addColorStop(0, b.c + b.a);
+        g.addColorStop(0.5, b.c + '24');
+        g.addColorStop(1, 'transparent');
+        fctx.fillStyle = g;
+        fctx.beginPath();
+        fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        fctx.fill();
+      }
+      fctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* ---------- 2. OSCILLOSCOPE ---------- */
+    const scopeCanvas = document.getElementById('deck-scope');
+    const sctx = scopeCanvas.getContext('2d');
+    function drawScope() {
+      const w = scopeCanvas.width, h = scopeCanvas.height;
+      sctx.clearRect(0, 0, w, h);
+      sctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      sctx.lineWidth = 1;
+      sctx.beginPath();
+      sctx.moveTo(0, h / 2);
+      sctx.lineTo(w, h / 2);
+      sctx.stroke();
+
+      scopePhase += reduceMotion ? 0 : 0.085;
+      scopeEnergy = Math.max(0.25, scopeEnergy * 0.96);
+      const cur = FEATURED.find(p => p.id === selectedFeaturedId) || FEATURED[0];
+      sctx.strokeStyle = cur.accent;
+      sctx.lineWidth = 3;
+      sctx.beginPath();
+      const cycles = 2.2 + cur.freq / 340;
+      for (let x = 0; x <= w; x += 4) {
+        const phase = (x / w) * Math.PI * 2 * cycles + scopePhase;
+        const env = Math.sin((x / w) * Math.PI);
+        const y = h / 2 + Math.sin(phase) * (h * 0.34 * scopeEnergy * env);
+        if (x === 0) sctx.moveTo(x, y);
+        else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+    }
+
+    /* ---------- 4. GRAVITY PHYSICS PIT ---------- */
+    const pitCanvas = document.getElementById('pit-canvas');
+    const pctx = pitCanvas.getContext('2d');
+    let pw = 0, ph = 0, pitZeroG = false, pitBodies = [], pitDrag = null, pitHover = null;
+    let pox = 0, poy = 0, plx = 0, ply = 0, psx = 0, psy = 0, pDown = 0, pMoved = false;
+
+    function resizePit() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      pw = pitCanvas.clientWidth;
+      ph = pitCanvas.clientHeight;
+      pitCanvas.width = pw * dpr;
+      pitCanvas.height = ph * dpr;
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnPit() {
+      const lang = getLang();
+      const compact = pw < 520;
+      pctx.font = compact
+        ? '700 12px "Plus Jakarta Sans", "PingFang SC", sans-serif'
+        : '700 13px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+      const minY = compact ? 132 : 92;
+      pitBodies = PROJECTS.map((p, i) => {
+        const label = p.stars > 0 ? `${p.title[lang]} ★${p.stars}` : p.title[lang];
+        const bw = Math.min(pw - 24, Math.max(compact ? 96 : 118, pctx.measureText(label).width + (compact ? 24 : 32)));
+        const bh = compact ? (p.featured ? 34 : 30) : (p.featured ? 42 : 36);
+        const x = 12 + ((i * 127) % Math.max(50, pw - bw - 24));
+        const y = pitZeroG
+          ? minY + ((i * 49) % Math.max(80, ph - minY - 60))
+          : -20 - (i % 6) * 38 - Math.floor(i / 6) * 64;
+        return {
+          project: p, label, w: bw, h: bh, x, y,
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: pitZeroG ? (Math.random() - 0.5) * 2 : 1.5 + Math.random() * 2,
+          angle: (Math.random() - 0.5) * 0.1,
+          va: (Math.random() - 0.5) * 0.01
+        };
+      });
+    }
+
+    function pitPoint(e) {
+      const r = pitCanvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function pitHit(pt) {
+      for (let i = pitBodies.length - 1; i >= 0; i--) {
+        const b = pitBodies[i];
+        if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) return { body: b, index: i };
+      }
+      return null;
+    }
+
+    pitCanvas.addEventListener('pointerdown', e => {
+      const pt = pitPoint(e);
+      const hit = pitHit(pt);
+      if (hit) {
+        pitDrag = hit.body;
+        pox = pt.x - pitDrag.x; poy = pt.y - pitDrag.y;
+        plx = pt.x; ply = pt.y; psx = pt.x; psy = pt.y;
+        pDown = performance.now(); pMoved = false;
+        pitCanvas.setPointerCapture(e.pointerId);
+        pitBodies.splice(hit.index, 1);
+        pitBodies.push(pitDrag);
+      }
+    });
+    pitCanvas.addEventListener('pointermove', e => {
+      const pt = pitPoint(e);
+      if (!pitDrag) {
+        const hit = pitHit(pt);
+        pitHover = hit ? hit.body : null;
+        pitCanvas.style.cursor = pitHover ? 'pointer' : 'default';
+        return;
+      }
+      pitCanvas.style.cursor = 'grabbing';
+      if (Math.hypot(pt.x - psx, pt.y - psy) > 12) pMoved = true;
+      pitDrag.vx = (pt.x - plx) * 0.72;
+      pitDrag.vy = (pt.y - ply) * 0.72;
+      pitDrag.x = pt.x - pox;
+      pitDrag.y = pt.y - poy;
+      pitDrag.angle = Math.max(-0.2, Math.min(0.2, pitDrag.vx * 0.012));
+      plx = pt.x; ply = pt.y;
+    });
+    pitCanvas.addEventListener('pointerup', e => {
+      if (pitDrag) {
+        const pt = pitPoint(e);
+        const dist = Math.hypot(pt.x - psx, pt.y - psy);
+        if (!pMoved || (performance.now() - pDown < 220 && dist < 16)) openDetail(pitDrag.project);
+      }
+      pitDrag = null;
+      pitCanvas.style.cursor = pitHover ? 'pointer' : 'default';
+    });
+
+    function stepPit() {
+      pctx.clearRect(0, 0, pw, ph);
+      const floorY = ph - 16;
+      for (const b of pitBodies) {
+        if (b !== pitDrag) {
+          if (pitZeroG) {
+            b.vx *= 0.994; b.vy *= 0.994;
+            b.vy += Math.sin(performance.now() * 0.001 + b.x * 0.02) * 0.014;
+          } else {
+            b.vy += 0.42; b.vx *= 0.99;
+          }
+          b.x += b.vx; b.y += b.vy;
+          b.angle = (b.angle + b.va) * 0.96; b.va *= 0.94;
+          if (b.x < 10) { b.x = 10; b.vx *= -0.6; }
+          if (b.x + b.w > pw - 10) { b.x = pw - 10 - b.w; b.vx *= -0.6; }
+          if (pitZeroG && b.y < 84) { b.y = 84; b.vy *= -0.65; }
+          if (b.y + b.h > floorY) { b.y = floorY - b.h; b.vy *= -0.45; b.vx *= 0.9; }
+        }
+      }
+      for (let i = 0; i < pitBodies.length; i++) {
+        for (let j = i + 1; j < pitBodies.length; j++) {
+          const a = pitBodies[i], b = pitBodies[j];
+          const dx = (a.x + a.w / 2) - (b.x + b.w / 2);
+          const dy = (a.y + a.h / 2) - (b.y + b.h / 2);
+          const px = (a.w + b.w) / 2 - Math.abs(dx);
+          const py = (a.h + b.h) / 2 - Math.abs(dy);
+          if (px > 0 && py > 0) {
+            if (px < py) {
+              const s = dx < 0 ? -px * 0.5 : px * 0.5;
+              if (a !== pitDrag) { a.x += s; a.vx += s * 0.12; }
+              if (b !== pitDrag) { b.x -= s; b.vx -= s * 0.12; }
+            } else {
+              const s = dy < 0 ? -py * 0.5 : py * 0.5;
+              if (a !== pitDrag) { a.y += s; a.vy *= 0.72; }
+              if (b !== pitDrag) { b.y -= s; b.vy *= 0.72; }
+            }
+          }
+        }
+      }
+      for (const b of pitBodies) {
+        pctx.save();
+        pctx.translate(b.x + b.w / 2, b.y + b.h / 2);
+        pctx.rotate(b.angle);
+        pctx.shadowColor = 'rgba(18, 19, 22, 0.14)';
+        pctx.shadowBlur = 12;
+        pctx.shadowOffsetY = 4;
+        pctx.fillStyle = b.project.featured ? b.project.accent : '#ffffff';
+        pctx.beginPath();
+        pctx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2);
+        pctx.fill();
+        pctx.shadowColor = 'transparent';
+        const hi = b === pitHover || b === pitDrag;
+        pctx.lineWidth = hi ? 2.5 : 1.25;
+        pctx.strokeStyle = hi ? '#121316' : 'rgba(18,19,22,0.16)';
+        pctx.stroke();
+        if (!b.project.featured) {
+          pctx.fillStyle = b.project.accent;
+          pctx.beginPath();
+          pctx.arc(-b.w / 2 + 15, 0, 4.5, 0, Math.PI * 2);
+          pctx.fill();
+        }
+        pctx.fillStyle = '#121316';
+        pctx.font = '700 13px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+        pctx.textAlign = 'center';
+        pctx.textBaseline = 'middle';
+        pctx.fillText(b.label, b.project.featured ? 0 : 5, 0.5);
+        pctx.restore();
+      }
+    }
+
+    function mainLoop() {
+      if (!motionPaused) {
+        ft += 0.012;
+        drawFluid();
+      }
+      drawScope();
+      stepPit();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* ---------- RENDER UI ---------- */
+    function render() {
+      const lang = getLang();
+      const totals = getTotals();
+      const cur = FEATURED.find(p => p.id === selectedFeaturedId) || FEATURED[0];
+
+      document.title = lang === 'zh' ? 'Mulight — 沐光创意开源展厅' : 'Mulight — Interactive GitHub Studio';
+      document.getElementById('nav-console').textContent = lang === 'zh' ? '互动展台' : 'Console';
+      document.getElementById('nav-archive').textContent = lang === 'zh' ? '全部仓库' : 'Archive';
+      document.getElementById('nav-play').textContent = lang === 'zh' ? '物理沙盒' : 'Physics';
+      document.getElementById('motion-toggle').textContent =
+        motionPaused ? (lang === 'zh' ? '播放光场' : 'Play fluid') : (lang === 'zh' ? '暂停光场' : 'Pause fluid');
+
+      document.getElementById('hero-title').textContent =
+        lang === 'zh' ? '光影、代码与可玩的实验场' : 'Light, Code & Playable Worlds';
+      document.getElementById('hero-copy').textContent = PROFILE.tagline[lang];
+      document.getElementById('hero-cta').textContent = lang === 'zh' ? '启动作品控制台 ↓' : 'Open Console Deck ↓';
+
+      document.getElementById('mood-bar').innerHTML = MOODS.map(m => `
+        <button type="button" role="tab" class="mood-pill" data-mood="${m.id}" aria-selected="${moodIdx === m.id}">${m[lang]}</button>
+      `).join('');
+      document.querySelectorAll('.mood-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          moodIdx = Number(btn.dataset.mood);
+          drawFluid();
+          render();
+        });
+      });
+
+      // Hybrid Deck
+      document.getElementById('console-heading').textContent = lang === 'zh' ? '旗舰作品控制台' : 'Flagship Console Deck';
+      document.getElementById('console-sub').textContent =
+        lang === 'zh'
+          ? '融合硬件合成器按键与实体卡带读卡槽：点选任意卡带切换示波波形、触发音阶并启动在线体验。'
+          : 'Tactile hardware synth meets collectible cartridges — pick any module to audition its waveform and launch.';
+      document.getElementById('oled-glow').style.background =
+        `radial-gradient(circle at 88% 15%, ${cur.accent}, transparent 60%)`;
+      document.getElementById('oled-code').textContent = `${cur.code} · HeyMulight/${cur.name}`;
+      document.getElementById('oled-code').style.color = cur.accent;
+      document.getElementById('oled-kind').textContent = cur.kind[lang];
+      document.getElementById('oled-title').textContent = cur.title[lang];
+      document.getElementById('oled-desc').textContent = cur.desc[lang];
+      document.getElementById('oled-specs').innerHTML = `<span>${cur.lang}</span><span>★ ${cur.stars}</span><span>${cur.updated}</span>`;
+      document.getElementById('oled-actions').innerHTML = `
+        ${cur.demoUrl ? `<a class="btn-primary" href="${cur.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
+        <a class="${cur.demoUrl ? 'btn-ghost' : 'btn-primary'}" href="${cur.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'GitHub Repo ↗'}</a>
+      `;
+
+      document.getElementById('sound-toggle').textContent = lang === 'zh' ? (soundOn ? '音效：开' : '音效：关') : (soundOn ? 'Audio: On' : 'Audio: Off');
+      document.getElementById('sound-toggle').setAttribute('aria-pressed', String(soundOn));
+      document.getElementById('deck-prev').textContent = lang === 'zh' ? '← 上一盒' : '← Prev';
+      document.getElementById('deck-next').textContent = lang === 'zh' ? '下一盒 →' : 'Next →';
+      document.getElementById('deck-wave').textContent = `${lang === 'zh' ? '音色' : 'Wave'} ${waveNames[waveIdx]}`;
+
+      document.getElementById('cart-rack').innerHTML = FEATURED.map(p => `
+        <button type="button" class="cart-slot ${p.id === selectedFeaturedId ? 'is-active' : ''}" data-fid="${p.id}" style="--c-accent:${p.accent}">
+          <div class="cart-top-rail" aria-hidden="true"></div>
+          <div class="cart-inner">
+            <div class="cart-row">
+              <span>${p.code}</span>
+              <span>${p.stars > 0 ? '★ ' + p.stars : (p.demoUrl ? 'Live' : p.updated)}</span>
+            </div>
+            <div>
+              <div class="cart-name">${p.title[lang]}</div>
+              <div class="cart-kind" style="margin-top:5px;">${p.kind[lang]}</div>
+            </div>
+            <div class="cart-row">
+              <span>${p.lang}</span>
+              <span>${p.demoUrl ? (lang === 'zh' ? '在线可玩' : 'Demo') : 'Repo'}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+      document.querySelectorAll('.cart-slot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = FEATURED.find(p => p.id === btn.dataset.fid);
+          if (!item) return;
+          selectedFeaturedId = item.id;
+          playTone(item.freq);
+          render();
+        });
+      });
+
+      // Archive
+      document.getElementById('archive-heading').textContent = lang === 'zh' ? '全部精选仓库' : 'Complete Curated Archive';
+      document.getElementById('archive-sub').textContent =
+        lang === 'zh'
+          ? `精选 2026 核心公开项目 ${totals.count} 个 · 累计 ★ ${totals.stars} · ${totals.demos} 个在线体验`
+          : `${totals.count} curated 2026 repos · ★ ${totals.stars} total stars · ${totals.demos} live demos`;
+      document.getElementById('search-input').placeholder = lang === 'zh' ? '筛选项目名或关键词…' : 'Filter repos or keywords…';
+
+      document.getElementById('cat-tabs').innerHTML = CATEGORIES.map(c => `
+        <button type="button" role="tab" data-cat="${c.id}" aria-selected="${activeCat === c.id}">${c[lang]}</button>
+      `).join('');
+      document.querySelectorAll('#cat-tabs button').forEach(btn => {
+        btn.addEventListener('click', () => { activeCat = btn.dataset.cat; render(); });
+      });
+
+      const q = query.trim().toLowerCase();
+      const filtered = PROJECTS.filter(p => {
+        if (activeCat !== 'all' && p.category !== activeCat) return false;
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) || p.title.zh.toLowerCase().includes(q) || p.title.en.toLowerCase().includes(q) || p.desc.zh.toLowerCase().includes(q) || p.desc.en.toLowerCase().includes(q);
+      });
+
+      document.getElementById('archive-list').innerHTML = filtered.map(p => `
+        <div class="archive-row">
+          <a class="ar-title" href="${p.repoUrl}" target="_blank" rel="noreferrer">
+            <span class="ar-dot" style="background:${p.accent}"></span>
+            <span>${p.title[lang]}</span>
+          </a>
+          <div class="ar-desc">${p.desc[lang]}</div>
+          <div class="ar-meta">${p.lang} · ★${p.stars}</div>
+          <div class="ar-links">
+            ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color:${p.accent}">Demo ↗</a>` : ''}
+            <a href="${p.repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      `).join('');
+
+      // Physics Pit HUD
+      document.getElementById('pit-title').textContent = lang === 'zh' ? '重力项目池 · 抓住随便甩' : 'Gravity Project Pit · Grab & Fling';
+      document.getElementById('pit-sub').textContent =
+        lang === 'zh'
+          ? '按住任意胶囊积木拖拽碰撞，轻点直接弹出项目详情与 Demo 入口。'
+          : 'Drag and toss any capsule across the pit, or click one to inspect its repo and live demo.';
+      document.getElementById('pit-zerog').textContent = lang === 'zh' ? (pitZeroG ? '失重：开' : '失重模式') : (pitZeroG ? 'Zero-G: On' : 'Zero-G');
+      document.getElementById('pit-shake').textContent = lang === 'zh' ? '震一下' : 'Shake';
+      document.getElementById('pit-redrop').textContent = lang === 'zh' ? '重新掉落' : 'Re-drop';
+
+      // Parallel Universes Footer
+      document.getElementById('portal-heading').textContent = lang === 'zh' ? '平行宇宙 · 全屏切换 5 种独立形态' : 'Parallel Universes · Fullscreen Modes';
+      document.getElementById('portal-sub').textContent =
+        lang === 'zh'
+          ? '也可以随时通过右下角「切换形态」胶囊在 5 种完整网页宇宙里自由穿梭。'
+          : 'Switch freely across all 5 full-page interactive universes from here or the bottom-right dock.';
+
+      const portals = [
+        { href: './02-hardware.html', title: { zh: '02 硬件合成台', en: '02 Hardware Deck' }, sub: { zh: '19 枚发声机械按键', en: '19 tactile synth pads' } },
+        { href: './04-cartridge.html', title: { zh: '04 实体卡带柜', en: '04 Cartridge Shelf' }, sub: { zh: '可抽出卡带插槽', en: 'Snap-in media bay' } },
+        { href: './08-os.html', title: { zh: '08 MulightOS', en: '08 MulightOS' }, sub: { zh: '拖拽窗口与交互终端', en: 'Draggable desktop + zsh' } },
+        { href: './13-physics.html', title: { zh: '13 全屏物理沙盒', en: '13 Physics Toy' }, sub: { zh: '满屏重力碰撞游乐场', en: 'Fullscreen gravity arena' } },
+        { href: './14-fluid.html', title: { zh: '14 纯液态光场', en: '14 Liquid Light' }, sub: { zh: '极简沉浸展厅版', en: 'Pure fluid exhibition' } }
+      ];
+      document.getElementById('portal-grid').innerHTML = portals.map(pt => `
+        <a class="portal-card" href="${pt.href}">
+          <strong>${pt.title[lang]} ↗</strong>
+          <span>${pt.sub[lang]}</span>
+        </a>
+      `).join('');
+    }
+
+    function stepFeatured(delta) {
+      const idx = FEATURED.findIndex(p => p.id === selectedFeaturedId);
+      const next = FEATURED[(idx + delta + FEATURED.length) % FEATURED.length];
+      selectedFeaturedId = next.id;
+      playTone(next.freq);
+      render();
+    }
+
+    document.getElementById('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; render(); });
+    document.getElementById('sound-toggle').addEventListener('click', () => { soundOn = !soundOn; render(); });
+    document.getElementById('deck-prev').addEventListener('click', () => stepFeatured(-1));
+    document.getElementById('deck-next').addEventListener('click', () => stepFeatured(1));
+    document.getElementById('deck-wave').addEventListener('click', () => {
+      waveIdx = (waveIdx + 1) % waves.length;
+      const cur = FEATURED.find(p => p.id === selectedFeaturedId) || FEATURED[0];
+      playTone(cur.freq);
+      render();
+    });
+    document.getElementById('search-input').addEventListener('input', e => { query = e.target.value; render(); });
+
+    document.getElementById('pit-zerog').addEventListener('click', () => {
+      pitZeroG = !pitZeroG;
+      document.getElementById('pit-zerog').setAttribute('aria-pressed', String(pitZeroG));
+      if (pitZeroG) {
+        for (const b of pitBodies) { b.vy -= 4.5 + Math.random() * 4; b.vx += (Math.random() - 0.5) * 5; }
+      }
+      render();
+    });
+    document.getElementById('pit-shake').addEventListener('click', () => {
+      for (const b of pitBodies) { b.vy -= 9 + Math.random() * 8; b.vx += (Math.random() - 0.5) * 12; }
+    });
+    document.getElementById('pit-redrop').addEventListener('click', () => {
+      if (pitZeroG) {
+        pitZeroG = false;
+        document.getElementById('pit-zerog').setAttribute('aria-pressed', 'false');
+        render();
+      }
+      spawnPit();
+    });
+
+    window.addEventListener('resize', () => { resizeFluid(); resizePit(); spawnPit(); });
+    window.addEventListener('mulight:langchange', () => { render(); spawnPit(); });
+
+    resizeFluid();
+    resizePit();
+    render();
+    spawnPit();
+    mainLoop();
+    syncLiveStars(() => { render(); spawnPit(); });
+  </script>
+</body>
+</html>
