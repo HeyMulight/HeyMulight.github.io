@@ -7,8 +7,8 @@ export const PROFILE = {
   zhName: '沐光',
   avatar: 'https://avatars.githubusercontent.com/u/129591052?v=4',
   githubUrl: 'https://github.com/HeyMulight',
-  xHandle: '@Mulgiht',
-  xUrl: 'https://x.com/Mulgiht',
+  xHandle: '@Mulight',
+  xUrl: 'https://x.com/Mulight',
   siteUrl: 'https://heymulight.com/',
   tagline: {
     zh: 'AI 创意工程师 · 把 3D 空间、游戏机制、音效工具与 Agent 技能做成可玩的作品',
