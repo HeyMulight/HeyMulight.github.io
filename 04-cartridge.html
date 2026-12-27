@@ -10,6 +10,15 @@
 <meta property="og:image" content="https://heymulight.com/cartridges/keel-breakwater.webp">
 <meta property="og:description" content="选一盒卡带，播放短片、试玩游戏，或在沙盘里搭一座未来城市。">
 <link rel="stylesheet" href="./shared/cartridges.css">
+  <link rel="modulepreload" href="./data/projects.js?v=links-2">
+  <link rel="modulepreload" href="./data/cartridges.js?v=links-3">
+  <link rel="modulepreload" href="./shared/cartridges.js?v=links-3">
+<style>
+.direct{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));width:100%}
+.direct strong{grid-column:1/-1;margin-bottom:6px}
+.direct a{display:flex;align-items:center;padding:15px 12px;line-height:1.5;border:1px solid #ffffff24;border-left:3px solid var(--ink,#8ee2da);border-radius:10px;background:#151d25;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.direct a:hover,.direct a:focus-visible,.direct a:target{background:#23303c;outline:2px solid var(--ink,#8ee2da)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -18,7 +27,21 @@
 <div class="hero"><div><div class="eyebrow">04 &nbsp; / &nbsp; CARTRIDGE LIBRARY</div><h1 id="name">实体卡带收藏柜</h1></div>
 <label class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L22 22"/></svg><input id="q" type="search" autocomplete="off"><kbd id="slash">/</kbd><button type="button" id="clear" hidden>×</button></label></div>
 <div class="filters"><div class="labels" id="labels"></div><span class="result" aria-live="polite" id="count"></span></div>
-<main><section id="rack" aria-label="作品"></section><aside id="dock" aria-label="作品详情"><article class="reader">
+<main><section id="rack" aria-label="作品">
+<div class="direct"><strong>作品直达</strong>
+<a id="keel-breakwater" href="./cartridges/keel-breakwater.mp4" style="--ink:#ff956a">播放 · Keel · 雨夜机甲 ↗</a>
+<a id="nightfall-09" href="./cartridges/nightfall-09.mp4" style="--ink:#7ce1c9">播放 · 夜航 09 ↗</a>
+<a id="hades-roguelike-release" href="https://heymulight.com/hades-roguelike-release/" style="--ink:#f43f5e">冥界无尽录 ↗</a>
+<a id="ai-puppet-studio" href="https://heymulight.com/ai-puppet-studio/" style="--ink:#38bdf8">AI Puppet Studio ↗</a>
+<a id="squeek-grove" href="https://mulpx.com/" style="--ink:#84cc16">仓鼠花园 Squeek Grove ↗</a>
+<a id="50-sfx-studio" href="https://heymulight.com/50-sfx-studio/" style="--ink:#fb923c">50 SFX 免费音效库 ↗</a>
+<a id="liujing-360" href="https://heymulight.com/liujing-360/" style="--ink:#e879f9">六境 · 6K 360° ↗</a>
+<a id="cyber-pulse-apex-titan" href="https://heymulight.com/cyber-pulse-apex-titan/" style="--ink:#22d3ee">赛博脉冲：终焉泰坦 V5 ↗</a>
+<a id="blender-kitchen" href="./cartridges/blender-kitchen.mp4" style="--ink:#60a5fa">播放 · Blender 全自动 3D 厨房 ↗</a>
+<a id="clip-workbench" href="https://heymulight.com/clip-workbench/" style="--ink:#a78bfa">浏览器视频切片台 ↗</a>
+<a id="city-forge-studio" href="https://heymulight.com/city-forge-studio/" style="--ink:#10b981">City Forge 未来城市 ↗</a>
+<a id="fomo-firewall" href="https://fomo-firewall-pearl.vercel.app" style="--ink:#fb7185">FOMO 情绪防火墙 ↗</a>
+<a href="./#archive">全部作品 ↗</a></div></section><aside id="dock" aria-label="作品详情" hidden><article class="reader">
 <div class="slot"></div><div class="top"><span><i class="light"></i><span id="slot"></span></span><div class="shift"><button id="prev">←</button><button id="next">→</button><button id="close">×</button></div></div>
 <button class="big" id="expand"><img id="view" alt=""><span>⤢</span></button>
 <h2 id="current"></h2><div id="spec" class="spec"></div><p class="desc" id="desc"></p>
@@ -33,6 +56,6 @@
 <dialog id="cinema" aria-labelledby="cinema-title"><div class="row"><b id="cinema-title"></b><button type="button" id="exit-film" aria-label="关闭 / Close">×</button></div>
 <video id="screen" controls playsinline preload="none"></video>
 <p id="movie-error" hidden></p></dialog>
-<noscript>浏览卡带和播放影片需要 JavaScript。<a href="https://github.com/HeyMulight">前往 GitHub</a></noscript>
+<noscript>上方可直接观看影片或打开作品，启用 JavaScript 后可用搜索和互动卡带。<a href="https://github.com/HeyMulight">前往 GitHub</a></noscript>
 <script type="module" src="./shared/cartridges.js?v=links-3"></script>
 </body></html>

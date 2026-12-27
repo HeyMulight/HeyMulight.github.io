@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://heymulight.com/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <style>
     :root {
       --bg: #080a10;
@@ -812,6 +812,9 @@
       .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
     }
   </style>
+  <link rel="modulepreload" href="./data/projects.js">
+  <link rel="modulepreload" href="./shared/switcher.js">
+  <link rel="modulepreload" href="./data/cartridges.js?v=links-3">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -870,16 +873,16 @@
         <div class="oled-panel">
           <div class="oled-glow" id="oled-glow" aria-hidden="true"></div>
           <div class="oled-meta-top">
-            <span id="oled-code" style="font-weight:700;">ML-01</span>
-            <span id="oled-kind">AI SKILL</span>
+            <span id="oled-code" style="font-weight:700;">ML-20 · HeyMulight/keel-breakwater</span>
+            <span id="oled-kind">镜头手记</span>
           </div>
           <div class="oled-body">
-            <h3 id="oled-title"></h3>
-            <p id="oled-desc"></p>
+            <h3 id="oled-title">Keel · 雨夜机甲</h3>
+            <p id="oled-desc">雨夜里的六秒钟，跟着机甲落脚的瞬间看水花如何散开。</p>
           </div>
           <div class="oled-foot">
             <div class="oled-specs" id="oled-specs"></div>
-            <div class="oled-actions" id="oled-actions"></div>
+            <div class="oled-actions" id="oled-actions"><a class="btn-primary" href="./cartridges/keel-breakwater.mp4">播放短片 ↗</a><a class="btn-ghost" href="https://github.com/HeyMulight/keel-breakwater">GitHub ↗</a></div>
           </div>
         </div>
 
@@ -915,7 +918,30 @@
       <input type="search" class="search-input" id="search-input" placeholder="筛选项目或技术栈…" />
     </div>
 
-    <div class="archive-list" id="archive-list"></div>
+    <div class="archive-list" id="archive-list">
+      <!-- Direct links remain usable when a module is slow or unavailable. -->
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/human-social-copy"><span class="ar-dot" style="background:#f59e0b"></span><span>Human Social Copy</span></a><div class="ar-desc">AI 写作模块</div><div class="ar-meta">Skill / MD</div><div class="ar-links"><a href="https://github.com/HeyMulight/human-social-copy">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/ai-puppet-studio"><span class="ar-dot" style="background:#38bdf8"></span><span>AI Puppet Studio</span></a><div class="ar-desc">WEBGL2 引擎</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://heymulight.com/ai-puppet-studio/" style="color:#38bdf8">体验 ↗</a><a href="https://github.com/HeyMulight/ai-puppet-studio">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/city-forge-studio"><span class="ar-dot" style="background:#10b981"></span><span>City Forge 未来城市</span></a><div class="ar-desc">3D 城市沙盘</div><div class="ar-meta">Three.js</div><div class="ar-links"><a href="https://heymulight.com/city-forge-studio/" style="color:#10b981">体验 ↗</a><a href="https://github.com/HeyMulight/city-forge-studio">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/50-sfx-studio"><span class="ar-dot" style="background:#fb923c"></span><span>50 SFX 免费音效库</span></a><div class="ar-desc">声音工坊磁带</div><div class="ar-meta">Web Audio</div><div class="ar-links"><a href="https://heymulight.com/50-sfx-studio/" style="color:#fb923c">体验 ↗</a><a href="https://github.com/HeyMulight/50-sfx-studio">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/liujing-360"><span class="ar-dot" style="background:#e879f9"></span><span>六境 · 6K 360°</span></a><div class="ar-desc">6K 全景胶片</div><div class="ar-meta">Panoramic Web</div><div class="ar-links"><a href="https://heymulight.com/liujing-360/" style="color:#e879f9">体验 ↗</a><a href="https://github.com/HeyMulight/liujing-360">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/hades-roguelike-release"><span class="ar-dot" style="background:#f43f5e"></span><span>冥界无尽录</span></a><div class="ar-desc">肉鸽游戏卡带</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://heymulight.com/hades-roguelike-release/" style="color:#f43f5e">体验 ↗</a><a href="https://github.com/HeyMulight/hades-roguelike-release">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/binance-wallet-multi"><span class="ar-dot" style="background:#eab308"></span><span>多钱包管理 Skill</span></a><div class="ar-desc">钱包会话</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/binance-wallet-multi">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/blender-kitchen"><span class="ar-dot" style="background:#60a5fa"></span><span>Blender 全自动 3D 厨房</span></a><div class="ar-desc">3D 建模蓝图</div><div class="ar-meta">Blender / Prompt</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#blender-kitchen" style="color:#60a5fa">体验 ↗</a><a href="https://github.com/HeyMulight/blender-kitchen">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/bsc-mint-preflight"><span class="ar-dot" style="background:#2dd4bf"></span><span>BSC Mint 预检雷达</span></a><div class="ar-desc">链上预检模块</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/bsc-mint-preflight">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/cyber-pulse-apex-titan"><span class="ar-dot" style="background:#22d3ee"></span><span>赛博脉冲：终焉泰坦 V5</span></a><div class="ar-desc">单文件街机</div><div class="ar-meta">HTML5 Game</div><div class="ar-links"><a href="https://heymulight.com/cyber-pulse-apex-titan/" style="color:#22d3ee">体验 ↗</a><a href="https://github.com/HeyMulight/cyber-pulse-apex-titan">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/squeek-grove"><span class="ar-dot" style="background:#84cc16"></span><span>仓鼠花园 Squeek Grove</span></a><div class="ar-desc">治愈经营卡带</div><div class="ar-meta">JavaScript</div><div class="ar-links"><a href="https://mulpx.com/" style="color:#84cc16">体验 ↗</a><a href="https://github.com/HeyMulight/squeek-grove">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/clip-workbench"><span class="ar-dot" style="background:#a78bfa"></span><span>浏览器视频切片台</span></a><div class="ar-desc">视频切片工具</div><div class="ar-meta">Python / Web</div><div class="ar-links"><a href="https://heymulight.com/clip-workbench/" style="color:#a78bfa">体验 ↗</a><a href="https://github.com/HeyMulight/clip-workbench">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/gpt63-blender-render-rules"><span class="ar-dot" style="background:#f97316"></span><span>Blender 电影级渲染规则</span></a><div class="ar-desc">渲染规范手册</div><div class="ar-meta">Rules / Skill</div><div class="ar-links"><a href="https://github.com/HeyMulight/gpt63-blender-render-rules">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/hot-tools-tweet"><span class="ar-dot" style="background:#ef4444"></span><span>热门工具自动推文机</span></a><div class="ar-desc">自动化流水线</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/hot-tools-tweet">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/creator-style-brain"><span class="ar-dot" style="background:#ec4899"></span><span>创作者风格手册</span></a><div class="ar-desc">写作分析</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/creator-style-brain">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/agent-id-hunter"><span class="ar-dot" style="background:#14b8a6"></span><span>Agent ID 链上猎手</span></a><div class="ar-desc">链上追踪器</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/agent-id-hunter">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/elysium-radar"><span class="ar-dot" style="background:#6366f1"></span><span>Elysium 99901 雷达</span></a><div class="ar-desc">ERC-404 雷达</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/elysium-radar">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/banker-lab"><span class="ar-dot" style="background:#94a3b8"></span><span>Standard Reserve 研究台</span></a><div class="ar-desc">金融推演台</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://github.com/HeyMulight/banker-lab">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/fomo-firewall"><span class="ar-dot" style="background:#fb7185"></span><span>FOMO 情绪防火墙</span></a><div class="ar-desc">风控冷静器</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://fomo-firewall-pearl.vercel.app" style="color:#fb7185">体验 ↗</a><a href="https://github.com/HeyMulight/fomo-firewall">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/keel-breakwater"><span class="ar-dot" style="background:#ff956a"></span><span>Keel · 雨夜机甲</span></a><div class="ar-desc">镜头手记</div><div class="ar-meta">Blender</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#keel-breakwater" style="color:#ff956a">体验 ↗</a><a href="https://github.com/HeyMulight/keel-breakwater">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/nightfall-09"><span class="ar-dot" style="background:#7ce1c9"></span><span>夜航 09</span></a><div class="ar-desc">镜头手记</div><div class="ar-meta">Blender</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#nightfall-09" style="color:#7ce1c9">体验 ↗</a><a href="https://github.com/HeyMulight/nightfall-09">GitHub ↗</a></div></div>
+    </div>
   </section>
 
   <!-- 4. Interactive Gravity Physics Finale -->
@@ -969,8 +995,8 @@
   </dialog>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=cartridges-21';
-    import { CARTRIDGES } from './data/cartridges.js';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
+    import { CARTRIDGES } from './data/cartridges.js?v=links-3';
     import { mountSwitcher } from './shared/switcher.js';
 
     mountSwitcher('main');

@@ -6,7 +6,7 @@
   <title>Mulight — Gravity Physics Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <style>
     :root {
       --bg: #f6f4ee;
@@ -260,6 +260,8 @@
       .toy-btn:hover { transform: none; }
     }
   </style>
+  <link rel="modulepreload" href="./data/projects.js">
+  <link rel="modulepreload" href="./shared/switcher.js">
 </head>
 <body>
   <section class="stage-wrap">
