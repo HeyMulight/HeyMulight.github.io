@@ -101,7 +101,7 @@ async function main() {
       kind: ov.kind || defaultKind(ov.category || detectCategory(repo)),
       desc: ov.desc,
       repoUrl: repo.html_url,
-      demoUrl: (repo.homepage || '').trim()
+      demoUrl: (ov.demoUrl || repo.homepage || '').trim()
     });
     nextNum++;
   }

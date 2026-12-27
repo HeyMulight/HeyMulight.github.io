@@ -9,13 +9,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heymulight.com/" />
   <meta property="og:title" content="Mulight — 光影、代码与可玩的实验场" />
-  <meta property="og:description" content="5 种平行宇宙互动形态 · 19 个精选开源项目：3D 空间、独立游戏、音效工坊与 AI Agent Skills。" />
+  <meta property="og:description" content="打开沐光卡带柜，看《雨夜机甲》和《夜航 09》，搭建未来城市，试玩独立游戏。" />
   <meta property="og:image" content="https://heymulight.com/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Mulgiht" />
   <meta name="twitter:creator" content="@Mulgiht" />
   <meta name="twitter:title" content="Mulight — 光影、代码与可玩的实验场" />
-  <meta name="twitter:description" content="5 种平行宇宙互动形态 · 19 个精选开源项目：3D 空间、独立游戏、音效工坊与 AI Agent Skills。" />
+  <meta name="twitter:description" content="打开沐光卡带柜，看《雨夜机甲》和《夜航 09》，搭建未来城市，试玩独立游戏。" />
   <meta name="twitter:image" content="https://heymulight.com/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -116,7 +116,7 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
       overflow: hidden;
     }
     #fluid-canvas {
@@ -138,26 +138,23 @@
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: 132px 28px 68px;
+      padding: 90px 28px 74px;
       display: grid;
-      gap: 28px;
+      grid-template-columns: minmax(0,1fr) clamp(300px, min(31vw,46vh), 406px);
+      gap: clamp(18px, 3vh, 40px) clamp(28px, 6vw, 80px);
     }
     .hero-title {
-      margin: 0;
-      font-size: clamp(2.65rem, 7.2vw, 6.6rem);
-      line-height: 0.96;
+      margin: 24px 0 20px;
+      font-size: clamp(2.65rem, 6.7vw, 6.4rem);
+      line-height: 1.12;
       letter-spacing: -0.04em;
       color: #ffffff;
       max-width: 16ch;
       text-wrap: balance;
     }
-    .hero-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-    }
+    .hero-intro { min-width:0; align-self:center; }
+    .hero-buttons { display:flex; align-items:center; gap:12px; margin-top:30px; }
+    .hero-buttons .secondary { background:#07102352; color:white; box-shadow:inset 0 0 0 1px #ffffff52; }
     .hero-copy {
       margin: 0;
       font-size: 16px;
@@ -179,6 +176,40 @@
       transition: transform 180ms var(--ease);
     }
     .hero-cta:hover { transform: translateY(-2px); }
+    .nav-links #nav-shelf {
+      color:white; padding:7px 14px; border-radius:999px; background:#0e1b355c;
+      border:1px solid #ffffff55; display:inline-flex; align-items:center; gap:7px;
+    }
+    #nav-shelf::before, .hero-kicker::before {
+      content:""; display:inline-block; width:19px; height:10px;
+      background:repeating-linear-gradient(112deg,#9bf6df 0 3px,transparent 3px 6px);
+    }
+    .nav-links #nav-shelf:hover { background:#172c43; }
+    .hero-kicker, .premieres-label, .film-label small {
+      font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;
+      letter-spacing:.105em; color:#d2e6f6;
+    }
+    .hero-kicker { display:flex; gap:11px; align-items:center; }
+    .hero-kicker::before { width:30px; height:14px; }
+    .premieres { display:grid; gap:13px; min-width:0; align-self:center; }
+    .premieres-label, .film-label { display:flex; align-items:center; justify-content:space-between; gap:7px; }
+    .premieres-label span:first-child { color:white; font:600 14px/1.45 system-ui,sans-serif; }
+    .premieres-label span:last-child { font-size:11px; opacity:.82; }
+    .film-cover {
+      display:block; background:#0b121df2; border-radius:14px; padding:6px; border:1px solid #ffffff45;
+      box-shadow:0 13px 32px #0004, inset 0 1px 1px #ffffff1a; color:white;
+      transition:transform .2s ease, border-color .2s; text-decoration:none; overflow:hidden;
+    }
+    .film-cover:hover,.film-cover:focus-visible { transform:translate(-4px,-2px); border-color:var(--film); }
+    .film-cover img { width:100%; display:block; aspect-ratio:2.34; object-fit:cover; border-radius:9px 9px 4px 4px; }
+    .film-label { padding:9px 10px 4px; }
+    .film-label b { display:flex; gap:10px; align-items:center; font-size:15px; }
+    .film-label b:before { content:''; width:10px; height:12px; background:var(--film); clip-path:polygon(0 0,100% 50%,0 100%); }
+    .film-label small { font-size:11px; letter-spacing:.04em; color:#bccbd8; }
+    .hero .mood-bar { grid-column:1/-1; }
+    .hero .mood-pill { font-size:12px; }
+    .deck-cover { width:100%; aspect-ratio:1.94; object-fit:contain; display:block; background:#0a1019; }
+    .cart-slot .cart-inner { width:100%; }
 
     .mood-bar {
       display: flex;
@@ -428,7 +459,7 @@
     /* Cartridge / Tactile Pad Rack */
     .cart-rack {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
     }
     .cart-slot {
@@ -725,21 +756,59 @@
     }
     .dlg-content p { margin: 0; font-size: var(--text-body); line-height: 1.65; color: #cfd6e3; }
 
+    html[lang="en"] .hero-title { font-size:clamp(34px,5.2vw,76px); }
     @media (max-width: 980px) {
+      .nav-links .hide-sm { display:none; }
+      .hero-title { font-size:clamp(40px,6.2vw,62px); }
       .console-top { grid-template-columns: 1fr; }
       .cart-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .archive-row { grid-template-columns: 1fr auto; gap: 10px; }
       .ar-desc, .ar-meta { display: none; }
     }
+    @media (max-width: 780px) {
+      .hero-inner { grid-template-columns:minmax(0,1fr); padding:92px 24px 86px; gap:24px; }
+      .hero-title { margin:15px 0; font-size:clamp(40px,10.8vw,66px); }
+      .hero-copy { font-size:14px; }
+      .hero-buttons { margin-top:20px; gap:9px; }
+      .hero-buttons a { padding:12px 18px; }
+      .premieres { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .premieres-label { grid-column:span 2; }
+      .film-label { flex-direction:column; align-items:flex-start; gap:4px; padding:7px; }
+      .film-label b { font-size:14px; gap:6px; }
+      .film-label small { font-size:10px; }
+      .film-cover { padding:4px; border-radius:11px; }
+      .film-cover img { aspect-ratio:1.85; }
+      .hero .mood-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+      .hero .mood-pill { padding:8px 4px; font-size:11px; }
+      .header-inner { gap:8px; }
+      .nav-links { gap:12px; }
+    }
     @media (max-width: 560px) {
       .header-inner, .hero-inner, .section, .physics-section, .universe-footer { padding-left: 16px; padding-right: 16px; }
       .hybrid-deck { padding: 18px; border-radius: 22px; }
-      .nav-links { gap: 14px; }
+      .wordmark { font-size:16px; }
+      .nav-links { gap:10px; }
+      .nav-links a, .nav-links button { font-size:12px; }
+      .nav-links #nav-shelf { padding:6px 9px; }
+      #nav-shelf::before { display:none; }
+      .hero-kicker { font-size:10px; }
+      .hero-buttons a { font-size:13px; padding:11px 15px; }
+      .hero-inner { padding-block:85px 76px; }
+      .cart-slot .cart-inner { padding:12px 9px; }
+      .cart-slot .cart-name { overflow-wrap:anywhere; font-size:14px; }
+      .cart-slot .cart-row { font-size:10px; }
       .nav-links .hide-sm { display: none; }
       .physics-shell { height: 520px; }
     }
+    @media (max-width: 400px) {
+      .nav-links > a[href^="https://github.com"] { display:none; }
+      .hero-buttons a { padding:11px 12px; }
+      .hero-inner { gap:19px; }
+    }
     @media (prefers-reduced-motion: reduce) {
+      .film-cover { transition:none; }
+      .film-cover:hover { transform:none; }
       .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
     }
   </style>
@@ -749,11 +818,12 @@
     <div class="header-inner">
       <a class="wordmark display" href="#top">MULIGHT</a>
       <nav class="nav-links">
+        <a href="./04-cartridge.html" id="nav-shelf">卡带柜</a>
         <a href="#console" id="nav-console" class="hide-sm">互动展台</a>
         <a href="#archive" id="nav-archive" class="hide-sm">全部仓库</a>
         <a href="#playground" id="nav-play" class="hide-sm">物理沙盒</a>
         <button type="button" id="motion-toggle">暂停光场</button>
-        <a href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X ↗</a>
+        <a class="hide-sm" href="https://x.com/Mulgiht" target="_blank" rel="noreferrer">X ↗</a>
         <a href="https://github.com/HeyMulight" target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -764,11 +834,26 @@
     <canvas id="fluid-canvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1 class="hero-title display" id="hero-title">光影、代码与可玩的实验场</h1>
-      <div class="hero-bottom">
-        <p class="hero-copy" id="hero-copy"></p>
-        <a class="hero-cta" href="#console" id="hero-cta">启动作品控制台 ↓</a>
+      <div class="hero-intro">
+        <div class="hero-kicker">MULIGHT &nbsp; / &nbsp; INTERACTIVE STUDIO</div>
+        <h1 class="hero-title display" id="hero-title">光影、代码与<br>可玩的实验场</h1>
+        <p class="hero-copy" id="hero-copy">沐光的独立游戏、三维短片、声音与创作工具。</p>
+        <div class="hero-buttons">
+          <a class="hero-cta" href="./04-cartridge.html" id="hero-shelf">打开卡带柜 →</a>
+          <a class="hero-cta secondary" href="#console" id="hero-cta">互动展台 ↓</a>
+        </div>
       </div>
+      <aside class="premieres">
+        <div class="premieres-label"><span id="premieres-title">精选短片</span><span>BLENDER &nbsp; / &nbsp; 24 FPS</span></div>
+        <a href="./04-cartridge.html#keel-breakwater" class="film-cover" style="--film:#ff935f">
+          <img src="./cartridges/keel-breakwater.webp" alt="" fetchpriority="high">
+          <span class="film-label"><b id="keel-label">雨夜机甲</b><small>ML–20 &nbsp; / &nbsp; 00:06</small></span>
+        </a>
+        <a href="./04-cartridge.html#nightfall-09" class="film-cover" style="--film:#83e4ce">
+          <img src="./cartridges/nightfall-09.webp" alt="" fetchpriority="high">
+          <span class="film-label"><b id="night-label">夜航 09</b><small>ML–21 &nbsp; / &nbsp; 00:36</small></span>
+        </a>
+      </aside>
       <div class="mood-bar" role="tablist" id="mood-bar" aria-label="Fluid mood presets"></div>
     </div>
   </section>
@@ -884,7 +969,8 @@
   </dialog>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=cartridges-21';
+    import { CARTRIDGES } from './data/cartridges.js';
     import { mountSwitcher } from './shared/switcher.js';
 
     mountSwitcher('main');
@@ -897,11 +983,14 @@
     ];
 
     const FEATURED = PROJECTS.filter(p => p.featured);
+    const spotlight = ['keel-breakwater', 'nightfall-09'];
+    const featuredRank = p => spotlight.includes(p.id) ? spotlight.indexOf(p.id) : spotlight.length;
+    FEATURED.sort((a,b) => featuredRank(a) - featuredRank(b));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let moodIdx = 0;
     let motionPaused = reduceMotion;
-    let selectedFeaturedId = FEATURED[1].id; // AI Puppet Studio
+    let selectedFeaturedId = FEATURED[0].id;
     let activeCat = 'all';
     let query = '';
     let soundOn = true;
@@ -1222,10 +1311,16 @@
       document.getElementById('motion-toggle').textContent =
         motionPaused ? (lang === 'zh' ? '播放光场' : 'Play fluid') : (lang === 'zh' ? '暂停光场' : 'Pause fluid');
 
-      document.getElementById('hero-title').textContent =
-        lang === 'zh' ? '光影、代码与可玩的实验场' : 'Light, Code & Playable Worlds';
-      document.getElementById('hero-copy').textContent = PROFILE.tagline[lang];
-      document.getElementById('hero-cta').textContent = lang === 'zh' ? '启动作品控制台 ↓' : 'Open Console Deck ↓';
+      const zh = lang === 'zh';
+      document.documentElement.lang = zh ? 'zh-CN' : 'en';
+      document.getElementById('hero-title').innerHTML = zh ? '光影、代码与<br>可玩的实验场' : 'Light, Code<br>&amp; Playable<br>Worlds';
+      document.getElementById('hero-copy').textContent = zh ? '沐光的独立游戏、三维短片、声音与创作工具。' : 'Indie games, 3D shorts, sound and creative tools by Mulight.';
+      document.getElementById('nav-shelf').textContent = zh ? '卡带柜' : 'Cartridges';
+      document.getElementById('hero-shelf').textContent = zh ? '打开卡带柜 →' : 'Browse cartridges →';
+      document.getElementById('hero-cta').textContent = zh ? '互动展台 ↓' : 'Console ↓';
+      document.getElementById('premieres-title').textContent = zh ? '精选短片' : 'Featured shorts';
+      document.getElementById('keel-label').textContent = zh ? '雨夜机甲' : 'Keel';
+      document.getElementById('night-label').textContent = zh ? '夜航 09' : 'Nightfall 09';
 
       document.getElementById('mood-bar').innerHTML = MOODS.map(m => `
         <button type="button" role="tab" class="mood-pill" data-mood="${m.id}" aria-selected="${moodIdx === m.id}">${m[lang]}</button>
@@ -1266,6 +1361,7 @@
       document.getElementById('cart-rack').innerHTML = FEATURED.map(p => `
         <button type="button" class="cart-slot ${p.id === selectedFeaturedId ? 'is-active' : ''}" data-fid="${p.id}" style="--c-accent:${p.accent}">
           <div class="cart-top-rail" aria-hidden="true"></div>
+          <img class="deck-cover" loading="lazy" alt="" src="${CARTRIDGES[p.id]?.poster || './og-cover.png'}">
           <div class="cart-inner">
             <div class="cart-row">
               <span>${p.code}</span>
@@ -1277,7 +1373,7 @@
             </div>
             <div class="cart-row">
               <span>${p.lang}</span>
-              <span>${p.demoUrl ? (lang === 'zh' ? '在线可玩' : 'Demo') : 'Repo'}</span>
+              <span>${p.demoUrl ? (lang === 'zh' ? '在线体验' : 'Demo') : 'Repo'}</span>
             </div>
           </div>
         </button>
@@ -1311,7 +1407,9 @@
       const filtered = PROJECTS.filter(p => {
         if (activeCat !== 'all' && p.category !== activeCat) return false;
         if (!q) return true;
-        return p.name.toLowerCase().includes(q) || p.title.zh.toLowerCase().includes(q) || p.title.en.toLowerCase().includes(q) || p.desc.zh.toLowerCase().includes(q) || p.desc.en.toLowerCase().includes(q);
+        const guide = CARTRIDGES[p.id];
+        const haystack = [p.name, p.title.zh, p.title.en, p.desc.zh, p.desc.en, p.lang, p.code, guide?.keys, ...(guide?.topics || [])].join(' ').toLowerCase();
+        return q.split(/\s+/).every(word => haystack.includes(word));
       });
 
       document.getElementById('archive-list').innerHTML = filtered.map(p => `
@@ -1347,8 +1445,8 @@
           : 'Switch freely across all 5 full-page interactive universes from here or the bottom-right dock.';
 
       const portals = [
-        { href: './02-hardware.html', title: { zh: '02 硬件合成台', en: '02 Hardware Deck' }, sub: { zh: '19 枚发声机械按键', en: '19 tactile synth pads' } },
-        { href: './04-cartridge.html', title: { zh: '04 实体卡带柜', en: '04 Cartridge Shelf' }, sub: { zh: '可抽出卡带插槽', en: 'Snap-in media bay' } },
+        { href: './02-hardware.html', title: { zh: '02 硬件合成台', en: '02 Hardware Deck' }, sub: { zh: '可演奏的项目按键', en: 'Playable project keys' } },
+        { href: './04-cartridge.html', title: { zh: '04 实体卡带柜', en: '04 Cartridge Shelf' }, sub: { zh: '搜作品、看短片、玩游戏', en: 'Search, watch and play' } },
         { href: './08-os.html', title: { zh: '08 MulightOS', en: '08 MulightOS' }, sub: { zh: '拖拽窗口与交互终端', en: 'Draggable desktop + zsh' } },
         { href: './13-physics.html', title: { zh: '13 全屏物理沙盒', en: '13 Physics Toy' }, sub: { zh: '满屏重力碰撞游乐场', en: 'Fullscreen gravity arena' } },
         { href: './14-fluid.html', title: { zh: '14 纯液态光场', en: '14 Liquid Light' }, sub: { zh: '极简沉浸展厅版', en: 'Pure fluid exhibition' } }

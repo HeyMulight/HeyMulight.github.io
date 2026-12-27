@@ -52,7 +52,7 @@
       "lang": "Three.js",
       "accent": "#10b981",
       "freq": 659.25,
-      "kind": { "zh": "3D 数字孪生", "en": "3D CITY TWIN" },
+      "kind": { "zh": "3D 城市沙盘", "en": "City builder" },
       "desc": {
         "zh": "React + Three.js 未来城市数字孪生设计台：模块化 3D 建筑搭建、实时数据看板与 5 种动态天气系统。",
         "en": "Futuristic modular 3D city builder in React + Three.js featuring live telemetry overlays and 5 dynamic weather systems."
@@ -108,7 +108,7 @@
       "lang": "Python",
       "accent": "#eab308",
       "freq": 493.88,
-      "kind": { "zh": "安全密钥芯片", "en": "WALLET CHIP" },
+      "kind": { "zh": "钱包会话", "en": "Wallet profiles" },
       "desc": {
         "zh": "币安 Agentic Wallet 多钱包管理 Skill：保留现有会话、按编号调用、登录与地址核验，默认只读安全模式。",
         "en": "Multi-wallet management skill for Binance Agentic Wallet with session persistence, indexed calls & read-only safety."
@@ -214,16 +214,16 @@
     },
     "creator-style-brain": {
       "code": "ML-15",
-      "title": { "zh": "Creator OS 五件套", "en": "Creator OS Suite (5×)" },
+      "title": { "zh": "创作者风格手册", "en": "Creator Style Brain" },
       "category": "ai",
       "featured": false,
       "lang": "Python",
       "accent": "#ec4899",
       "freq": 587.33,
-      "kind": { "zh": "创作者矩阵", "en": "CREATOR KIT" },
+      "kind": { "zh": "写作分析", "en": "Style analysis" },
       "desc": {
-        "zh": "风格大脑、选题库、脚本教练、视频工坊与增长分析 5 仓联动，组成完整的个人自媒体 AI 生产系统。",
-        "en": "Five modular repos (Style Brain, Idea Vault, Script Coach, Video Studio, Growth Analyst) for end-to-end publishing."
+        "zh": "用自己的文章提取句长、开头和段落习惯，再拿一篇新稿做对照。",
+        "en": "Analyze your own posts, turn patterns into a style guide and compare a draft."
       }
     },
     "agent-id-hunter": {
@@ -236,8 +236,8 @@
       "freq": 659.25,
       "kind": { "zh": "链上追踪器", "en": "CHAIN TRACKER" },
       "desc": {
-        "zh": "专注 Agent ID 赛道的链上监控与筛选脚本，快速捕获早期发射标的与活跃信号。",
-        "en": "Focused on-chain tracker for Agent ID launches, surfacing early signals and contract activity."
+        "zh": "币安 Agent ID 活动线索与 Mint 条件核对工具。对照公开来源检查报名、资格和截止时间，附只读 Python 脚本。",
+        "en": "Check campaign eligibility and separate verified requirements from open questions."
       }
     },
     "elysium-radar": {
@@ -264,8 +264,8 @@
       "freq": 783.99,
       "kind": { "zh": "金融推演台", "en": "RESEARCH DESK" },
       "desc": {
-        "zh": "非官方独立 Standard Reserve 研究台：可视化推演代币稀释、荷兰拍与反向挤兑博弈模型。",
-        "en": "Independent interactive research desk modeling dilution curves, Dutch auctions & inverted bank runs."
+        "zh": "用独立模型模拟代币稀释、荷兰拍卖和银行挤兑，比较不同假设下的结果。",
+        "en": "Compare hypothetical dilution, auction and bank-run scenarios in independent TypeScript models."
       }
     },
     "fomo-firewall": {
@@ -278,9 +278,51 @@
       "freq": 880.0,
       "kind": { "zh": "风控冷静器", "en": "RISK GUARD" },
       "desc": {
-        "zh": "写给高频交易者的冲动拦截网页工具，在 FOMO 下单前强制完成冷静清单核验。",
-        "en": "Web utility built to intercept impulsive FOMO trades with a structured pre-execution cooldown check."
+        "zh": "用模拟行情查看风险评分，逐项核对触发原因和人工确认步骤。",
+        "en": "Explore an explainable risk score using example market scenarios."
       }
+    },
+    "keel-breakwater": {
+      "code": "ML-20",
+      "title": {
+        "zh": "Keel · 雨夜机甲",
+        "en": "KEEL / BREAKWATER"
+      },
+      "category": "visual",
+      "lang": "Blender",
+      "accent": "#ff956a",
+      "kind": {
+        "zh": "镜头手记",
+        "en": "Shot study"
+      },
+      "desc": {
+        "zh": "雨夜里的三次切镜。先看脚下的车，再看船头从镜头前掠过。",
+        "en": "A three-shot Blender study of scale in a rain-soaked street, with a companion 4K still and a frame-by-frame player."
+      },
+      "featured": true,
+      "freq": 392,
+      "demoUrl": "https://heymulight.com/04-cartridge.html#keel-breakwater"
+    },
+    "nightfall-09": {
+      "code": "ML-21",
+      "title": {
+        "zh": "夜航 09",
+        "en": "NIGHTFALL 09"
+      },
+      "category": "visual",
+      "lang": "Blender",
+      "accent": "#7ce1c9",
+      "kind": {
+        "zh": "镜头手记",
+        "en": "Shot study"
+      },
+      "desc": {
+        "zh": "夜航 09 正在进港。跟着飞车穿过水母灯雕，降落在九号泊位。",
+        "en": "A flying car approaches Bay Nine in a fogbound city. Explore four shots, bilingual captions and stereo sound in a self-contained offline player."
+      },
+      "featured": true,
+      "freq": 587.33,
+      "demoUrl": "https://heymulight.com/04-cartridge.html#nightfall-09"
     }
   }
 }

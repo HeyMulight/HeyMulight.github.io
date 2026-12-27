@@ -42,7 +42,7 @@ export const PROJECTS = [
     "stars": 37,
     "forks": 3,
     "lang": "Skill / MD",
-    "updated": "2026-08",
+    "updated": "2026-12",
     "accent": "#f59e0b",
     "freq": 523.25,
     "kind": {
@@ -81,7 +81,7 @@ export const PROJECTS = [
       "en": "Open-source Live2D-style WebGL2 avatar studio: turn 1 image into a rigged puppet with Verlet physics, mic lip-sync, 6 3D scenes & 60FPS MP4 export."
     },
     "repoUrl": "https://github.com/HeyMulight/ai-puppet-studio",
-    "demoUrl": "https://0xmulight.github.io/ai-puppet-studio/"
+    "demoUrl": "https://heymulight.com/ai-puppet-studio/"
   },
   {
     "id": "city-forge-studio",
@@ -96,19 +96,19 @@ export const PROJECTS = [
     "stars": 3,
     "forks": 0,
     "lang": "Three.js",
-    "updated": "2026-05",
+    "updated": "2026-12",
     "accent": "#10b981",
     "freq": 659.25,
     "kind": {
-      "zh": "3D 数字孪生",
-      "en": "3D CITY TWIN"
+      "zh": "3D 城市沙盘",
+      "en": "City builder"
     },
     "desc": {
       "zh": "React + Three.js 未来城市数字孪生设计台：模块化 3D 建筑搭建、实时数据看板与 5 种动态天气系统。",
       "en": "Futuristic modular 3D city builder in React + Three.js featuring live telemetry overlays and 5 dynamic weather systems."
     },
     "repoUrl": "https://github.com/HeyMulight/city-forge-studio",
-    "demoUrl": "https://0xmulight.github.io/city-forge-studio"
+    "demoUrl": "https://heymulight.com/city-forge-studio/"
   },
   {
     "id": "50-sfx-studio",
@@ -135,7 +135,7 @@ export const PROJECTS = [
       "en": "50 free WAV/MP3 sound effects, 50 prompt recipes, and 73 film sound cue points with instant browser auditioning."
     },
     "repoUrl": "https://github.com/HeyMulight/50-sfx-studio",
-    "demoUrl": "https://heymulight.github.io/50-sfx-studio/"
+    "demoUrl": "https://heymulight.com/50-sfx-studio/"
   },
   {
     "id": "liujing-360",
@@ -162,7 +162,7 @@ export const PROJECTS = [
       "en": "A 6K 360° architectural panoramic short film playable directly inside a browser viewport."
     },
     "repoUrl": "https://github.com/HeyMulight/liujing-360",
-    "demoUrl": "https://0xmulight.github.io/liujing-360/"
+    "demoUrl": "https://heymulight.com/liujing-360/"
   },
   {
     "id": "hades-roguelike-release",
@@ -177,7 +177,7 @@ export const PROJECTS = [
     "stars": 3,
     "forks": 0,
     "lang": "TypeScript",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#f43f5e",
     "freq": 880,
     "kind": {
@@ -189,7 +189,7 @@ export const PROJECTS = [
       "en": "Dual desktop/mobile indie roguelike action game source built around an intense 3× Hell difficulty mode."
     },
     "repoUrl": "https://github.com/HeyMulight/hades-roguelike-release",
-    "demoUrl": ""
+    "demoUrl": "https://heymulight.com/hades-roguelike-release/"
   },
   {
     "id": "binance-wallet-multi",
@@ -204,12 +204,12 @@ export const PROJECTS = [
     "stars": 7,
     "forks": 1,
     "lang": "Python",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#eab308",
     "freq": 493.88,
     "kind": {
-      "zh": "安全密钥芯片",
-      "en": "WALLET CHIP"
+      "zh": "钱包会话",
+      "en": "Wallet profiles"
     },
     "desc": {
       "zh": "币安 Agentic Wallet 多钱包管理 Skill：保留现有会话、按编号调用、登录与地址核验，默认只读安全模式。",
@@ -231,7 +231,7 @@ export const PROJECTS = [
     "stars": 6,
     "forks": 2,
     "lang": "Blender / Prompt",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#60a5fa",
     "freq": 440,
     "kind": {
@@ -258,7 +258,7 @@ export const PROJECTS = [
     "stars": 5,
     "forks": 1,
     "lang": "Python",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#2dd4bf",
     "freq": 554.37,
     "kind": {
@@ -285,7 +285,7 @@ export const PROJECTS = [
     "stars": 0,
     "forks": 0,
     "lang": "HTML5 Game",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#22d3ee",
     "freq": 622.25,
     "kind": {
@@ -297,7 +297,7 @@ export const PROJECTS = [
       "en": "Single-file cyberpunk action browser game with zero build steps — open and play immediately."
     },
     "repoUrl": "https://github.com/HeyMulight/cyber-pulse-apex-titan",
-    "demoUrl": ""
+    "demoUrl": "https://heymulight.com/cyber-pulse-apex-titan/"
   },
   {
     "id": "squeek-grove",
@@ -312,7 +312,7 @@ export const PROJECTS = [
     "stars": 1,
     "forks": 0,
     "lang": "JavaScript",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#84cc16",
     "freq": 739.99,
     "kind": {
@@ -324,7 +324,7 @@ export const PROJECTS = [
       "en": "Bilingual gardening sim inspired by real hamster wheel activity — plant, water, harvest & fulfill orders."
     },
     "repoUrl": "https://github.com/HeyMulight/squeek-grove",
-    "demoUrl": ""
+    "demoUrl": "https://mulpx.com/"
   },
   {
     "id": "clip-workbench",
@@ -339,7 +339,7 @@ export const PROJECTS = [
     "stars": 0,
     "forks": 0,
     "lang": "Python / Web",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#a78bfa",
     "freq": 830.61,
     "kind": {
@@ -351,7 +351,7 @@ export const PROJECTS = [
       "en": "Timestamp-driven video clip workbench running directly in the browser without desktop software."
     },
     "repoUrl": "https://github.com/HeyMulight/clip-workbench",
-    "demoUrl": "https://0xMulight.github.io/clip-workbench/"
+    "demoUrl": "https://heymulight.com/clip-workbench/"
   },
   {
     "id": "gpt63-blender-render-rules",
@@ -393,7 +393,7 @@ export const PROJECTS = [
     "stars": 3,
     "forks": 0,
     "lang": "Python",
-    "updated": "2026-07",
+    "updated": "2026-12",
     "accent": "#ef4444",
     "freq": 523.25,
     "kind": {
@@ -412,24 +412,24 @@ export const PROJECTS = [
     "code": "ML-15",
     "name": "creator-style-brain",
     "title": {
-      "zh": "Creator OS 五件套",
-      "en": "Creator OS Suite (5×)"
+      "zh": "创作者风格手册",
+      "en": "Creator Style Brain"
     },
     "category": "ai",
     "featured": false,
     "stars": 1,
     "forks": 0,
     "lang": "Python",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#ec4899",
     "freq": 587.33,
     "kind": {
-      "zh": "创作者矩阵",
-      "en": "CREATOR KIT"
+      "zh": "写作分析",
+      "en": "Style analysis"
     },
     "desc": {
-      "zh": "风格大脑、选题库、脚本教练、视频工坊与增长分析 5 仓联动，组成完整的个人自媒体 AI 生产系统。",
-      "en": "Five modular repos (Style Brain, Idea Vault, Script Coach, Video Studio, Growth Analyst) for end-to-end publishing."
+      "zh": "用自己的文章提取句长、开头和段落习惯，再拿一篇新稿做对照。",
+      "en": "Analyze your own posts, turn patterns into a style guide and compare a draft."
     },
     "repoUrl": "https://github.com/HeyMulight/creator-style-brain",
     "demoUrl": ""
@@ -447,7 +447,7 @@ export const PROJECTS = [
     "stars": 3,
     "forks": 0,
     "lang": "Python",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#14b8a6",
     "freq": 659.25,
     "kind": {
@@ -455,8 +455,8 @@ export const PROJECTS = [
       "en": "CHAIN TRACKER"
     },
     "desc": {
-      "zh": "专注 Agent ID 赛道的链上监控与筛选脚本，快速捕获早期发射标的与活跃信号。",
-      "en": "Focused on-chain tracker for Agent ID launches, surfacing early signals and contract activity."
+      "zh": "币安 Agent ID 活动线索与 Mint 条件核对工具。对照公开来源检查报名、资格和截止时间，附只读 Python 脚本。",
+      "en": "Check campaign eligibility and separate verified requirements from open questions."
     },
     "repoUrl": "https://github.com/HeyMulight/agent-id-hunter",
     "demoUrl": ""
@@ -474,7 +474,7 @@ export const PROJECTS = [
     "stars": 2,
     "forks": 0,
     "lang": "Python",
-    "updated": "2026-11",
+    "updated": "2026-12",
     "accent": "#6366f1",
     "freq": 698.46,
     "kind": {
@@ -501,7 +501,7 @@ export const PROJECTS = [
     "stars": 1,
     "forks": 0,
     "lang": "TypeScript",
-    "updated": "2026-09",
+    "updated": "2026-12",
     "accent": "#94a3b8",
     "freq": 783.99,
     "kind": {
@@ -509,11 +509,11 @@ export const PROJECTS = [
       "en": "RESEARCH DESK"
     },
     "desc": {
-      "zh": "非官方独立 Standard Reserve 研究台：可视化推演代币稀释、荷兰拍与反向挤兑博弈模型。",
-      "en": "Independent interactive research desk modeling dilution curves, Dutch auctions & inverted bank runs."
+      "zh": "用独立模型模拟代币稀释、荷兰拍卖和银行挤兑，比较不同假设下的结果。",
+      "en": "Compare hypothetical dilution, auction and bank-run scenarios in independent TypeScript models."
     },
     "repoUrl": "https://github.com/HeyMulight/banker-lab",
-    "demoUrl": "https://www.standardreserve.xyz/"
+    "demoUrl": ""
   },
   {
     "id": "fomo-firewall",
@@ -528,7 +528,7 @@ export const PROJECTS = [
     "stars": 1,
     "forks": 0,
     "lang": "TypeScript",
-    "updated": "2026-09",
+    "updated": "2026-12",
     "accent": "#fb7185",
     "freq": 880,
     "kind": {
@@ -536,11 +536,65 @@ export const PROJECTS = [
       "en": "RISK GUARD"
     },
     "desc": {
-      "zh": "写给高频交易者的冲动拦截网页工具，在 FOMO 下单前强制完成冷静清单核验。",
-      "en": "Web utility built to intercept impulsive FOMO trades with a structured pre-execution cooldown check."
+      "zh": "用模拟行情查看风险评分，逐项核对触发原因和人工确认步骤。",
+      "en": "Explore an explainable risk score using example market scenarios."
     },
     "repoUrl": "https://github.com/HeyMulight/fomo-firewall",
     "demoUrl": "https://fomo-firewall-pearl.vercel.app"
+  },
+  {
+    "id": "keel-breakwater",
+    "code": "ML-20",
+    "name": "keel-breakwater",
+    "title": {
+      "zh": "Keel · 雨夜机甲",
+      "en": "KEEL / BREAKWATER"
+    },
+    "category": "visual",
+    "featured": true,
+    "stars": 0,
+    "forks": 0,
+    "lang": "Blender",
+    "updated": "2026-12",
+    "accent": "#ff956a",
+    "freq": 392,
+    "kind": {
+      "zh": "镜头手记",
+      "en": "Shot study"
+    },
+    "desc": {
+      "zh": "雨夜里的三次切镜。先看脚下的车，再看船头从镜头前掠过。",
+      "en": "A three-shot Blender study of scale in a rain-soaked street, with a companion 4K still and a frame-by-frame player."
+    },
+    "repoUrl": "https://github.com/HeyMulight/keel-breakwater",
+    "demoUrl": "https://heymulight.com/04-cartridge.html#keel-breakwater"
+  },
+  {
+    "id": "nightfall-09",
+    "code": "ML-21",
+    "name": "nightfall-09",
+    "title": {
+      "zh": "夜航 09",
+      "en": "NIGHTFALL 09"
+    },
+    "category": "visual",
+    "featured": true,
+    "stars": 0,
+    "forks": 0,
+    "lang": "Blender",
+    "updated": "2026-12",
+    "accent": "#7ce1c9",
+    "freq": 587.33,
+    "kind": {
+      "zh": "镜头手记",
+      "en": "Shot study"
+    },
+    "desc": {
+      "zh": "夜航 09 正在进港。跟着飞车穿过水母灯雕，降落在九号泊位。",
+      "en": "A flying car approaches Bay Nine in a fogbound city. Explore four shots, bilingual captions and stereo sound in a self-contained offline player."
+    },
+    "repoUrl": "https://github.com/HeyMulight/nightfall-09",
+    "demoUrl": "https://heymulight.com/04-cartridge.html#nightfall-09"
   }
 ];
 
