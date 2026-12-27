@@ -1,5 +1,5 @@
-import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=cartridges-21';
-import { CARTRIDGES } from '../data/cartridges.js';
+import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=links-2';
+import { CARTRIDGES } from '../data/cartridges.js?v=links-2';
 
 const order = new Map(Object.keys(CARTRIDGES).map((id, i) => [id, i]));
 const projects = PROJECTS.map(p => {
@@ -42,9 +42,9 @@ function closeReader(){
 function select(p,remember=false){
  if(!p)return;
  loaded=p.id;
- if(remember)history.replaceState(null,'','#'+p.id);
+ if(remember && location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
  $('watch').hidden=!p.movie;
- $('watch').textContent=T('▶  播放短片','▶  Watch film')+'  ·  '+(p.id==='keel-breakwater'?'0:06':'0:36');
+ $('watch').textContent=(p.id==='blender-kitchen'?T('▶  播放演示','▶  Watch demo'):T('▶  播放短片','▶  Watch film'))+(p.duration?'  ·  '+p.duration:'');
  rack.querySelectorAll('.cart').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===loaded)));
  dock.style.setProperty('--a',p.accent);
  $('slot').textContent=p.code+'    /    '+String(shown.indexOf(p)+1).padStart(2,'0')+' · '+shown.length;
@@ -79,7 +79,8 @@ function render(){
  $('clear').hidden=!q.value;$('slash').hidden=!!q.value;
  rack.replaceChildren(...shown.map(makeCart));dock.hidden=!shown.length;
  if(!shown.length){const box=node('div','empty',T('没有匹配的卡带。试试「游戏」「机甲」或「音效」。','No matches. Try “game” or “sound”.'));let btn=node('button','',T('显示全部','Reset filters'));btn.onclick=reset;box.append(document.createElement('br'),btn);rack.append(box);return}
- select(shown.find(p=>p.id===loaded)||shown[0]);
+ const current=shown.find(p=>p.id===loaded);
+ select(current || shown[0], !current || keys.length>0 || category!=='all');
 }
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('close').onclick=closeReader;dock.onclick=e=>{if(e.target===dock)closeReader()};
 $('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';setLang(lang);render()};q.oninput=render;$('clear').onclick=()=>{q.value='';render();q.focus()};
@@ -113,7 +114,7 @@ $('watch').onclick=()=>{
 video.onerror=()=>{
  if(!cinema.open)return;
  $('movie-error').hidden=false;
- $('movie-error').textContent=T('暂时不能播放，请关闭本窗口后下载离线版。','Playback failed. Close this window and download the offline ZIP.');
+ $('movie-error').textContent=T('暂时不能播放，请关闭本窗口后使用下载按钮。','Playback failed. Close the player and use the download button.');
 };
 $('exit-film').onclick=()=>cinema.close();
 cinema.onclose=()=>{video.pause();video.removeAttribute('src');video.replaceChildren();video.load()};

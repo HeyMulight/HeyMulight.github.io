@@ -24,6 +24,7 @@ export const CARTRIDGES = {
     },
     "poster": "./cartridges/keel-breakwater.webp",
     "movie": "./cartridges/keel-breakwater.mp4",
+    "duration": "0:06",
     "link": "https://github.com/HeyMulight/keel-breakwater/archive/refs/heads/main.zip"
   },
   "nightfall-09": {
@@ -50,6 +51,7 @@ export const CARTRIDGES = {
     },
     "poster": "./cartridges/nightfall-09.webp",
     "movie": "./cartridges/nightfall-09.mp4",
+    "duration": "0:36",
     "link": "https://github.com/HeyMulight/nightfall-09/archive/refs/heads/main.zip",
     "subtitles": "./cartridges/nightfall-09.vtt"
   },
@@ -215,11 +217,13 @@ export const CARTRIDGES = {
       "prompt-engineering"
     ],
     "label": {
-      "zh": "查看演示",
-      "en": "See the video"
+      "zh": "下载原片",
+      "en": "Download MP4"
     },
     "poster": "./cartridges/blender-kitchen.webp",
-    "link": "https://github.com/HeyMulight/blender-kitchen/blob/main/media/kitchen-demo.mp4"
+    "movie": "https://raw.githubusercontent.com/HeyMulight/blender-kitchen/main/media/kitchen-demo.mp4",
+    "duration": "0:27",
+    "link": "https://github.com/HeyMulight/blender-kitchen/raw/refs/heads/main/media/kitchen-demo.mp4"
   },
   "human-social-copy": {
     "keys": "中文写作 推文 文案 改写 口吻 文风 社交媒体 copywriting threads",
