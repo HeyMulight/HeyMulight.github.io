@@ -1,5 +1,5 @@
 import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=links-2';
-import { CARTRIDGES } from '../data/cartridges.js?v=links-2';
+import { CARTRIDGES } from '../data/cartridges.js?v=links-3';
 
 const order = new Map(Object.keys(CARTRIDGES).map((id, i) => [id, i]));
 const projects = PROJECTS.map(p => {

@@ -221,7 +221,7 @@ export const CARTRIDGES = {
       "en": "Download MP4"
     },
     "poster": "./cartridges/blender-kitchen.webp",
-    "movie": "https://raw.githubusercontent.com/HeyMulight/blender-kitchen/main/media/kitchen-demo.mp4",
+    "movie": "./cartridges/blender-kitchen.mp4",
     "duration": "0:27",
     "link": "https://github.com/HeyMulight/blender-kitchen/raw/refs/heads/main/media/kitchen-demo.mp4"
   },
