@@ -243,7 +243,7 @@ export const PROJECTS = [
       "en": "End-to-end prompt system driving local Blender to model and light a full 3D kitchen automatically."
     },
     "repoUrl": "https://github.com/HeyMulight/blender-kitchen",
-      "demoUrl": "https://heymulight.com/04-cartridge.html#blender-kitchen"
+    "demoUrl": "https://heymulight.com/04-cartridge.html#blender-kitchen"
   },
   {
     "id": "bsc-mint-preflight",
