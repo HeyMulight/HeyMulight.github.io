@@ -812,9 +812,9 @@
       .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
     }
   </style>
-  <link rel="modulepreload" href="./data/projects.js">
+  <link rel="modulepreload" href="./data/projects.js?v=ml23">
   <link rel="modulepreload" href="./shared/switcher.js">
-  <link rel="modulepreload" href="./data/cartridges.js?v=links-3">
+  <link rel="modulepreload" href="./data/cartridges.js?v=ml23">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -941,6 +941,8 @@
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/fomo-firewall"><span class="ar-dot" style="background:#fb7185"></span><span>FOMO 情绪防火墙</span></a><div class="ar-desc">风控冷静器</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://fomo-firewall-pearl.vercel.app" style="color:#fb7185">体验 ↗</a><a href="https://github.com/HeyMulight/fomo-firewall">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/keel-breakwater"><span class="ar-dot" style="background:#ff956a"></span><span>Keel · 雨夜机甲</span></a><div class="ar-desc">镜头手记</div><div class="ar-meta">Blender</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#keel-breakwater" style="color:#ff956a">体验 ↗</a><a href="https://github.com/HeyMulight/keel-breakwater">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/nightfall-09"><span class="ar-dot" style="background:#7ce1c9"></span><span>夜航 09</span></a><div class="ar-desc">镜头手记</div><div class="ar-meta">Blender</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#nightfall-09" style="color:#7ce1c9">体验 ↗</a><a href="https://github.com/HeyMulight/nightfall-09">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-motion-lab"><span class="ar-dot" style="background:#74e5b1"></span><span>3D 腰髋练习</span></a><div class="ar-desc">动作对照与跟练</div><div class="ar-meta">Three.js</div><div class="ar-links"><a href="https://heymulight.com/mulight-motion-lab/" style="color:#74e5b1">练习 ↗</a><a href="https://github.com/HeyMulight/mulight-motion-lab">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-editor"><span class="ar-dot" style="background:#bdf674"></span><span>沐光剪辑台</span></a><div class="ar-desc">多轨剪辑 · Windows</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/mulight-editor#安装" style="color:#bdf674">安装说明 ↗</a><a href="https://github.com/HeyMulight/mulight-editor">GitHub ↗</a></div></div>
     </div>
   </section>
 
@@ -995,8 +997,8 @@
   </dialog>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
-    import { CARTRIDGES } from './data/cartridges.js?v=links-3';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml23';
+    import { CARTRIDGES } from './data/cartridges.js?v=ml23';
     import { mountSwitcher } from './shared/switcher.js';
 
     mountSwitcher('main');
@@ -1009,7 +1011,7 @@
     ];
 
     const FEATURED = PROJECTS.filter(p => p.featured);
-    const spotlight = ['keel-breakwater', 'nightfall-09'];
+    const spotlight = ['keel-breakwater', 'nightfall-09', 'mulight-motion-lab', 'mulight-editor'];
     const featuredRank = p => spotlight.includes(p.id) ? spotlight.indexOf(p.id) : spotlight.length;
     FEATURED.sort((a,b) => featuredRank(a) - featuredRank(b));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1054,6 +1056,11 @@
 
     // Light-dismiss dialog
     const dialog = document.getElementById('detail-dialog');
+    function installLink(p, lang, primary = false) {
+      const url = CARTRIDGES[p.id]?.guideUrl;
+      if (!url) return '';
+      return `<a ${primary ? 'class="btn-primary"' : `style="color:${p.accent}"`} href="${url}" target="_blank" rel="noreferrer">${lang === 'zh' ? '安装说明 ↗' : 'Install guide ↗'}</a>`;
+    }
     function openDetail(p) {
       const lang = getLang();
       document.getElementById('dlg-top').style.background = `linear-gradient(135deg, #10131c 0%, ${p.accent} 165%)`;
@@ -1063,7 +1070,8 @@
       document.getElementById('dlg-meta').innerHTML = `<span>${p.lang}</span><span>★ ${p.stars}</span><span>${p.updated}</span>`;
       document.getElementById('dlg-actions').innerHTML = `
         ${p.demoUrl ? `<a class="btn-primary" href="${p.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
-        <a class="${p.demoUrl ? 'btn-ghost' : 'btn-primary'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '打开 GitHub 仓库 ↗' : 'View on GitHub ↗'}</a>
+        ${installLink(p, lang, true)}
+        <a class="${p.demoUrl || CARTRIDGES[p.id]?.guideUrl ? 'btn-ghost' : 'btn-primary'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '打开 GitHub 仓库 ↗' : 'View on GitHub ↗'}</a>
       `;
       dialog.showModal();
     }
@@ -1375,7 +1383,8 @@
       document.getElementById('oled-specs').innerHTML = `<span>${cur.lang}</span><span>★ ${cur.stars}</span><span>${cur.updated}</span>`;
       document.getElementById('oled-actions').innerHTML = `
         ${cur.demoUrl ? `<a class="btn-primary" href="${cur.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
-        <a class="${cur.demoUrl ? 'btn-ghost' : 'btn-primary'}" href="${cur.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'GitHub Repo ↗'}</a>
+        ${installLink(cur, lang, true)}
+        <a class="${cur.demoUrl || CARTRIDGES[cur.id]?.guideUrl ? 'btn-ghost' : 'btn-primary'}" href="${cur.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'GitHub Repo ↗'}</a>
       `;
 
       document.getElementById('sound-toggle').textContent = lang === 'zh' ? (soundOn ? '音效：开' : '音效：关') : (soundOn ? 'Audio: On' : 'Audio: Off');
@@ -1399,7 +1408,7 @@
             </div>
             <div class="cart-row">
               <span>${p.lang}</span>
-              <span>${p.demoUrl ? (lang === 'zh' ? '在线体验' : 'Demo') : 'Repo'}</span>
+              <span>${p.demoUrl ? (lang === 'zh' ? '在线体验' : 'Demo') : CARTRIDGES[p.id]?.guideUrl ? (lang === 'zh' ? '本机安装' : 'Install') : 'Repo'}</span>
             </div>
           </div>
         </button>
@@ -1448,6 +1457,7 @@
           <div class="ar-meta">${p.lang} · ★${p.stars}</div>
           <div class="ar-links">
             ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color:${p.accent}">Demo ↗</a>` : ''}
+            ${installLink(p, lang)}
             <a href="${p.repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </div>

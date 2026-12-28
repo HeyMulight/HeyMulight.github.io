@@ -324,6 +324,47 @@
       "featured": true,
       "freq": 587.33,
       "demoUrl": "https://heymulight.com/04-cartridge.html#nightfall-09"
+    },
+    "mulight-motion-lab": {
+      "code": "ML-22",
+      "title": {
+        "zh": "3D 腰髋练习",
+        "en": "3D Hip Control"
+      },
+      "category": "visual",
+      "lang": "Three.js",
+      "accent": "#74e5b1",
+      "kind": {
+        "zh": "动作对照与跟练",
+        "en": "Motion Lab"
+      },
+      "desc": {
+        "zh": "拖动一边的人物，两边一起转。把臀桥停在抬髋那一刻，对照髋部的位置，再看偏差怎么纠正。",
+        "en": "Rotate two 3D figures together and pause a glute bridge at the top. Compare hip positions, then watch the correction."
+      },
+      "featured": true,
+      "freq": 493.88,
+      "demoUrl": "https://heymulight.com/mulight-motion-lab/"
+    },
+    "mulight-editor": {
+      "code": "ML-23",
+      "title": {
+        "zh": "沐光剪辑台",
+        "en": "Mulight Editor"
+      },
+      "category": "ai",
+      "lang": "Python",
+      "accent": "#bdf674",
+      "kind": {
+        "zh": "多轨剪辑 · Windows",
+        "en": "Video editing · Windows"
+      },
+      "desc": {
+        "zh": "让 Codex 把视频、人声、配乐和音效排进时间线。用中文微调单个片段，预览后把分轨草稿交给剪映专业版。",
+        "en": "Arrange video, voice, music and effects on a timeline with Codex. Refine a clip in Chinese, preview the cut and hand off editable tracks to Jianying Pro on Windows."
+      },
+      "featured": true,
+      "freq": 659.25
     }
   }
 }

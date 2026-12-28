@@ -55,6 +55,57 @@ export const CARTRIDGES = {
     "link": "https://github.com/HeyMulight/nightfall-09/archive/refs/heads/main.zip",
     "subtitles": "./cartridges/nightfall-09.vtt"
   },
+  "mulight-motion-lab": {
+    "keys": "沐光实验室 3D腰髋控制 骨盆 运动 锻炼 动作正误 动作纠正 居家健身 靠墙半蹲 半跪拉伸 臀桥 仰卧抬腿 单人练习 解剖透视 AI对照 关节点 姿态识别 跟练 glute bridge hip flexor wall squat pose tracking motion lab",
+    "how": {
+      "zh": "选「臀桥」，点「抬髋」和「看局部」。拖动人物换角度，再点「看怎么改」，观察橙红色一侧的变化。想跟做时可切到「单人练习」。",
+      "en": "Choose 臀桥 (bridge), then 抬髋 (lift) and 看局部 (detail). Drag to rotate. Select 看怎么改 to watch the orange figure adjust. Use 单人练习 to follow along."
+    },
+    "topics": [
+      "threejs",
+      "mediapipe",
+      "pose-estimation",
+      "anatomy",
+      "webgl2",
+      "pose-landmarks",
+      "3d-animation",
+      "motion-analysis",
+      "exercise",
+      "fitness",
+      "javascript"
+    ],
+    "label": {
+      "zh": "打开练习",
+      "en": "Start practice"
+    },
+    "poster": "./cartridges/mulight-motion-lab.jpg"
+  },
+  "mulight-editor": {
+    "keys": "沐光剪辑台 剪映专业版 视频剪辑 视频编辑 剪辑工具 自动剪辑 多轨时间线 草稿 分轨 视频配乐 音效 配音 拟音 中文指令 监看 音频剪辑 剪辑台 Codex技能 muguang-sound sound effects multitrack timeline audio mixing",
+    "how": {
+      "zh": "在 Windows 上按说明安装。生成项目后，选中一条音效，点「指令微调」，输入「往后移 0.2 秒，降低 3 dB」。核对起点和音量，再应用或撤销。",
+      "en": "Install the skill on Windows. In a generated project, select a sound effect and choose 指令微调. Enter “往后移 0.2 秒，降低 3 dB” to delay it by 0.2 s and lower it by 3 dB. Review the changes before applying."
+    },
+    "topics": [
+      "codex-skill",
+      "video-editing",
+      "jianying",
+      "ffmpeg",
+      "openai-codex",
+      "agent-skills",
+      "video-editor",
+      "audio-editing",
+      "multitrack",
+      "sound-design",
+      "sound-effects",
+      "jianying-draft",
+      "python",
+      "windows"
+    ],
+    "poster": "./cartridges/mulight-editor.png",
+    "guideUrl": "https://github.com/HeyMulight/mulight-editor#安装",
+    "downloadUrl": "https://github.com/HeyMulight/mulight-editor/archive/refs/heads/main.zip"
+  },
   "hades-roguelike-release": {
     "keys": "地牢 闯关 战斗 肉鸽 像素 振刀 动作 手机游戏 roguelike roguelite dungeon phaser",
     "how": {

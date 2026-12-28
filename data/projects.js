@@ -595,6 +595,60 @@ export const PROJECTS = [
     },
     "repoUrl": "https://github.com/HeyMulight/nightfall-09",
     "demoUrl": "https://heymulight.com/04-cartridge.html#nightfall-09"
+  },
+  {
+    "id": "mulight-motion-lab",
+    "code": "ML-22",
+    "name": "mulight-motion-lab",
+    "title": {
+      "zh": "3D 腰髋练习",
+      "en": "3D Hip Control"
+    },
+    "category": "visual",
+    "featured": true,
+    "stars": 0,
+    "forks": 0,
+    "lang": "Three.js",
+    "updated": "2026-12",
+    "accent": "#74e5b1",
+    "freq": 493.88,
+    "kind": {
+      "zh": "动作对照与跟练",
+      "en": "Motion Lab"
+    },
+    "desc": {
+      "zh": "拖动一边的人物，两边一起转。把臀桥停在抬髋那一刻，对照髋部的位置，再看偏差怎么纠正。",
+      "en": "Rotate two 3D figures together and pause a glute bridge at the top. Compare hip positions, then watch the correction."
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-motion-lab",
+    "demoUrl": "https://heymulight.com/mulight-motion-lab/"
+  },
+  {
+    "id": "mulight-editor",
+    "code": "ML-23",
+    "name": "mulight-editor",
+    "title": {
+      "zh": "沐光剪辑台",
+      "en": "Mulight Editor"
+    },
+    "category": "ai",
+    "featured": true,
+    "stars": 0,
+    "forks": 0,
+    "lang": "Python",
+    "updated": "2026-12",
+    "accent": "#bdf674",
+    "freq": 659.25,
+    "kind": {
+      "zh": "多轨剪辑 · Windows",
+      "en": "Video editing · Windows"
+    },
+    "desc": {
+      "zh": "让 Codex 把视频、人声、配乐和音效排进时间线。用中文微调单个片段，预览后把分轨草稿交给剪映专业版。",
+      "en": "Arrange video, voice, music and effects on a timeline with Codex. Refine a clip in Chinese, preview the cut and hand off editable tracks to Jianying Pro on Windows."
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-editor",
+    "demoUrl": ""
   }
 ];
 

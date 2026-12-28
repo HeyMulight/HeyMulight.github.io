@@ -1,5 +1,5 @@
-import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=links-2';
-import { CARTRIDGES } from '../data/cartridges.js?v=links-3';
+import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=ml23';
+import { CARTRIDGES } from '../data/cartridges.js?v=ml23';
 
 const order = new Map(Object.keys(CARTRIDGES).map((id, i) => [id, i]));
 const projects = PROJECTS.map(p => {
@@ -56,7 +56,9 @@ function select(p,remember=false){
  $('howtitle').textContent=p.category==='game'?T('第一局怎么玩','How to play'):p.id==='nightfall-09'||p.id==='keel-breakwater'?T('看哪一镜','Shot notes'):T('上手示例','Try it');
  let actions=$('cta');actions.replaceChildren();
  if(p.demoUrl)actions.append(link(mobile.matches&&p.mobile?p.mobile:p.demoUrl,p.label[lang]));
- actions.append(link(p.repoUrl,p.demoUrl?'GitHub':T('打开 GitHub 使用说明','Read the GitHub guide')));
+ if(p.guideUrl)actions.append(link(p.guideUrl,T('安装说明','Install guide')));
+ if(p.downloadUrl)actions.append(link(p.downloadUrl,T('下载 ZIP','Download ZIP')));
+ actions.append(link(p.repoUrl,p.demoUrl||p.guideUrl?'GitHub':T('打开 GitHub 使用说明','Read the GitHub guide')));
  $('tags').replaceChildren(...p.topics.slice(0,4).map(t=>{let b=node('button','',t);b.onclick=()=>{closeReader();category='all';q.value=t;render();q.focus();q.select()};return b}));
  $('next').disabled=$('prev').disabled=shown.length<=1;
  dock.querySelector('.reader').scrollTop=0;
