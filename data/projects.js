@@ -624,6 +624,25 @@ export const PROJECTS = [
     "demoUrl": "https://heymulight.com/mulight-motion-lab/"
   },
   {
+    "id": "mulight-road-lab",
+    "code": "ML-23",
+    "name": "mulight-road-lab",
+    "category": "visual",
+    "featured": false,
+    "stars": 0,
+    "forks": 0,
+    "lang": "HTML",
+    "updated": "2026-12",
+    "accent": "#8ED8FF",
+    "freq": 880,
+    "kind": {
+      "zh": "互动视听作品",
+      "en": "INTERACTIVE"
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-road-lab",
+    "demoUrl": "https://heymulight.com/mulight-road-lab/"
+  },
+  {
     "id": "mulight-editor",
     "code": "ML-23",
     "name": "mulight-editor",
@@ -649,33 +668,6 @@ export const PROJECTS = [
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-editor",
     "demoUrl": "https://heymulight.com/mulight-editor/"
-  },
-  {
-    "id": "mulight-road-lab",
-    "code": "ML-24",
-    "name": "mulight-road-lab",
-    "title": {
-      "zh": "Mulight Road Lab",
-      "en": "Mulight Road Lab"
-    },
-    "category": "visual",
-    "featured": false,
-    "stars": 0,
-    "forks": 0,
-    "lang": "HTML",
-    "updated": "2026-12",
-    "accent": "#8ED8FF",
-    "freq": 440,
-    "kind": {
-      "zh": "互动视听作品",
-      "en": "INTERACTIVE"
-    },
-    "desc": {
-      "zh": "沐光实验室 · 生死 27 秒 | 六个 3D 道路安全场景，换个视角看见危险。",
-      "en": "沐光实验室 · 生死 27 秒 | 六个 3D 道路安全场景，换个视角看见危险。"
-    },
-    "repoUrl": "https://github.com/HeyMulight/mulight-road-lab",
-    "demoUrl": "https://heymulight.com/mulight-road-lab/"
   }
 ];
 
