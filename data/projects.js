@@ -115,8 +115,8 @@ export const PROJECTS = [
     "code": "ML-04",
     "name": "50-sfx-studio",
     "title": {
-      "zh": "50 SFX 免费音效库",
-      "en": "50 SFX Studio"
+      "zh": "沐光音效库 · 600 条 WAV",
+      "en": "MuLight SFX · 600 WAVs"
     },
     "category": "visual",
     "featured": true,
@@ -131,11 +131,11 @@ export const PROJECTS = [
       "en": "AUDIO TAPE"
     },
     "desc": {
-      "zh": "50 条免费 WAV / MP3 音效、50 组提示词与 36 秒短片的 73 个声音落点，支持在线试听、复制提示词与按分镜建库。",
-      "en": "50 free WAV/MP3 sound effects, 50 prompt recipes, and 73 film sound cue points with instant browser auditioning."
+      "zh": "600 条免费 WAV 音效，按 22 个剪辑场景分类。支持波形试听、定位卡点、单条和整包下载，另附 50 组提示词。",
+      "en": "600 free WAV effects in 22 scene categories. Preview waveforms, find sync points, download single files or the whole library, and explore 50 prompts."
     },
     "repoUrl": "https://github.com/HeyMulight/50-sfx-studio",
-    "demoUrl": "https://heymulight.com/50-sfx-studio/"
+    "demoUrl": "https://heymulight.com/50-sfx-studio/sfx600/"
   },
   {
     "id": "liujing-360",

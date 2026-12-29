@@ -183,10 +183,10 @@ export const CARTRIDGES = {
     "poster": "./cartridges/squeek-grove.webp"
   },
   "50-sfx-studio": {
-    "keys": "音效 环境声 拟音 配音 气泡 低频 提示词 采样 sfx foley sound audio",
+    "keys": "音效 贴耳掠风 甩镜 600 环境声 拟音 配音 气泡 低频 提示词 采样 sfx foley sound audio",
     "how": {
-      "zh": "先播放 A 和 B，听最后一滴水的差异。再到素材库搜 34，单独听「深海下潜」里的低频气泡。",
-      "en": "Play cuts A and B. Listen to the final water drop, then find sound 34 to hear the low bubbles on their own."
+      "zh": "搜「贴耳掠风」试听 11 号。把 0.455 秒的绿色标记对齐甩镜动作，或者复制配音效指令给 Codex。",
+      "en": "Find #11 in the library. Align its green marker at 0.455 s to a whip pan or copy the cue prompt into Codex."
     },
     "topics": [
       "sound-effects",
