@@ -93,7 +93,7 @@ export const PROJECTS = [
     },
     "category": "visual",
     "featured": true,
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
     "lang": "Three.js",
     "updated": "2026-12",
@@ -649,6 +649,33 @@ export const PROJECTS = [
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-editor",
     "demoUrl": ""
+  },
+  {
+    "id": "mulight-road-lab",
+    "code": "ML-24",
+    "name": "mulight-road-lab",
+    "title": {
+      "zh": "Mulight Road Lab",
+      "en": "Mulight Road Lab"
+    },
+    "category": "visual",
+    "featured": false,
+    "stars": 0,
+    "forks": 0,
+    "lang": "HTML",
+    "updated": "2026-12",
+    "accent": "#e879f9",
+    "freq": 440,
+    "kind": {
+      "zh": "互动视听作品",
+      "en": "INTERACTIVE"
+    },
+    "desc": {
+      "zh": "沐光实验室 · 生死 27 秒 | 六个 3D 道路安全场景，换个视角看见危险。",
+      "en": "沐光实验室 · 生死 27 秒 | 六个 3D 道路安全场景，换个视角看见危险。"
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-road-lab",
+    "demoUrl": "https://heymulight.com/mulight-road-lab/"
   }
 ];
 
