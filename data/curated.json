@@ -58,8 +58,8 @@
         "en": "Futuristic modular 3D city builder in React + Three.js featuring live telemetry overlays and 5 dynamic weather systems."
       }
     },
-    "50-sfx-studio": {
-      "demoUrl": "https://heymulight.com/50-sfx-studio/sfx600/",
+    "mulight-sfx": {
+      "demoUrl": "https://heymulight.com/mulight-sfx/sfx600/",
       "code": "ML-04",
       "title": { "zh": "沐光音效库 · 600 条 WAV", "en": "MuLight SFX · 600 WAVs" },
       "category": "visual",

@@ -111,9 +111,9 @@ export const PROJECTS = [
     "demoUrl": "https://heymulight.com/city-forge-studio/"
   },
   {
-    "id": "50-sfx-studio",
+    "id": "mulight-sfx",
     "code": "ML-04",
-    "name": "50-sfx-studio",
+    "name": "mulight-sfx",
     "title": {
       "zh": "沐光音效库 · 600 条 WAV",
       "en": "MuLight SFX · 600 WAVs"
@@ -134,8 +134,8 @@ export const PROJECTS = [
       "zh": "600 条免费 WAV 音效，按 22 个剪辑场景分类。支持波形试听、定位卡点、单条和整包下载，另附 50 组提示词。",
       "en": "600 free WAV effects in 22 scene categories. Preview waveforms, find sync points, download single files or the whole library, and explore 50 prompts."
     },
-    "repoUrl": "https://github.com/HeyMulight/50-sfx-studio",
-    "demoUrl": "https://heymulight.com/50-sfx-studio/sfx600/"
+    "repoUrl": "https://github.com/HeyMulight/mulight-sfx",
+    "demoUrl": "https://heymulight.com/mulight-sfx/sfx600/"
   },
   {
     "id": "liujing-360",

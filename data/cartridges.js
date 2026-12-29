@@ -182,7 +182,7 @@ export const CARTRIDGES = {
     },
     "poster": "./cartridges/squeek-grove.webp"
   },
-  "50-sfx-studio": {
+  "mulight-sfx": {
     "keys": "音效 贴耳掠风 甩镜 600 环境声 拟音 配音 气泡 低频 提示词 采样 sfx foley sound audio",
     "how": {
       "zh": "搜「贴耳掠风」试听 11 号。把 0.455 秒的绿色标记对齐甩镜动作，或者复制配音效指令给 Codex。",
@@ -203,7 +203,7 @@ export const CARTRIDGES = {
       "zh": "打开音效库",
       "en": "Listen online"
     },
-    "poster": "./cartridges/50-sfx-studio.webp"
+    "poster": "./cartridges/mulight-sfx.webp"
   },
   "liujing-360": {
     "keys": "全景 建筑 影片 电影 360 6k 科隆 漫游 全景视频 panorama film",
