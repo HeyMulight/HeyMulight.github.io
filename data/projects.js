@@ -124,7 +124,7 @@ export const PROJECTS = [
     "forks": 0,
     "lang": "Web Audio",
     "updated": "2026-12",
-    "accent": "#fb923c",
+    "accent": "#D7FC45",
     "freq": 698.46,
     "kind": {
       "zh": "声音工坊磁带",
@@ -610,7 +610,7 @@ export const PROJECTS = [
     "forks": 0,
     "lang": "Three.js",
     "updated": "2026-12",
-    "accent": "#74e5b1",
+    "accent": "#8ED8FF",
     "freq": 493.88,
     "kind": {
       "zh": "动作对照与跟练",
@@ -637,7 +637,7 @@ export const PROJECTS = [
     "forks": 0,
     "lang": "Python",
     "updated": "2026-12",
-    "accent": "#bdf674",
+    "accent": "#FF955C",
     "freq": 659.25,
     "kind": {
       "zh": "多轨剪辑 · Windows",
@@ -648,7 +648,7 @@ export const PROJECTS = [
       "en": "Arrange video, voice, music and effects on a timeline with Codex. Refine a clip in Chinese, preview the cut and hand off editable tracks to Jianying Pro on Windows."
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-editor",
-    "demoUrl": ""
+    "demoUrl": "https://heymulight.com/mulight-editor/"
   },
   {
     "id": "mulight-road-lab",
@@ -664,7 +664,7 @@ export const PROJECTS = [
     "forks": 0,
     "lang": "HTML",
     "updated": "2026-12",
-    "accent": "#e879f9",
+    "accent": "#8ED8FF",
     "freq": 440,
     "kind": {
       "zh": "互动视听作品",

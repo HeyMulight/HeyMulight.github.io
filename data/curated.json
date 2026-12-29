@@ -65,7 +65,7 @@
       "category": "visual",
       "featured": true,
       "lang": "Web Audio",
-      "accent": "#fb923c",
+      "accent": "#D7FC45",
       "freq": 698.46,
       "kind": { "zh": "声音工坊磁带", "en": "AUDIO TAPE" },
       "desc": {
@@ -334,7 +334,7 @@
       },
       "category": "visual",
       "lang": "Three.js",
-      "accent": "#74e5b1",
+      "accent": "#8ED8FF",
       "kind": {
         "zh": "动作对照与跟练",
         "en": "Motion Lab"
@@ -347,7 +347,11 @@
       "freq": 493.88,
       "demoUrl": "https://heymulight.com/mulight-motion-lab/"
     },
+    "mulight-road-lab": {
+      "accent": "#8ED8FF"
+    },
     "mulight-editor": {
+      "demoUrl": "https://heymulight.com/mulight-editor/",
       "code": "ML-23",
       "title": {
         "zh": "沐光剪辑台",
@@ -355,7 +359,7 @@
       },
       "category": "ai",
       "lang": "Python",
-      "accent": "#bdf674",
+      "accent": "#FF955C",
       "kind": {
         "zh": "多轨剪辑 · Windows",
         "en": "Video editing · Windows"
