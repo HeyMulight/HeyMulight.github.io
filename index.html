@@ -118,72 +118,6 @@
     /* ============================================================
        STAGE 1: FULL-BLEED LIQUID LIGHT HERO (14)
        ============================================================ */
-    .hero {
-      position: relative;
-      width: 100%;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-    }
-    #fluid-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8, 10, 16, 0.24) 0%, rgba(8, 10, 16, 0.08) 44%, rgba(8, 10, 16, 0.94) 100%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 90px 28px 74px;
-      display: grid;
-      grid-template-columns: minmax(0,1fr) clamp(300px, min(31vw,46vh), 406px);
-      gap: clamp(18px, 3vh, 40px) clamp(28px, 6vw, 80px);
-    }
-    .hero-title {
-      margin: 24px 0 20px;
-      font-size: clamp(2.65rem, 6.7vw, 6.4rem);
-      line-height: 1.12;
-      letter-spacing: -0.04em;
-      color: #ffffff;
-      max-width: 16ch;
-      text-wrap: balance;
-    }
-    .hero-intro { min-width:0; align-self:center; }
-    .hero-buttons { display:flex; align-items:center; gap:12px; margin-top:30px; }
-    .hero-buttons .secondary { background:#07102352; color:white; box-shadow:inset 0 0 0 1px #ffffff52; }
-    .hero-copy {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.6;
-      color: rgba(245, 247, 251, 0.86);
-      max-width: 48ch;
-    }
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #080a10;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 180ms var(--ease);
-    }
-    .hero-cta:hover { transform: translateY(-2px); }
     .nav-links #nav-shelf {
       color:white; padding:7px 14px; border-radius:999px; background:#0e1b355c;
       border:1px solid #ffffff55; display:inline-flex; align-items:center; gap:7px;
@@ -191,31 +125,6 @@
     .nav-links #nav-shelf:hover { background:#172c43; }
     .deck-cover { width:100%; aspect-ratio:1.94; object-fit:contain; display:block; background:#0a1019; }
     .cart-slot .cart-inner { width:100%; }
-
-    .mood-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .mood-pill {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(8, 10, 16, 0.45);
-      backdrop-filter: blur(10px);
-      color: rgba(255, 255, 255, 0.84);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-    }
-    .mood-pill[aria-selected="true"] {
-      background: #ffffff;
-      color: #080a10;
-      border-color: #ffffff;
-      font-weight: 700;
-    }
 
     /* ============================================================
        STAGE 2: HYBRID HARDWARE + CARTRIDGE SHOWCASE DECK (02 + 04)
@@ -364,6 +273,7 @@
       text-decoration: none;
       transition: background-color 150ms ease;
     }
+    button.btn-ghost { border:none; cursor:pointer; font-family:inherit; }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
 
     /* Hardware Tactile Right Bay (Scope + Synth Controls) */
@@ -737,10 +647,8 @@
     }
     .dlg-content p { margin: 0; font-size: var(--text-body); line-height: 1.65; color: #cfd6e3; }
 
-    html[lang="en"] .hero-title { font-size:clamp(34px,5.2vw,76px); }
     @media (max-width: 980px) {
       .nav-links .hide-sm { display:none; }
-      .hero-title { font-size:clamp(40px,6.2vw,62px); }
       .console-top { grid-template-columns: 1fr; }
       .cart-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -748,11 +656,6 @@
       .ar-desc, .ar-meta { display: none; }
     }
     @media (max-width: 780px) {
-      .hero-inner { grid-template-columns:minmax(0,1fr); padding:92px 24px 86px; gap:24px; }
-      .hero-title { margin:15px 0; font-size:clamp(40px,10.8vw,66px); }
-      .hero-copy { font-size:14px; }
-      .hero-buttons { margin-top:20px; gap:9px; }
-      .hero-buttons a { padding:12px 18px; }
       .header-inner { gap:8px; }
       .nav-links { gap:12px; }
     }
@@ -760,15 +663,12 @@
       .physics-shell { height: 664px; }
     }
     @media (max-width: 560px) {
-      .header-inner, .hero-inner, .section, .physics-section, .universe-footer { padding-left: 16px; padding-right: 16px; }
+      .section, .physics-section, .universe-footer { padding-left: 16px; padding-right: 16px; }
       .hybrid-deck { padding: 18px; border-radius: 22px; }
       .wordmark { width:clamp(116px,35vw,158px); }
       .nav-links { gap:10px; }
       .nav-links a, .nav-links button { font-size:12px; }
       .nav-links #nav-shelf { padding:6px 9px; }
-      .hero-kicker { font-size:10px; }
-      .hero-buttons a { font-size:13px; padding:11px 15px; }
-      .hero-inner { padding-block:85px 76px; }
       .cart-slot .cart-inner { padding:12px 9px; }
       .cart-slot .cart-name { overflow-wrap:anywhere; font-size:14px; }
       .cart-slot .cart-row { font-size:10px; }
@@ -779,91 +679,117 @@
     }
     @media (max-width: 400px) {
       .nav-links > a[href^="https://github.com"] { display:none; }
-      .hero-buttons a { padding:11px 12px; }
-      .hero-inner { gap:19px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #work-tabs button { transition:none; }
-      .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
+      .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
     }
-    /* Featured works */
-    .hero { --spot:#d7fc45; min-height: min(100svh,1080px); }
-    .hero [hidden], #work-dialog [hidden] { display:none; }
-    .hero-inner {
-      max-width:1440px; padding:clamp(100px,13vh,166px) clamp(24px,5vw,68px) 92px;
-      grid-template-columns:43% minmax(0,1fr); align-items:center; gap:clamp(20px,3.8vh,52px) 0;
+    /* One set of posters. Keep the 16:9 frames intact at every size. */
+    .header-inner, .hero-inner {
+      max-width:1720px;
+      padding-inline:clamp(20px,5vw,68px);
     }
-    .header-inner { max-width:1440px; padding-inline:clamp(24px,5vw,68px); }
-    .hero-scrim { background:linear-gradient(180deg,#070a0fc4 0%,#060a114d 40%,#070910a3 68%,#080a10 100%); }
-    .hero-intro { position:relative; z-index:1; }
-    .hero-kicker,.strip-heading { font:600 12px/1.4 Consolas,monospace; letter-spacing:.14em; color:#eaf3fc; }
-    .hero-kicker { display:flex; align-items:center; gap:12px; color:var(--spot); }
-    .hero-kicker::before { content:""; width:24px; height:2px; background:var(--spot); }
-    .hero-title,html[lang="en"] .hero-title {
-      font:800 clamp(46px,6.35vw,98px)/1.12 "Plus Jakarta Sans","Microsoft YaHei",system-ui,sans-serif;
-      margin:22px 0; letter-spacing:-.055em; max-width:none;
+    .hero { position:relative; isolation:isolate; min-height:min(100svh,1120px); display:flex; }
+    #fluid-canvas {
+      position:absolute; inset:0; width:100%; height:100%; z-index:-1;
+      opacity:.46; mask-image:linear-gradient(transparent,black 35%,black 72%,transparent);
     }
-    html[lang="en"] .hero-title { font-size:clamp(36px,4.7vw,71px); }
-    .hero-copy { font-size:clamp(14px,1.15vw,18px); color:#e0e8ef; line-height:1.85; }
-    .hero-buttons { flex-wrap:wrap; }
-    .hero-cta { font-weight:650; font-size:14px; line-height:1.4; border:none; background:var(--spot); cursor:pointer; color:#090b0f; min-height:47px; }
-    .hero-buttons .secondary { font:inherit; font-size:13px; font-weight:600; background:#07091050; }
-    .hero-buttons button.secondary::before { content:""; border:5px solid transparent; border-left:8px solid white; margin-right:-4px; }
-    .stage-art { grid-column:2; position:relative; width:110%; margin-left:-5%; aspect-ratio:1.78; isolation:isolate; }
-    .stage-art img,.stage-art video {
-      width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
-      border-radius:13px; box-shadow:0 20px 60px #0004;
+    .hero-inner { width:100%; margin:auto; padding-block:clamp(100px,12svh,144px) 86px; }
+    .selection-head {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:clamp(16px,2.6vh,30px);
     }
-    .hero[data-work="mulight-road-lab"] .stage-art {aspect-ratio:2.11; width:100%; margin:0;}
-    .hero[data-work="mulight-motion-lab"] .stage-art {aspect-ratio:1.9; width:100%; margin:0;}
-    .hero[data-work="mulight-motion-lab"] .stage-art img {object-fit:contain; box-shadow:none;}
-    .hero:is([data-work="mulight-sfx"],[data-work="mulight-editor"]) .stage-art {
-      mask-image:radial-gradient(ellipse 55% 63%,#000 48%,#000b 72%,transparent 100%),
-                 linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),
-                 linear-gradient(transparent,#000 8%,#000 92%,transparent);
-      mask-composite:intersect;
-      width:123%;margin-left:-13%; aspect-ratio:1.9;
+    #premieres-title {
+      margin:0; font-size:clamp(26px,2.6vw,40px); font-weight:700;
+      line-height:1.2; letter-spacing:-.03em;
     }
-    .hero[data-work="mulight-sfx"] .stage-art :is(img,video) { object-fit:fill; }
-    .work-strip { grid-column:1/-1; }
-    .strip-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
-    .strip-heading span { font:700 16px/1.4 system-ui,sans-serif; letter-spacing:.04em; }
-    .strip-heading a { text-decoration:none; color:#dae3ee; font:500 13px/1.5 system-ui,sans-serif; letter-spacing:normal; }
-    #work-tabs { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:14px; }
-    #work-tabs button {
-      display:flex; gap:12px; align-items:center; text-align:left; min-width:0;
-      color:#c4ccda; background:transparent; border:0; border-top:2px solid #ffffff2b;
-      padding:14px 0 4px; font:600 clamp(13px,1.05vw,16px)/1.35 system-ui,sans-serif;
-      cursor:pointer; transition:color .18s,border-color .18s;
+    .mood-bar { display:flex; gap:2px; }
+    .mood-pill {
+      width:36px; height:36px; display:grid; place-items:center;
+      background:none; border:none; border-radius:50%; cursor:pointer;
     }
-    #work-tabs button { position:relative; flex-direction:column; align-items:flex-start; padding-top:9px; gap:8px; font-size:14px; }
-    #work-tabs img { width:100%; aspect-ratio:2.05; object-fit:cover; border-radius:6px; opacity:.82; }
-    #work-tabs button[data-length]::after {
-      content:attr(data-length); position:absolute; top:14px; right:5px;
-      padding:2px 5px; background:#080a10bf; color:#fff; border-radius:4px;
-      font:11px/1.35 Consolas,monospace;
+    .mood-pill::before {
+      content:""; width:14px; height:14px; border-radius:50%;
+      background:linear-gradient(130deg,var(--shine),var(--shade));
     }
-    #work-tabs button:hover { border-color:#fff9;color:white; }
-    #work-tabs button[aria-pressed="true"] { color:var(--spot); border-color:var(--spot); }
-    #work-tabs button:is(:hover,[aria-pressed="true"]) img {opacity:1;}
-    .hero .mood-bar { grid-column:1/-1; align-items:center; gap:8px; }
-    .hero .mood-pill { display:inline-flex; align-items:center; gap:7px; font-size:12px; border:0; padding:6px 10px; background:transparent; color:#b4c1d0; }
-    .hero .mood-pill::before { content:""; width:11px;height:11px;border-radius:50%;background:linear-gradient(120deg,var(--shine),var(--shade)); }
-    .hero .mood-pill[aria-selected="true"] { background:#ffffff14; color:white; box-shadow:0 0 0 1px #fff3; }
-    .stage-art { display:block; border:none; padding:0; background:transparent; cursor:pointer; }
-    .stage-art:focus-visible { outline:3px solid var(--spot); outline-offset:3px; }
-    .hero[data-work="gargantua"] .stage-art {
-      width:123%; aspect-ratio:16/9; margin-left:-14%;
-      mask-image:radial-gradient(ellipse 64% 59% at 52% 50%,black 49%,#000e 66%,transparent 91%),
-                 linear-gradient(90deg,transparent,#000 16%,#000 85%,transparent);
-      mask-composite:intersect;
+    .mood-pill[aria-pressed="true"]::before, .mood-pill:hover::before {
+      outline:1px solid #fffc; outline-offset:4px;
     }
-    .hero[data-work="gargantua"] .hero-title { font-size:clamp(41px,5.15vw,74px); }
-    .hero[data-work="gate"] .hero-title { font-size:clamp(41px,5.72vw,82px); }
-    .hero[data-work="gargantua"] .stage-art img,.hero[data-work="gargantua"] .stage-art video { box-shadow:none; }
-    .hero[data-film] .hero-buttons #work-play { color:#0a0e15; background:var(--spot); box-shadow:none; font-weight:700; }
-    .hero[data-film] .hero-buttons #work-play::before { border-left-color:currentColor; }
-    .hero[data-film] .hero-copy { line-height:1.8; }
+    .film-grid {
+      --gap:clamp(12px,1.35vw,20px);
+      display:grid; gap:var(--gap);
+      grid-template-columns:minmax(0,1fr);
+    }
+    .film-card {
+      display:flex; position:relative; aspect-ratio:16/9; min-width:0;
+      overflow:hidden; isolation:isolate; align-items:flex-end;
+      background:#090c12; border-radius:14px; color:white;
+      text-decoration:none; scroll-margin-top:100px;
+    }
+    .film-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:-2; }
+    .film-card::after {
+      content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+      background:linear-gradient(transparent 56%,rgba(4,6,11,.08) 66%,rgba(4,6,11,.88));
+      box-shadow:inset 0 0 0 1px #ffffff21;
+    }
+    .film-caption {
+      width:100%; display:flex; align-items:center; gap:.68em;
+      font-size:clamp(16px,1.32vw,20px); font-weight:600;
+      padding:1em 1.15em; text-shadow:0 1px 6px #0008;
+    }
+    .film-caption svg {
+      width:2em; height:2em; padding:.58em; flex:none;
+      border-radius:50%; color:#0b1018; background:white;
+    }
+    .film-duration { margin-left:auto; font:500 13px/1.2 Consolas,monospace; color:#f4f6fc; }
+    .film-card:focus-visible, .mood-pill:focus-visible { outline:2px solid white; outline-offset:4px; }
+    @media (min-width:801px) {
+      /* The wide frame spans the two small frames and their gutter. */
+      .hero-inner { max-width:clamp(800px,calc((100svh - 234px) * 8 / 3 + 10vw),1720px); }
+      .film-grid { grid-template-columns:1fr calc((100% - var(--gap) - var(--gap) * 16 / 9) / 3); }
+      .film-card:first-child { grid-row:span 2; }
+      .film-caption { font-size:clamp(15px,min(1.32vw,2.3vh),20px); }
+      .film-card:first-child .film-caption { font-size:clamp(21px,min(2vw,3.5vh),30px); }
+      .film-card:first-child .film-duration { font-size:15px; }
+    }
+    @media (max-width:800px) {
+      .hero-inner { padding-block:94px 68px; }
+      .film-card { border-radius:11px; }
+      .film-caption { font-size:clamp(16px,3.6vw,22px); }
+    }
+    @media (min-width:540px) and (max-width:800px), (max-width:539px) and (min-aspect-ratio:54/100) {
+      .film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .film-card:first-child { grid-column:1/-1; }
+      .film-card:not(:first-child) .film-caption { font-size:15px; }
+    }
+    @media (max-width:780px) {
+      .header-inner { padding-block:10px; }
+      .hero-inner { padding-top:76px; }
+    }
+    @media (max-width:560px) {
+      .header-inner, .hero-inner { padding-inline:4.8vw; }
+      .selection-head { margin-bottom:12px; }
+      .film-caption { padding:.9em; }
+      .film-duration { font-size:12px; }
+    }
+    @media (max-width:539px) and (max-aspect-ratio:54/100) {
+      /* Reserve the space occupied by the fixed bottom navigation on short phones. */
+      .hero-inner { max-width:calc((100svh - 216px) * 16 / 27 + 9.6vw); }
+    }
+    @media (max-width:539px) and (min-aspect-ratio:54/100) {
+      .film-card:not(:first-child) .film-caption { padding:.7em; font-size:clamp(12px,3.4vw,15px); gap:.45em; }
+      .film-card:not(:first-child) .film-duration { display:none; }
+      .film-card:not(:first-child)::after { background:linear-gradient(transparent 35%,#050710ed); }
+    }
+    @media (max-width:360px) {
+      #premieres-title { font-size:22px; }
+      .mood-pill { width:32px; }
+    }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .film-caption svg { transition:transform .18s var(--ease); }
+      .film-card:hover .film-caption svg { transform:scale(1.1); }
+      .film-card:hover::after { box-shadow:inset 0 0 0 1px #fffa; }
+    }
+    #work-dialog [hidden] { display:none; }
     #work-dialog { padding:0; color:white; border:1px solid #fff3; border-radius:18px; background:#0e1117; width:min(1280px,93vw); }
     #work-dialog::backdrop { background:#030407eb; }
     #work-dialog header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; }
@@ -871,67 +797,14 @@
     #film-next { margin-left:auto; margin-right:18px; border:none; color:#e2ebf5; background:transparent; font-size:14px; cursor:pointer; }
     #work-film { display:block; width:100%; max-height:74dvh; background:black; aspect-ratio:16/9; }
     #film-fallback { display:block; color:white; padding:12px; }
-    @media(min-width:781px) {
-      .hero-inner {
-        --art-h:clamp(288px,min(35.5vw,calc(100svh - 392px)),490px);
-        grid-template-rows:var(--art-h) auto auto; padding-block:clamp(80px,11vh,112px) 86px;
-        row-gap:clamp(16px,2.4vh,28px);
-      }
-      .hero-intro { grid-row:1; display:flex; flex-direction:column; justify-content:center; }
-      .hero[data-work] .stage-art {
-        grid-row:1; justify-self:center; width:min(105%,calc(var(--art-h) * 1.7778));
-        margin:0; max-height:100%;
-      }
-      .hero[data-work="gargantua"] .stage-art {width:min(123%,calc(var(--art-h) * 1.7778));}
-      .hero:is([data-work="mulight-sfx"],[data-work="mulight-editor"]) .stage-art {
-        width:min(123%,calc(var(--art-h) * 1.9));
-      }
-      html[lang="en"] .hero-copy { font-size:clamp(13px,1.08vw,17px); }
-    }
-    @media(max-width:980px) {
-      #work-tabs { gap:8px; }
-      #work-tabs button { gap:7px; font-size:12px; }
-      #work-tabs button[data-length]::after { display:none; }
-      .hero-title { font-size:5.9vw; }
-      .hero-copy { font-size:13px; }
-      .hero-buttons { gap:8px; }
-      .hero-buttons .hero-cta { padding:12px 14px; }
-    }
-    @media(max-width:780px) {
-      .header-inner { padding:10px 5vw; }
-      .hero-inner { grid-template-columns:1fr; padding:82px 5vw 86px; gap:18px; }
-      .stage-art, .hero[data-work] .stage-art { grid-column:1; grid-row:1; width:100%; margin:0; height:min(50vw,290px); aspect-ratio:auto; }
-      .hero[data-work="gargantua"] .stage-art { width:110%; margin-left:-5%; height:min(55.7vw,300px); }
-      .hero[data-work="gargantua"] .hero-title { font-size:clamp(32px,9.3vw,60px); }
-      .hero[data-work] .stage-art :is(img,video) { object-fit:contain; box-shadow:none; }
-      .hero-intro { grid-row:2; }
-      .hero-title, html[lang="en"] .hero-title { font-size:clamp(34px,9.6vw,60px); margin:10px 0; }
-      .hero-kicker { font-size:11px; }
-      .hero-copy { line-height:1.65; font-size:14px; }
-      .hero-buttons { margin-top:16px; }
-      .hero-buttons .hero-cta { min-height:42px; padding:10px 15px; }
-      .strip-heading {margin:5px 0 10px;}
-      .strip-heading span { font-size:14px; }
-      #work-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
-      #work-tabs button { flex-direction:column; align-items:start; padding-top:6px; gap:4px; font-size:clamp(11px,3vw,13px); }
-      #work-tabs img { width:100%; aspect-ratio:2; }
+    @media (max-width:560px) {
+      #work-dialog header { padding:6px 10px; }
       #film-name { font-size:14px; }
-      #film-next { margin-right:5px; font-size:12px; }
-      .hero .mood-bar {display:flex; justify-content:space-between; gap:0;}
-      .hero .mood-pill {font-size:11px; padding:6px 5px; gap:4px;}
-      .hero .mood-pill::before { width:9px;height:9px; }
+      #film-next { margin-right:4px; font-size:12px; }
+      #film-next,#film-close { flex:none; }
     }
-    @media(max-width:400px) {
-      .hero-copy {font-size:clamp(12px,3.5vw,14px);}
-      #work-tabs {gap:5px;}
-      .hero-buttons .hero-cta {padding-inline:12px;}
-    }
-    @media(max-width:780px) and (max-height:745px) {
-      .hero-inner { padding-top:74px; gap:12px; }
-      .hero[data-work] .stage-art { height:min(46vw,29vh); }
-      .hero-title, .hero[data-work] .hero-title, html[lang="en"] .hero-title { margin-block:7px; font-size:clamp(29px,8.5vw,42px); }
-      .hero-buttons { margin-top:12px; }
-      .strip-heading { margin:0 0 7px; }
+    @media (max-height:480px) {
+      #work-film { max-height:calc(90dvh - 60px); }
     }
 
   </style>
@@ -955,33 +828,37 @@
     </div>
   </header>
 
-  <!-- 1. Liquid Light Hero -->
-  <section class="hero" id="top" data-work="gargantua" data-film>
+  <!-- 1. Featured films (links also work without JavaScript) -->
+  <section class="hero" id="top" aria-labelledby="premieres-title">
     <canvas id="fluid-canvas" aria-hidden="true"></canvas>
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div class="hero-intro" aria-live="polite">
-        <div class="hero-kicker" id="work-type">01 / 08　 BLENDER　 /　 BLACK HOLE</div>
-        <h1 class="hero-title display" id="hero-title">黑洞 · 卡冈图雅</h1>
-        <p class="hero-copy" id="hero-copy">从破损的船舱望出去，光环只占一角。<br>贴近吸积盘，那道细线铺满了整个画面。</p>
-        <div class="hero-buttons">
-          <a class="hero-cta" href="./spotlight/gargantua.mp4" id="work-link">播放无声精选 00:17</a>
-          <button type="button" class="hero-cta secondary" id="work-play" hidden>播放短片</button>
-          <a class="hero-cta secondary" href="./04-cartridge.html" id="hero-shelf">打开卡带柜 →</a>
-        </div>
+      <div class="selection-head">
+        <h1 id="premieres-title">精选</h1>
+        <div class="mood-bar" role="group" id="mood-bar" aria-label="光场配色"></div>
       </div>
-      <button type="button" class="stage-art" id="work-art" aria-label="播放黑洞精选">
-        <img id="work-img" src="./spotlight/gargantua.webp" fetchpriority="high" alt="">
-        <video id="work-clip" playsinline muted preload="none" hidden></video>
-      </button>
-      <div class="work-strip">
-        <div class="strip-heading">
-          <span id="premieres-title">精选作品</span>
-          <a id="hero-cta" href="#console">互动展台 ↓</a>
-        </div>
-        <div id="work-tabs" role="group" aria-label="精选作品"></div>
+      <div class="film-grid">
+        <a class="film-card" id="gargantua" href="./spotlight/gargantua.mp4" data-en="Gargantua">
+          <img src="./spotlight/gargantua.webp" width="1280" height="720" alt="" fetchpriority="high">
+          <span class="film-caption">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.6Q3 .4 4.2 1.1L15 7.2Q16 8 15 8.8L4.2 14.9Q3 15.6 3 14.4Z"/></svg>
+            <span class="film-title">黑洞 · 卡冈图雅</span><span class="film-duration">00:17</span>
+          </span>
+        </a>
+        <a class="film-card" id="miller" href="./spotlight/miller.mp4" data-en="Miller’s Planet">
+          <img src="./spotlight/miller.webp" width="1280" height="720" alt="">
+          <span class="film-caption">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.6Q3 .4 4.2 1.1L15 7.2Q16 8 15 8.8L4.2 14.9Q3 15.6 3 14.4Z"/></svg>
+            <span class="film-title">米勒星球</span><span class="film-duration">00:16</span>
+          </span>
+        </a>
+        <a class="film-card" id="gate" href="./spotlight/gate.mp4" data-en="Gate of the Orient">
+          <img src="./spotlight/gate.webp" width="1280" height="720" alt="">
+          <span class="film-caption">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.6Q3 .4 4.2 1.1L15 7.2Q16 8 15 8.8L4.2 14.9Q3 15.6 3 14.4Z"/></svg>
+            <span class="film-title">飞越东方之门</span><span class="film-duration">00:13</span>
+          </span>
+        </a>
       </div>
-      <div class="mood-bar" role="tablist" id="mood-bar" aria-label="光场配色"></div>
     </div>
   </section>
 
@@ -1511,141 +1388,64 @@
       if (inView.has(pitCanvas)) stepPit(performance.now());
     }
 
-    const shorts = [
-      {id:'gargantua', tag:'BLENDER / BLACK HOLE', accent:'#ffdfb6', time:'00:17',
-        zh:['黑洞 · 卡冈图雅','从破损的船舱望出去，光环只占一角。','贴近吸积盘，那道细线铺满了整个画面。'],
-        en:['Gargantua','A sliver of light beyond the damaged hull.','Skim the disk and it fills the entire frame.']},
-      {id:'miller', tag:'BLENDER / MILLER’S PLANET', accent:'#93eadc', time:'00:16',
-        zh:['米勒星球','飞船刚落到水面，远处的山就动了。','浪头翻过来，舷窗外只剩一片白。'],
-        en:['Miller’s Planet','The lander touches down. The hills start to move.','A wall of water breaks over the windows.']},
-      {id:'gate', tag:'BLENDER / FPV', accent:'#b4d9ff', time:'00:13',
-        zh:['飞越东方之门','沿着苏州中轴线加速，贴近玻璃幕墙。','翻过塔顶，金鸡湖出现在脚下。'],
-        en:['Gate of the Orient','Race past the glass facade in Suzhou.','Roll over the roof to reveal Jinji Lake.']}
-    ].map(h => ({...h, silent:true, img:'./spotlight/'+h.id+'.webp', movie:'./spotlight/'+h.id+'.mp4'}));
-    const products = [
-      {id:'mulight-sfx', tag:'SOUND DESIGN', img:'./spotlight/sfx.webp', movie:'sfx600', time:'00:36',
-        zh:['沐光音效库','600 条免费 WAV，分成 22 个剪辑场景。','看波形、听落点，把声音对准动作。','打开音效库'],
-        en:['Mulight SFX','600 free WAVs for 22 editing scenarios.','Audition a cue and line it up with the action.','Browse sounds']},
-      {id:'mulight-editor', tag:'CODEX / EDITING', img:'./spotlight/editor.webp', movie:'one-change', time:'00:48',
-        zh:['沐光剪辑台','告诉 Codex 你想怎么剪，直接在时间线上看改动。','满意了，分轨送进剪映继续精剪。','打开剪辑台'],
-        en:['Mulight Editor','Direct the edit in Codex and see each change.','Finish in Jianying with the tracks intact.','Open editor']},
-      {id:'mulight-road-lab',tag:'3D / ROAD LAB',img:'./spotlight/road.webp', movie:'rewind',time:'00:56',
-        zh:['生死 27 秒','白车停了，旁边那辆车看得见你吗？','切到司机视角，再做一次选择。','挑战六个场景'],
-        en:['27 Seconds','The car stops. Can the next driver see you?','Switch seats and make your choice again.','Try six scenes']},
-      {id:'liujing-360',tag:'6K / PANORAMA',
-        zh:['六境','40 秒，穿过六座建筑。','拖动画面环顾四周，双击回到导演视角。','进入 360° 全景'],
-        en:['Liujing','Six landmarks in 40 seconds.','Drag to look around. Double-click to reset.','Explore in 360°']},
-      {id:'mulight-motion-lab',tag:'3D / MOTION LAB',
-        zh:['腰髋练习','同一个臀桥，为什么两边看起来不一样？','把动作停在最高点，转动模型看细节。','打开 3D 练习'],
-        en:['Motion Lab','Two bridges, two different movements.','Freeze both at the top and rotate the models.','Open 3D practice']}
-    ].map(h => ({...h, p:PROJECTS.find(p => p.id === h.id), img:h.img || CARTRIDGES[h.id]?.poster})).filter(h=>h.p?.demoUrl && h.img);
-    const highlights = [...shorts, ...products];
-    const hero = document.querySelector('.hero');
-    const art = document.getElementById('work-img');
-    const clip = document.getElementById('work-clip');
-    const strip = document.getElementById('work-tabs');
-    const play = document.getElementById('work-play');
     const cinema = document.getElementById('work-dialog');
     const film = document.getElementById('work-film');
     const nextFilm = document.getElementById('film-next');
-    const workArt = document.getElementById('work-art');
-    let shownWork, galleryLang;
-    function showWork(work, lang) {
-      const switched = work !== shownWork;
-      shownWork = work;
-      const [title,line,more,action] = work[lang];
-      const zh = lang==='zh';
-      hero.style.setProperty('--spot',work.accent || work.p.accent);
-      hero.toggleAttribute('data-film', !!work.silent);
-      document.getElementById('work-type').textContent = String(highlights.indexOf(work)+1).padStart(2,'0') + ' / ' + String(highlights.length).padStart(2,'0') + '　 ' + work.tag;
-      document.getElementById('hero-title').textContent = title;
-      document.getElementById('hero-copy').replaceChildren(line,document.createElement('br'),more);
-      const link = document.getElementById('work-link');
-      link.hidden = !!work.silent;
-      link.textContent = action ? action + ' ↗' : '';
-      link.href = work.p?.demoUrl || work.movie;
-      play.hidden = !work.movie;
-      const label = work.silent ? (zh?'无声精选':'Silent clip') : (zh?'播放短片':'Play film');
-      play.textContent = work.movie ? label + '  ' + work.time : '';
-      workArt.setAttribute('aria-label', (work.movie ? (zh?'播放':'Play ') : (zh?'打开':'Open ')) + title);
-      document.getElementById('hero-shelf').hidden = !!work.movie && !work.silent;
-      for (const b of strip.children) b.setAttribute('aria-pressed',String(b.dataset.work === work.id));
-      if (!switched) return;
-      hero.dataset.work = work.id;
-      art.src = work.img;
-      clip.pause();
-      clip.hidden = true;
-      if ((work.id === 'mulight-sfx' || work.id === 'gargantua') && !motionPaused && !navigator.connection?.saveData) {
-        clip.src = work.silent ? work.movie+'#t=0,5.85' : './spotlight/assembly.mp4';
-        clip.muted = true;
-        clip.play().catch(()=>{clip.hidden=true});
-      } else if (clip.hasAttribute('src')) {
-        clip.removeAttribute('src');
-        clip.load();
-      }
-    }
-    workArt.onclick = () => shownWork?.movie ? play.click() : document.getElementById('work-link').click();
-    clip.onplaying = () => {clip.hidden = !['mulight-sfx','gargantua'].includes(shownWork?.id) || motionPaused};
-    clip.ontimeupdate = () => {
-      if (shownWork?.id === 'gargantua' && clip.currentTime >= 5.6) clip.pause();
+    const shorts = [...document.querySelectorAll('.film-card')];
+    const projectFilms = {
+      'mulight-sfx': { file:'sfx600', poster:'sfx' },
+      'mulight-editor': { file:'one-change', poster:'editor' },
+      'mulight-road-lab': { file:'rewind', poster:'road' }
     };
-    clip.onerror = clip.onended = () => {clip.hidden=true};
-    function renderGallery(lang) {
-      if (!highlights.length || galleryLang === lang) return;
-      galleryLang = lang;
-      const label = lang==='zh' ? '精选作品' : 'Selected work';
-      document.getElementById('premieres-title').textContent = label;
-      strip.setAttribute('aria-label',label);
-      strip.replaceChildren(...highlights.map(h=>{
-        const b = document.createElement('button');
-        b.type='button';
-        b.dataset.work=h.id;
-        if (h.silent) b.dataset.length=h.time;
-        const pic = new Image();
-        pic.alt='';
-        pic.src=h.img;
-        const name = document.createElement('span');
-        name.textContent = h.id==='gargantua' && lang==='zh' ? '黑洞' : h[lang][0];
-        b.append(pic,name);
-        b.onclick=()=>{
-          if (shownWork === h) { workArt.click(); return; }
-          showWork(h,lang);
-          if (matchMedia('(max-width:780px)').matches && hero.getBoundingClientRect().top < -80) hero.scrollIntoView({behavior:reduceMotion?'instant':'smooth'});
-        };
-        return b;
-      }));
-      showWork(shownWork||highlights.find(h=>h.id===location.hash.slice(1))||highlights[0],lang);
-    }
-    window.addEventListener('hashchange', () => {
-      const match=highlights.find(h=>h.id===location.hash.slice(1));
-      if (match) {showWork(match,getLang());hero.scrollIntoView();}
-    });
-    play.onclick = () => {
-      if (!shownWork?.movie) return;
-      const lang=getLang();
-      document.getElementById('film-name').textContent=shownWork[lang][0]+(shownWork.silent?(lang==='zh'?' · 无声精选':' · Silent clip'):'');
-      nextFilm.hidden=!shownWork.silent;
-      nextFilm.textContent=lang==='zh'?'下一部 →':'Next →';
-      document.getElementById('film-close').setAttribute('aria-label',lang==='zh'?'关闭短片':'Close video');
-      const fallback=document.getElementById('film-fallback');
-      fallback.hidden=true;
-      film.poster=shownWork.img;
-      film.src=shownWork.silent ? shownWork.movie : './mulight-editor/showcase/'+shownWork.movie+'.mp4';
-      fallback.href=film.src;
-      fallback.textContent=lang==='zh'?'直接打开短片 ↗':'Open film ↗';
-      film.onerror=()=>{fallback.hidden=false};
-      clip.pause();
+    let currentShort;
+    function playFilm(title, src, poster, card = null) {
+      const zh = getLang() === 'zh';
+      currentShort = card;
+      document.getElementById('film-name').textContent = title;
+      nextFilm.hidden = !card;
+      nextFilm.textContent = zh ? '下一部 →' : 'Next →';
+      document.getElementById('film-close').setAttribute('aria-label', zh ? '关闭短片' : 'Close video');
+      const fallback = document.getElementById('film-fallback');
+      fallback.hidden = true;
+      fallback.href = src;
+      fallback.textContent = zh ? '直接打开短片 ↗' : 'Open film ↗';
+      film.onerror = () => { fallback.hidden = false; };
+      film.poster = poster;
+      film.src = src;
       if (!cinema.open) cinema.showModal();
-      film.play().catch(()=>{ /* Native controls remain available. */ });
+      film.play().catch(() => { /* Native controls remain available. */ });
+    }
+    function playShort(card) {
+      playFilm(card.querySelector('.film-title').textContent, card.href, card.querySelector('img').src, card);
+    }
+    for (const card of shorts) {
+      card.dataset.zh = card.querySelector('.film-title').textContent;
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playShort(card);
+      };
+    }
+    nextFilm.onclick = () => playShort(shorts[(shorts.indexOf(currentShort)+1) % shorts.length]);
+    document.getElementById('film-close').onclick = () => cinema.close();
+    cinema.onclick = e => { if (e.target === cinema) cinema.close(); };
+    cinema.onclose = () => {
+      film.onerror = null;
+      film.pause();
+      film.removeAttribute('src');
+      film.load();
     };
-    nextFilm.onclick=()=>{
-      showWork(shorts[(shorts.indexOf(shownWork)+1)%shorts.length],getLang());
-      play.click();
-    };
-    document.getElementById('film-close').onclick=()=>cinema.close();
-    cinema.onclick=e=>{if(e.target===cinema) cinema.close()};
-    cinema.onclose=()=>{film.pause();film.removeAttribute('src');film.load();clip.hidden=true};
 
+    // Preserve links to projects formerly shown alongside the films.
+    function focusProject() {
+      const target = FEATURED.find(p => p.id === location.hash.slice(1));
+      if (!target) return;
+      selectedFeaturedId = target.id;
+      render();
+      document.getElementById('console').scrollIntoView();
+    }
+    window.addEventListener('hashchange', focusProject);
 
     /* ---------- RENDER UI ---------- */
     function render() {
@@ -1662,21 +1462,38 @@
 
       const zh = lang === 'zh';
       document.documentElement.lang = zh ? 'zh-CN' : 'en';
-      renderGallery(lang);
       document.getElementById('nav-shelf').textContent = zh ? '卡带柜' : 'Cartridges';
-      document.getElementById('hero-shelf').textContent = zh ? '打开卡带柜 →' : 'Browse cartridges →';
-      document.getElementById('hero-cta').textContent = zh ? '互动展台 ↓' : 'Console ↓';
-
-      document.getElementById('mood-bar').innerHTML = MOODS.map(m => `
-        <button type="button" role="tab" class="mood-pill" style="--shine:${m.colors[0]};--shade:${m.colors[1]}" data-mood="${m.id}" aria-selected="${moodIdx === m.id}" title="${m[lang]}">${m[lang].split(' · ')[0]}</button>
-      `).join('');
-      document.querySelectorAll('.mood-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          moodIdx = Number(btn.dataset.mood);
-          drawFluid();
-          document.querySelectorAll('.mood-pill').forEach(pill => pill.setAttribute('aria-selected', String(pill === btn)));
-        });
-      });
+      document.getElementById('premieres-title').textContent = zh ? '精选' : 'Featured';
+      for (const card of shorts) {
+        const title = card.dataset[lang];
+        card.querySelector('.film-title').textContent = title;
+        const time = card.querySelector('.film-duration').textContent;
+        card.setAttribute('aria-label', (zh ? '播放' : 'Play ') + title + ' · ' + time + (zh ? ' · 无声' : ' · Silent'));
+      }
+      const moods = document.getElementById('mood-bar');
+      moods.setAttribute('aria-label', zh ? '光场配色' : 'Light colours');
+      if (!moods.childElementCount) {
+        for (const m of MOODS) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'mood-pill';
+          button.dataset.mood = m.id;
+          button.style.setProperty('--shine', m.colors[0]);
+          button.style.setProperty('--shade', m.colors[1]);
+          button.onclick = () => {
+            moodIdx = m.id;
+            drawFluid();
+            for (const pill of moods.children) pill.setAttribute('aria-pressed', String(pill === button));
+          };
+          moods.append(button);
+        }
+      }
+      for (const m of MOODS) {
+        const button = moods.children[m.id];
+        button.title = m[lang].split(' · ')[0];
+        button.setAttribute('aria-label', button.title);
+        button.setAttribute('aria-pressed', String(moodIdx === m.id));
+      }
 
       // Hybrid Deck
       document.getElementById('console-heading').textContent = lang === 'zh' ? '旗舰作品控制台' : 'Flagship Console Deck';
@@ -1697,6 +1514,16 @@
         ${installLink(cur, lang, true)}
         <a class="${cur.demoUrl || CARTRIDGES[cur.id]?.guideUrl ? 'btn-ghost' : 'btn-primary'}" href="${cur.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'GitHub Repo ↗'}</a>
       `;
+
+      const trailer = projectFilms[cur.id];
+      if (trailer) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn-ghost';
+        button.textContent = zh ? '播放短片' : 'Play film';
+        button.onclick = () => playFilm(cur.title[lang], './mulight-editor/showcase/' + trailer.file + '.mp4', './spotlight/' + trailer.poster + '.webp');
+        document.getElementById('oled-actions').append(button);
+      }
 
       document.getElementById('sound-toggle').textContent = lang === 'zh' ? (soundOn ? '音效：开' : '音效：关') : (soundOn ? 'Audio: On' : 'Audio: Off');
       document.getElementById('sound-toggle').setAttribute('aria-pressed', String(soundOn));
@@ -1814,7 +1641,7 @@
       render();
     }
 
-    document.getElementById('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; if (motionPaused) clip.pause(); else if (!clip.hidden && !clip.ended) clip.play().catch(()=>{}); render(); });
+    document.getElementById('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; render(); });
     document.getElementById('sound-toggle').addEventListener('click', () => { soundOn = !soundOn; if (soundOn) playTone(FEATURED.find(p => p.id === selectedFeaturedId).freq); render(); });
     document.getElementById('deck-prev').addEventListener('click', () => stepFeatured(-1));
     document.getElementById('deck-next').addEventListener('click', () => stepFeatured(1));
@@ -1852,6 +1679,7 @@
     resizeFluid();
     resizePit();
     render();
+    focusProject();
     spawnPit();
     drawScope();
     mainLoop();
