@@ -17,11 +17,11 @@ from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, build_opener
 
 ORIGIN = "https://heymulight.com/"
-RELEASE = "mulight-editor/6.1-600-r5/"
+RELEASE = "mulight-editor/6.1-600-r6/"
 FULL = "Mulight-6.1-600.zip"
 DIGEST = {
-    FULL: "de2a41ed7bba12fdba9772a82708264207ab5b0bc05187df4b5f4b7ff47f2156",
-    "core.zip": "9d4e9524cc43b6d3979dc64eb76c7624cab6a941faa99909da6594c51b01e860",
+    FULL: "b0c4c581893e66aa76855c216b9a82393028f64274f57b35a640e0416acbe35f",
+    "core.zip": "f08350aab71a2eb9fafa09099789b958e5fee1b18dad07da3cfb164eda17fe62",
     "launch.cmd": "f5aba543b1fdb499a392f58d7e19d3e5fb5116863ef45b583a0fcfbefe4a22b4",
 }
 
