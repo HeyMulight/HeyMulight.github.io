@@ -17,11 +17,11 @@ from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, build_opener
 
 ORIGIN = "https://heymulight.com/"
-RELEASE = "mulight-editor/6.1-600-r4/"
+RELEASE = "mulight-editor/6.1-600-r5/"
 FULL = "Mulight-6.1-600.zip"
 DIGEST = {
-    FULL: "3e7d5f476c87f915211c25a7e9b5ee09934b4fb9047a7159e693c40a63b633b7",
-    "core.zip": "1bf37f57072df8fdc1da7209b39d05869d13396d7903a1c34504f92886590b4b",
+    FULL: "de2a41ed7bba12fdba9772a82708264207ab5b0bc05187df4b5f4b7ff47f2156",
+    "core.zip": "9d4e9524cc43b6d3979dc64eb76c7624cab6a941faa99909da6594c51b01e860",
     "launch.cmd": "f5aba543b1fdb499a392f58d7e19d3e5fb5116863ef45b583a0fcfbefe4a22b4",
 }
 
@@ -59,14 +59,14 @@ def unpack(work, root):
     name = FULL
     print("官网完整包", ORIGIN + RELEASE + name, flush=True)
     try:
-        download(RELEASE + name, DIGEST[name], archive, 90_000_000, attempts=1)
+        download(RELEASE + name, DIGEST[name], archive, 100_000_000, attempts=1)
     except RuntimeError as exc:
         print("完整包下载失败，改用官网核心包和音效库。", exc, flush=True)
         name = "core.zip"
-        download(RELEASE + name, DIGEST[name], archive, 16_000_000)
+        download(RELEASE + name, DIGEST[name], archive, 24_000_000)
     print(name, "SHA-256 OK", DIGEST[name], flush=True)
     with zipfile.ZipFile(archive) as z:
-        expected = 713 if name == FULL else 113
+        expected = 745 if name == FULL else 145
         if len(z.infolist()) != expected or sum(m.file_size for m in z.infolist()) > 240_000_000:
             raise ValueError("invalid package size")
         for item in z.infolist():
