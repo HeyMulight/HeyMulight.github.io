@@ -652,7 +652,7 @@ export const PROJECTS = [
     },
     "category": "ai",
     "featured": true,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "lang": "Python",
     "updated": "2026-12",
