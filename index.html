@@ -837,21 +837,21 @@
         <div class="mood-bar" role="group" id="mood-bar" aria-label="光场配色"></div>
       </div>
       <div class="film-grid">
-        <a class="film-card" id="gargantua" href="./spotlight/gargantua.mp4" data-en="Gargantua">
+        <a class="film-card" id="gargantua" href="./spotlight/gargantua.mp4?v=audio1" data-en="Gargantua">
           <img src="./spotlight/gargantua.webp" width="1280" height="720" alt="" fetchpriority="high">
           <span class="film-caption">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.6Q3 .4 4.2 1.1L15 7.2Q16 8 15 8.8L4.2 14.9Q3 15.6 3 14.4Z"/></svg>
             <span class="film-title">黑洞 · 卡冈图雅</span><span class="film-duration">00:17</span>
           </span>
         </a>
-        <a class="film-card" id="miller" href="./spotlight/miller.mp4" data-en="Miller’s Planet">
+        <a class="film-card" id="miller" href="./spotlight/miller.mp4?v=audio1" data-en="Miller’s Planet">
           <img src="./spotlight/miller.webp" width="1280" height="720" alt="">
           <span class="film-caption">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.6Q3 .4 4.2 1.1L15 7.2Q16 8 15 8.8L4.2 14.9Q3 15.6 3 14.4Z"/></svg>
             <span class="film-title">米勒星球</span><span class="film-duration">00:16</span>
           </span>
         </a>
-        <a class="film-card" id="gate" href="./spotlight/gate.mp4" data-en="Gate of the Orient">
+        <a class="film-card" id="gate" href="./spotlight/gate.mp4?v=audio1" data-en="Gate of the Orient">
           <img src="./spotlight/gate.webp" width="1280" height="720" alt="">
           <span class="film-caption">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.6Q3 .4 4.2 1.1L15 7.2Q16 8 15 8.8L4.2 14.9Q3 15.6 3 14.4Z"/></svg>
@@ -1468,7 +1468,7 @@
         const title = card.dataset[lang];
         card.querySelector('.film-title').textContent = title;
         const time = card.querySelector('.film-duration').textContent;
-        card.setAttribute('aria-label', (zh ? '播放' : 'Play ') + title + ' · ' + time + (zh ? ' · 无声' : ' · Silent'));
+        card.setAttribute('aria-label', (zh ? '播放' : 'Play ') + title + ' · ' + time);
       }
       const moods = document.getElementById('mood-bar');
       moods.setAttribute('aria-label', zh ? '光场配色' : 'Light colours');
