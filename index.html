@@ -9,13 +9,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heymulight.com/" />
   <meta property="og:title" content="Mulight — 光影、代码与可玩的实验场" />
-  <meta property="og:description" content="打开沐光卡带柜，看《雨夜机甲》和《夜航 09》，搭建未来城市，试玩独立游戏。" />
+  <meta property="og:description" content="试听 600 条音效，用 Codex 剪片，挑战《生死 27 秒》，或走进六境 6K 全景。" />
   <meta property="og:image" content="https://heymulight.com/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Mulight" />
   <meta name="twitter:creator" content="@Mulight" />
   <meta name="twitter:title" content="Mulight — 光影、代码与可玩的实验场" />
-  <meta name="twitter:description" content="打开沐光卡带柜，看《雨夜机甲》和《夜航 09》，搭建未来城市，试玩独立游戏。" />
+  <meta name="twitter:description" content="试听 600 条音效，用 Codex 剪片，挑战《生死 27 秒》，或走进六境 6K 全景。" />
   <meta name="twitter:image" content="https://heymulight.com/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -185,29 +185,6 @@
       background:repeating-linear-gradient(112deg,#9bf6df 0 3px,transparent 3px 6px);
     }
     .nav-links #nav-shelf:hover { background:#172c43; }
-    .hero-kicker, .premieres-label, .film-label small {
-      font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;
-      letter-spacing:.105em; color:#d2e6f6;
-    }
-    .hero-kicker { display:flex; gap:11px; align-items:center; }
-    .hero-kicker::before { width:30px; height:14px; }
-    .premieres { display:grid; gap:13px; min-width:0; align-self:center; }
-    .premieres-label, .film-label { display:flex; align-items:center; justify-content:space-between; gap:7px; }
-    .premieres-label span:first-child { color:white; font:600 14px/1.45 system-ui,sans-serif; }
-    .premieres-label span:last-child { font-size:11px; opacity:.82; }
-    .film-cover {
-      display:block; background:#0b121df2; border-radius:14px; padding:6px; border:1px solid #ffffff45;
-      box-shadow:0 13px 32px #0004, inset 0 1px 1px #ffffff1a; color:white;
-      transition:transform .2s ease, border-color .2s; text-decoration:none; overflow:hidden;
-    }
-    .film-cover:hover,.film-cover:focus-visible { transform:translate(-4px,-2px); border-color:var(--film); }
-    .film-cover img { width:100%; display:block; aspect-ratio:2.34; object-fit:cover; border-radius:9px 9px 4px 4px; }
-    .film-label { padding:9px 10px 4px; }
-    .film-label b { display:flex; gap:10px; align-items:center; font-size:15px; }
-    .film-label b:before { content:''; width:10px; height:12px; background:var(--film); clip-path:polygon(0 0,100% 50%,0 100%); }
-    .film-label small { font-size:11px; letter-spacing:.04em; color:#bccbd8; }
-    .hero .mood-bar { grid-column:1/-1; }
-    .hero .mood-pill { font-size:12px; }
     .deck-cover { width:100%; aspect-ratio:1.94; object-fit:contain; display:block; background:#0a1019; }
     .cart-slot .cart-inner { width:100%; }
 
@@ -772,15 +749,6 @@
       .hero-copy { font-size:14px; }
       .hero-buttons { margin-top:20px; gap:9px; }
       .hero-buttons a { padding:12px 18px; }
-      .premieres { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-      .premieres-label { grid-column:span 2; }
-      .film-label { flex-direction:column; align-items:flex-start; gap:4px; padding:7px; }
-      .film-label b { font-size:14px; gap:6px; }
-      .film-label small { font-size:10px; }
-      .film-cover { padding:4px; border-radius:11px; }
-      .film-cover img { aspect-ratio:1.85; }
-      .hero .mood-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
-      .hero .mood-pill { padding:8px 4px; font-size:11px; }
       .header-inner { gap:8px; }
       .nav-links { gap:12px; }
     }
@@ -812,10 +780,112 @@
       .hero-inner { gap:19px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .film-cover { transition:none; }
-      .film-cover:hover { transform:none; }
+      #work-tabs button { transition:none; }
       .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
     }
+    /* Featured works */
+    .hero { --spot:#d7fc45; min-height: min(100svh,1080px); }
+    .hero [hidden], #work-dialog [hidden] { display:none; }
+    .hero-inner {
+      max-width:1440px; padding:clamp(100px,13vh,166px) clamp(24px,5vw,68px) 92px;
+      grid-template-columns:43% minmax(0,1fr); align-items:center; gap:clamp(20px,3.8vh,52px) 0;
+    }
+    .header-inner { max-width:1440px; padding-inline:clamp(24px,5vw,68px); }
+    .hero-scrim { background:linear-gradient(180deg,#070a0fc4 0%,#060a114d 40%,#070910a3 68%,#080a10 100%); }
+    .hero-intro { position:relative; z-index:1; }
+    .hero-kicker,.strip-heading { font:600 12px/1.4 Consolas,monospace; letter-spacing:.14em; color:#eaf3fc; }
+    .hero-kicker { display:flex; align-items:center; gap:12px; color:var(--spot); }
+    .hero-kicker::before { width:24px; height:12px; background:repeating-linear-gradient(112deg,var(--spot) 0 3px,transparent 3px 6px); }
+    .hero-title,html[lang="en"] .hero-title {
+      font:800 clamp(46px,6.35vw,98px)/1.12 "Plus Jakarta Sans","Microsoft YaHei",system-ui,sans-serif;
+      margin:22px 0; letter-spacing:-.055em; max-width:none;
+    }
+    html[lang="en"] .hero-title { font-size:clamp(36px,4.7vw,71px); }
+    .hero-copy { font-size:clamp(14px,1.15vw,18px); color:#e0e8ef; line-height:1.85; }
+    .hero-buttons { flex-wrap:wrap; }
+    .hero-cta { font-weight:650; font-size:14px; line-height:1.4; border:none; background:var(--spot); cursor:pointer; color:#090b0f; min-height:47px; }
+    .hero-buttons .secondary { font:inherit; font-size:13px; font-weight:600; background:#07091050; }
+    .hero-buttons button.secondary::before { content:""; border:5px solid transparent; border-left:8px solid white; margin-right:-4px; }
+    .stage-art { grid-column:2; position:relative; width:110%; margin-left:-5%; aspect-ratio:1.78; isolation:isolate; }
+    .stage-art img,.stage-art video {
+      width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+      border-radius:13px; box-shadow:0 20px 60px #0004;
+    }
+    .hero[data-work="mulight-road-lab"] .stage-art {aspect-ratio:2.11; width:100%; margin:0;}
+    .hero[data-work="mulight-motion-lab"] .stage-art {aspect-ratio:1.9; width:100%; margin:0;}
+    .hero[data-work="mulight-motion-lab"] .stage-art img {object-fit:contain; box-shadow:none;}
+    .hero:is([data-work="mulight-sfx"],[data-work="mulight-editor"]) .stage-art {
+      mask-image:radial-gradient(ellipse 55% 63%,#000 48%,#000b 72%,transparent 100%),
+                 linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),
+                 linear-gradient(transparent,#000 8%,#000 92%,transparent);
+      mask-composite:intersect;
+      width:123%;margin-left:-13%; aspect-ratio:1.9;
+    }
+    .hero[data-work="mulight-sfx"] .stage-art :is(img,video) { object-fit:fill; }
+    .work-strip { grid-column:1/-1; }
+    .strip-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .strip-heading span { font:700 16px/1.4 system-ui,sans-serif; letter-spacing:.04em; }
+    .strip-heading a { text-decoration:none; color:#dae3ee; font:500 13px/1.5 system-ui,sans-serif; letter-spacing:normal; }
+    #work-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+    #work-tabs button {
+      display:flex; gap:12px; align-items:center; text-align:left; min-width:0;
+      color:#c4ccda; background:transparent; border:0; border-top:2px solid #ffffff2b;
+      padding:14px 0 4px; font:600 clamp(13px,1.05vw,16px)/1.35 system-ui,sans-serif;
+      cursor:pointer; transition:color .18s,border-color .18s;
+    }
+    #work-tabs img { width:35%; aspect-ratio:1.7; object-fit:cover; border-radius:5px; opacity:.8; }
+    #work-tabs button:hover { border-color:#fff9;color:white; }
+    #work-tabs button[aria-pressed="true"] { color:var(--spot); border-color:var(--spot); }
+    #work-tabs button:is(:hover,[aria-pressed="true"]) img {opacity:1;}
+    .hero .mood-bar { grid-column:1/-1; align-items:center; gap:8px; }
+    .hero .mood-pill { display:inline-flex; align-items:center; gap:7px; font-size:12px; border:0; padding:6px 10px; background:transparent; color:#b4c1d0; }
+    .hero .mood-pill::before { content:""; width:11px;height:11px;border-radius:50%;background:linear-gradient(120deg,var(--shine),var(--shade)); }
+    .hero .mood-pill[aria-selected="true"] { background:#ffffff14; color:white; box-shadow:0 0 0 1px #fff3; }
+    #work-dialog { padding:0; color:white; border:1px solid #fff3; border-radius:18px; background:#0e1117; width:min(1060px,93vw); }
+    #work-dialog::backdrop { background:#030407eb; }
+    #work-dialog header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; }
+    #film-close { color:white; font-size:24px; width:40px; height:40px; border:0; cursor:pointer; border-radius:50%; background:#ffffff0e; }
+    #work-film { display:block; width:100%; max-height:74dvh; background:black; aspect-ratio:16/9; }
+    #film-fallback { display:block; color:white; padding:12px; }
+    @media(min-width:781px) {
+      .hero-intro { grid-row:1; }
+      .stage-art { grid-row:1; }
+      .hero-inner { grid-template-rows:auto auto auto; }
+      .hero-intro { min-height:min(33.4vw,482px); display:flex; flex-direction:column; justify-content:center; }
+      html[lang="en"] .hero-copy { font-size:clamp(13px,1.08vw,17px); }
+    }
+    @media(max-width:980px) {
+      #work-tabs button { gap:7px; }
+      .hero-title { font-size:5.9vw; }
+      .hero-copy { font-size:13px; }
+      .hero-buttons { gap:8px; }
+      .hero-buttons .hero-cta { padding:12px 14px; }
+    }
+    @media(max-width:780px) {
+      .hero-inner { grid-template-columns:1fr; padding:82px 5vw 86px; gap:18px; }
+      .stage-art, .hero[data-work] .stage-art { grid-column:1; grid-row:1; width:100%; margin:0; height:min(47vw,290px); aspect-ratio:auto; }
+      .hero[data-work] .stage-art :is(img,video) { object-fit:contain; box-shadow:none; }
+      .hero-intro { grid-row:2; }
+      .hero-title, html[lang="en"] .hero-title { font-size:clamp(34px,9.6vw,60px); margin:10px 0; }
+      .hero-kicker { font-size:11px; }
+      .hero-copy { line-height:1.65; font-size:14px; }
+      .hero-buttons { margin-top:16px; }
+      .hero-buttons .hero-cta { min-height:42px; padding:10px 15px; }
+      .strip-heading {margin:5px 0 10px;}
+      .strip-heading span { font-size:14px; }
+      #work-tabs { gap:8px; }
+      #work-tabs button { flex-direction:column; align-items:start; padding-top:8px; font-size:clamp(10px,2.8vw,13px); }
+      #work-tabs img { width:100%; aspect-ratio:1.55; }
+      .hero .mood-bar {display:flex; justify-content:space-between; gap:0;}
+      .hero .mood-pill {font-size:11px; padding:6px 5px; gap:4px;}
+      .hero .mood-pill::before { width:9px;height:9px; }
+    }
+    @media(max-width:400px) {
+      .hero-copy {font-size:clamp(12px,3.5vw,14px);}
+      #work-tabs {gap:5px;}
+      .hero-buttons .hero-cta {padding-inline:12px;}
+    }
+
   </style>
   <link rel="modulepreload" href="./data/projects.js?v=ml24">
   <link rel="modulepreload" href="./shared/switcher.js?v=ml24">
@@ -838,31 +908,32 @@
   </header>
 
   <!-- 1. Liquid Light Hero -->
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-work="mulight-sfx">
     <canvas id="fluid-canvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div class="hero-intro">
-        <div class="hero-kicker">MULIGHT &nbsp; / &nbsp; INTERACTIVE STUDIO</div>
-        <h1 class="hero-title display" id="hero-title">光影、代码与<br>可玩的实验场</h1>
-        <p class="hero-copy" id="hero-copy">沐光的独立游戏、三维短片、声音与创作工具。</p>
+      <div class="hero-intro" aria-live="polite">
+        <div class="hero-kicker" id="work-type">01 / 05　 SOUND DESIGN</div>
+        <h1 class="hero-title display" id="hero-title">沐光音效库</h1>
+        <p class="hero-copy" id="hero-copy">600 条免费 WAV，分成 22 个剪辑场景。<br>看波形、听落点，把声音对准动作。</p>
         <div class="hero-buttons">
-          <a class="hero-cta" href="./04-cartridge.html" id="hero-shelf">打开卡带柜 →</a>
-          <a class="hero-cta secondary" href="#console" id="hero-cta">互动展台 ↓</a>
+          <a class="hero-cta" href="./sfx/" id="work-link">打开音效库 ↗</a>
+          <button type="button" class="hero-cta secondary" id="work-play" hidden>播放短片</button>
+          <a class="hero-cta secondary" href="./04-cartridge.html" id="hero-shelf">打开卡带柜 →</a>
         </div>
       </div>
-      <aside class="premieres">
-        <div class="premieres-label"><span id="premieres-title">精选短片</span><span>BLENDER &nbsp; / &nbsp; 24 FPS</span></div>
-        <a href="./04-cartridge.html#keel-breakwater" class="film-cover" style="--film:#ff935f">
-          <img src="./cartridges/keel-breakwater.webp" alt="" fetchpriority="high">
-          <span class="film-label"><b id="keel-label">雨夜机甲</b><small>ML–20 &nbsp; / &nbsp; 00:06</small></span>
-        </a>
-        <a href="./04-cartridge.html#nightfall-09" class="film-cover" style="--film:#83e4ce">
-          <img src="./cartridges/nightfall-09.webp" alt="" fetchpriority="high">
-          <span class="film-label"><b id="night-label">夜航 09</b><small>ML–21 &nbsp; / &nbsp; 00:36</small></span>
-        </a>
-      </aside>
-      <div class="mood-bar" role="tablist" id="mood-bar" aria-label="Fluid mood presets"></div>
+      <div class="stage-art" id="work-art" aria-hidden="true">
+        <img id="work-img" src="./spotlight/sfx.webp" fetchpriority="high" alt="">
+        <video id="work-clip" playsinline muted preload="none" hidden></video>
+      </div>
+      <div class="work-strip">
+        <div class="strip-heading">
+          <span id="premieres-title">精选作品</span>
+          <a id="hero-cta" href="#console">互动展台 ↓</a>
+        </div>
+        <div id="work-tabs" role="group" aria-label="精选作品"></div>
+      </div>
+      <div class="mood-bar" role="tablist" id="mood-bar" aria-label="光场配色"></div>
     </div>
   </section>
 
@@ -878,16 +949,16 @@
         <div class="oled-panel">
           <div class="oled-glow" id="oled-glow" aria-hidden="true"></div>
           <div class="oled-meta-top">
-            <span id="oled-code" style="font-weight:700;">ML-20 · HeyMulight/keel-breakwater</span>
-            <span id="oled-kind">镜头手记</span>
+            <span id="oled-code" style="font-weight:700;">ML-23 · HeyMulight/mulight-editor</span>
+            <span id="oled-kind">Codex 剪辑</span>
           </div>
           <div class="oled-body">
-            <h3 id="oled-title">Keel · 雨夜机甲</h3>
-            <p id="oled-desc">雨夜里的六秒钟，跟着机甲落脚的瞬间看水花如何散开。</p>
+            <h3 id="oled-title">沐光剪辑台</h3>
+            <p id="oled-desc">在沐光看见 Codex 的改动，在剪映继续精剪。</p>
           </div>
           <div class="oled-foot">
             <div class="oled-specs" id="oled-specs"></div>
-            <div class="oled-actions" id="oled-actions"><a class="btn-primary" href="./cartridges/keel-breakwater.mp4">播放短片 ↗</a><a class="btn-ghost" href="https://github.com/HeyMulight/keel-breakwater">GitHub ↗</a></div>
+            <div class="oled-actions" id="oled-actions"><a class="btn-primary" href="./mulight-editor/">打开剪辑台 ↗</a><a class="btn-ghost" href="https://github.com/HeyMulight/mulight-editor">GitHub ↗</a></div>
           </div>
         </div>
 
@@ -985,6 +1056,12 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="work-dialog" aria-labelledby="film-name">
+    <header><strong id="film-name"></strong><button type="button" id="film-close" aria-label="关闭短片">×</button></header>
+    <video id="work-film" playsinline controls preload="none"></video>
+    <a id="film-fallback" hidden>直接打开短片 ↗</a>
+  </dialog>
 
   <!-- Light-Dismiss Project Modal -->
   <dialog id="detail-dialog" closedby="any" aria-labelledby="dlg-title">
@@ -1386,6 +1463,100 @@
       if (inView.has(pitCanvas)) stepPit(performance.now());
     }
 
+    const highlights = [
+      {id:'mulight-sfx', tag:'SOUND DESIGN', img:'./spotlight/sfx.webp', movie:'sfx600', time:'00:36',
+        zh:['沐光音效库','600 条免费 WAV，分成 22 个剪辑场景。','看波形、听落点，把声音对准动作。','打开音效库'],
+        en:['Mulight SFX','600 free WAVs for 22 editing scenarios.','Audition a cue and line it up with the action.','Browse sounds']},
+      {id:'mulight-editor', tag:'CODEX / EDITING', img:'./spotlight/editor.webp', movie:'one-change', time:'00:48',
+        zh:['沐光剪辑台','告诉 Codex 你想怎么剪，直接在时间线上看改动。','满意了，分轨送进剪映继续精剪。','打开剪辑台'],
+        en:['Mulight Editor','Direct the edit in Codex and see each change.','Finish in Jianying with the tracks intact.','Open editor']},
+      {id:'mulight-road-lab',tag:'3D / ROAD LAB',img:'./spotlight/road.webp', movie:'rewind',time:'00:56',
+        zh:['生死 27 秒','白车停了，旁边那辆车看得见你吗？','切到司机视角，再做一次选择。','挑战六个场景'],
+        en:['27 Seconds','The car stops. Can the next driver see you?','Switch seats and make your choice again.','Try six scenes']},
+      {id:'liujing-360',tag:'6K / PANORAMA',
+        zh:['六境','40 秒，穿过六座建筑。','拖动画面环顾四周，双击回到导演视角。','进入 360° 全景'],
+        en:['Liujing','Six landmarks in 40 seconds.','Drag to look around. Double-click to reset.','Explore in 360°']},
+      {id:'mulight-motion-lab',tag:'3D / MOTION LAB',
+        zh:['腰髋练习','同一个臀桥，为什么两边看起来不一样？','把动作停在最高点，转动模型看细节。','打开 3D 练习'],
+        en:['Motion Lab','Two bridges, two different movements.','Freeze both at the top and rotate the models.','Open 3D practice']}
+    ].map(h => ({...h, p:PROJECTS.find(p => p.id === h.id), img:h.img || CARTRIDGES[h.id]?.poster})).filter(h=>h.p?.demoUrl && h.img);
+    const hero = document.querySelector('.hero');
+    const art = document.getElementById('work-img');
+    const clip = document.getElementById('work-clip');
+    const strip = document.getElementById('work-tabs');
+    const play = document.getElementById('work-play');
+    const cinema = document.getElementById('work-dialog');
+    const film = document.getElementById('work-film');
+    let shownWork, galleryLang;
+    function showWork(work, lang) {
+      const switched = work !== shownWork;
+      shownWork = work;
+      const [title,line,more,action] = work[lang];
+      hero.style.setProperty('--spot',work.p.accent);
+      document.getElementById('work-type').textContent = String(highlights.indexOf(work)+1).padStart(2,'0') + ' / ' + String(highlights.length).padStart(2,'0') + '　 ' + work.tag;
+      document.getElementById('hero-title').textContent = title;
+      document.getElementById('hero-copy').replaceChildren(line,document.createElement('br'),more);
+      const link = document.getElementById('work-link');
+      link.textContent = action + ' ↗';
+      link.href = work.p.demoUrl;
+      play.hidden = !work.movie;
+      play.textContent = work.movie ? (lang === 'zh' ? '播放短片   ' : 'Play film   ') + work.time : '';
+      document.getElementById('hero-shelf').hidden = !!work.movie;
+      for (const b of strip.children) b.setAttribute('aria-pressed',String(b.dataset.work === work.id));
+      if (!switched) return;
+      hero.dataset.work = work.id;
+      art.src = work.img;
+      clip.pause();
+      clip.hidden = true;
+      if (work.id === 'mulight-sfx' && !motionPaused && !navigator.connection?.saveData) {
+        clip.src = './spotlight/assembly.mp4';
+        clip.muted = true;
+        clip.play().catch(()=>{clip.hidden=true});
+      }
+    }
+    clip.onplaying = () => {clip.hidden = shownWork?.id !== 'mulight-sfx' || motionPaused};
+    clip.onerror = clip.onended = () => {clip.hidden=true};
+    function renderGallery(lang) {
+      if (!highlights.length || galleryLang === lang) return;
+      galleryLang = lang;
+      const label = lang==='zh' ? '精选作品' : 'Selected work';
+      document.getElementById('premieres-title').textContent = label;
+      strip.setAttribute('aria-label',label);
+      strip.replaceChildren(...highlights.map(h=>{
+        const b = document.createElement('button');
+        b.type='button';
+        b.dataset.work=h.id;
+        const pic = new Image();
+        pic.alt='';
+        pic.src=h.img;
+        const name = document.createElement('span');
+        name.textContent = h[lang][0];
+        b.append(pic,name);
+        b.onclick=()=>showWork(h,lang);
+        return b;
+      }));
+      showWork(shownWork||highlights[0],lang);
+    }
+    play.onclick = () => {
+      if (!shownWork?.movie) return;
+      const lang=getLang();
+      document.getElementById('film-name').textContent=shownWork[lang][0];
+      document.getElementById('film-close').setAttribute('aria-label',lang==='zh'?'关闭短片':'Close video');
+      const fallback=document.getElementById('film-fallback');
+      fallback.hidden=true;
+      film.src='./mulight-editor/showcase/'+shownWork.movie+'.mp4';
+      fallback.href=film.src;
+      fallback.textContent=lang==='zh'?'直接打开短片 ↗':'Open film ↗';
+      film.onerror=()=>{fallback.hidden=false};
+      clip.pause();
+      cinema.showModal();
+      film.play().catch(()=>{ /* Native controls remain available. */ });
+    };
+    document.getElementById('film-close').onclick=()=>cinema.close();
+    cinema.onclick=e=>{if(e.target===cinema) cinema.close()};
+    cinema.onclose=()=>{film.pause();film.removeAttribute('src');film.load();clip.hidden=true};
+
+
     /* ---------- RENDER UI ---------- */
     function render() {
       const lang = getLang();
@@ -1401,17 +1572,13 @@
 
       const zh = lang === 'zh';
       document.documentElement.lang = zh ? 'zh-CN' : 'en';
-      document.getElementById('hero-title').innerHTML = zh ? '光影、代码与<br>可玩的实验场' : 'Light, Code<br>&amp; Playable<br>Worlds';
-      document.getElementById('hero-copy').textContent = zh ? '沐光的独立游戏、三维短片、声音与创作工具。' : 'Indie games, 3D shorts, sound and creative tools by Mulight.';
+      renderGallery(lang);
       document.getElementById('nav-shelf').textContent = zh ? '卡带柜' : 'Cartridges';
       document.getElementById('hero-shelf').textContent = zh ? '打开卡带柜 →' : 'Browse cartridges →';
       document.getElementById('hero-cta').textContent = zh ? '互动展台 ↓' : 'Console ↓';
-      document.getElementById('premieres-title').textContent = zh ? '精选短片' : 'Featured shorts';
-      document.getElementById('keel-label').textContent = zh ? '雨夜机甲' : 'Keel';
-      document.getElementById('night-label').textContent = zh ? '夜航 09' : 'Nightfall 09';
 
       document.getElementById('mood-bar').innerHTML = MOODS.map(m => `
-        <button type="button" role="tab" class="mood-pill" data-mood="${m.id}" aria-selected="${moodIdx === m.id}">${m[lang]}</button>
+        <button type="button" role="tab" class="mood-pill" style="--shine:${m.colors[0]};--shade:${m.colors[1]}" data-mood="${m.id}" aria-selected="${moodIdx === m.id}" title="${m[lang]}">${m[lang].split(' · ')[0]}</button>
       `).join('');
       document.querySelectorAll('.mood-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1557,7 +1724,7 @@
       render();
     }
 
-    document.getElementById('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; render(); });
+    document.getElementById('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; if (motionPaused) clip.pause(); else if (!clip.hidden && !clip.ended) clip.play().catch(()=>{}); render(); });
     document.getElementById('sound-toggle').addEventListener('click', () => { soundOn = !soundOn; if (soundOn) playTone(FEATURED.find(p => p.id === selectedFeaturedId).freq); render(); });
     document.getElementById('deck-prev').addEventListener('click', () => stepFeatured(-1));
     document.getElementById('deck-next').addEventListener('click', () => stepFeatured(1));
