@@ -9,14 +9,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heymulight.com/" />
   <meta property="og:title" content="Mulight — 光影、代码与可玩的实验场" />
-  <meta property="og:description" content="试听 600 条音效，用 Codex 剪片，挑战《生死 27 秒》，或走进六境 6K 全景。" />
-  <meta property="og:image" content="https://heymulight.com/og-cover.png" />
+  <meta property="og:description" content="看黑洞与米勒星球的 Blender 短片，飞越苏州东方之门，再试试沐光剪辑台和音效库。" />
+  <meta property="og:image" content="https://heymulight.com/spotlight/gargantua.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Mulight" />
   <meta name="twitter:creator" content="@Mulight" />
   <meta name="twitter:title" content="Mulight — 光影、代码与可玩的实验场" />
-  <meta name="twitter:description" content="试听 600 条音效，用 Codex 剪片，挑战《生死 27 秒》，或走进六境 6K 全景。" />
-  <meta name="twitter:image" content="https://heymulight.com/og-cover.png" />
+  <meta name="twitter:description" content="看黑洞与米勒星球的 Blender 短片，飞越苏州东方之门，再试试沐光剪辑台和音效库。" />
+  <meta name="twitter:image" content="https://heymulight.com/spotlight/gargantua.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
@@ -826,14 +826,20 @@
     .strip-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
     .strip-heading span { font:700 16px/1.4 system-ui,sans-serif; letter-spacing:.04em; }
     .strip-heading a { text-decoration:none; color:#dae3ee; font:500 13px/1.5 system-ui,sans-serif; letter-spacing:normal; }
-    #work-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+    #work-tabs { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:14px; }
     #work-tabs button {
       display:flex; gap:12px; align-items:center; text-align:left; min-width:0;
       color:#c4ccda; background:transparent; border:0; border-top:2px solid #ffffff2b;
       padding:14px 0 4px; font:600 clamp(13px,1.05vw,16px)/1.35 system-ui,sans-serif;
       cursor:pointer; transition:color .18s,border-color .18s;
     }
-    #work-tabs img { width:35%; aspect-ratio:1.7; object-fit:cover; border-radius:5px; opacity:.8; }
+    #work-tabs button { position:relative; flex-direction:column; align-items:flex-start; padding-top:9px; gap:8px; font-size:14px; }
+    #work-tabs img { width:100%; aspect-ratio:2.05; object-fit:cover; border-radius:6px; opacity:.82; }
+    #work-tabs button[data-length]::after {
+      content:attr(data-length); position:absolute; top:14px; right:5px;
+      padding:2px 5px; background:#080a10bf; color:#fff; border-radius:4px;
+      font:11px/1.35 Consolas,monospace;
+    }
     #work-tabs button:hover { border-color:#fff9;color:white; }
     #work-tabs button[aria-pressed="true"] { color:var(--spot); border-color:var(--spot); }
     #work-tabs button:is(:hover,[aria-pressed="true"]) img {opacity:1;}
@@ -841,21 +847,48 @@
     .hero .mood-pill { display:inline-flex; align-items:center; gap:7px; font-size:12px; border:0; padding:6px 10px; background:transparent; color:#b4c1d0; }
     .hero .mood-pill::before { content:""; width:11px;height:11px;border-radius:50%;background:linear-gradient(120deg,var(--shine),var(--shade)); }
     .hero .mood-pill[aria-selected="true"] { background:#ffffff14; color:white; box-shadow:0 0 0 1px #fff3; }
-    #work-dialog { padding:0; color:white; border:1px solid #fff3; border-radius:18px; background:#0e1117; width:min(1060px,93vw); }
+    .stage-art { display:block; border:none; padding:0; background:transparent; cursor:pointer; }
+    .stage-art:focus-visible { outline:3px solid var(--spot); outline-offset:3px; }
+    .hero[data-work="gargantua"] .stage-art {
+      width:123%; aspect-ratio:16/9; margin-left:-14%;
+      mask-image:radial-gradient(ellipse 64% 59% at 52% 50%,black 49%,#000e 66%,transparent 91%),
+                 linear-gradient(90deg,transparent,#000 16%,#000 85%,transparent);
+      mask-composite:intersect;
+    }
+    .hero[data-work="gargantua"] .hero-title { font-size:clamp(41px,5.15vw,74px); }
+    .hero[data-work="gate"] .hero-title { font-size:clamp(41px,5.72vw,82px); }
+    .hero[data-work="gargantua"] .stage-art img,.hero[data-work="gargantua"] .stage-art video { box-shadow:none; }
+    .hero[data-film] .hero-buttons #work-play { color:#0a0e15; background:var(--spot); box-shadow:none; font-weight:700; }
+    .hero[data-film] .hero-buttons #work-play::before { border-left-color:currentColor; }
+    .hero[data-film] .hero-copy { line-height:1.8; }
+    #work-dialog { padding:0; color:white; border:1px solid #fff3; border-radius:18px; background:#0e1117; width:min(1280px,93vw); }
     #work-dialog::backdrop { background:#030407eb; }
     #work-dialog header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; }
     #film-close { color:white; font-size:24px; width:40px; height:40px; border:0; cursor:pointer; border-radius:50%; background:#ffffff0e; }
+    #film-next { margin-left:auto; margin-right:18px; border:none; color:#e2ebf5; background:transparent; font-size:14px; cursor:pointer; }
     #work-film { display:block; width:100%; max-height:74dvh; background:black; aspect-ratio:16/9; }
     #film-fallback { display:block; color:white; padding:12px; }
     @media(min-width:781px) {
-      .hero-intro { grid-row:1; }
-      .stage-art { grid-row:1; }
-      .hero-inner { grid-template-rows:auto auto auto; }
-      .hero-intro { min-height:min(33.4vw,482px); display:flex; flex-direction:column; justify-content:center; }
+      .hero-inner {
+        --art-h:clamp(288px,min(35.5vw,calc(100svh - 392px)),490px);
+        grid-template-rows:var(--art-h) auto auto; padding-block:clamp(80px,11vh,112px) 86px;
+        row-gap:clamp(16px,2.4vh,28px);
+      }
+      .hero-intro { grid-row:1; display:flex; flex-direction:column; justify-content:center; }
+      .hero[data-work] .stage-art {
+        grid-row:1; justify-self:center; width:min(105%,calc(var(--art-h) * 1.7778));
+        margin:0; max-height:100%;
+      }
+      .hero[data-work="gargantua"] .stage-art {width:min(123%,calc(var(--art-h) * 1.7778));}
+      .hero:is([data-work="mulight-sfx"],[data-work="mulight-editor"]) .stage-art {
+        width:min(123%,calc(var(--art-h) * 1.9));
+      }
       html[lang="en"] .hero-copy { font-size:clamp(13px,1.08vw,17px); }
     }
     @media(max-width:980px) {
-      #work-tabs button { gap:7px; }
+      #work-tabs { gap:8px; }
+      #work-tabs button { gap:7px; font-size:12px; }
+      #work-tabs button[data-length]::after { display:none; }
       .hero-title { font-size:5.9vw; }
       .hero-copy { font-size:13px; }
       .hero-buttons { gap:8px; }
@@ -863,7 +896,9 @@
     }
     @media(max-width:780px) {
       .hero-inner { grid-template-columns:1fr; padding:82px 5vw 86px; gap:18px; }
-      .stage-art, .hero[data-work] .stage-art { grid-column:1; grid-row:1; width:100%; margin:0; height:min(47vw,290px); aspect-ratio:auto; }
+      .stage-art, .hero[data-work] .stage-art { grid-column:1; grid-row:1; width:100%; margin:0; height:min(50vw,290px); aspect-ratio:auto; }
+      .hero[data-work="gargantua"] .stage-art { width:110%; margin-left:-5%; height:min(55.7vw,300px); }
+      .hero[data-work="gargantua"] .hero-title { font-size:clamp(32px,9.3vw,60px); }
       .hero[data-work] .stage-art :is(img,video) { object-fit:contain; box-shadow:none; }
       .hero-intro { grid-row:2; }
       .hero-title, html[lang="en"] .hero-title { font-size:clamp(34px,9.6vw,60px); margin:10px 0; }
@@ -873,9 +908,11 @@
       .hero-buttons .hero-cta { min-height:42px; padding:10px 15px; }
       .strip-heading {margin:5px 0 10px;}
       .strip-heading span { font-size:14px; }
-      #work-tabs { gap:8px; }
-      #work-tabs button { flex-direction:column; align-items:start; padding-top:8px; font-size:clamp(10px,2.8vw,13px); }
-      #work-tabs img { width:100%; aspect-ratio:1.55; }
+      #work-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+      #work-tabs button { flex-direction:column; align-items:start; padding-top:6px; gap:4px; font-size:clamp(11px,3vw,13px); }
+      #work-tabs img { width:100%; aspect-ratio:2; }
+      #film-name { font-size:14px; }
+      #film-next { margin-right:5px; font-size:12px; }
       .hero .mood-bar {display:flex; justify-content:space-between; gap:0;}
       .hero .mood-pill {font-size:11px; padding:6px 5px; gap:4px;}
       .hero .mood-pill::before { width:9px;height:9px; }
@@ -884,6 +921,13 @@
       .hero-copy {font-size:clamp(12px,3.5vw,14px);}
       #work-tabs {gap:5px;}
       .hero-buttons .hero-cta {padding-inline:12px;}
+    }
+    @media(max-width:780px) and (max-height:745px) {
+      .hero-inner { padding-top:74px; gap:12px; }
+      .hero[data-work] .stage-art { height:min(46vw,29vh); }
+      .hero-title, .hero[data-work] .hero-title, html[lang="en"] .hero-title { margin-block:7px; font-size:clamp(29px,8.5vw,42px); }
+      .hero-buttons { margin-top:12px; }
+      .strip-heading { margin:0 0 7px; }
     }
 
   </style>
@@ -908,24 +952,24 @@
   </header>
 
   <!-- 1. Liquid Light Hero -->
-  <section class="hero" id="top" data-work="mulight-sfx">
+  <section class="hero" id="top" data-work="gargantua" data-film>
     <canvas id="fluid-canvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-intro" aria-live="polite">
-        <div class="hero-kicker" id="work-type">01 / 05　 SOUND DESIGN</div>
-        <h1 class="hero-title display" id="hero-title">沐光音效库</h1>
-        <p class="hero-copy" id="hero-copy">600 条免费 WAV，分成 22 个剪辑场景。<br>看波形、听落点，把声音对准动作。</p>
+        <div class="hero-kicker" id="work-type">01 / 08　 BLENDER　 /　 BLACK HOLE</div>
+        <h1 class="hero-title display" id="hero-title">黑洞 · 卡冈图雅</h1>
+        <p class="hero-copy" id="hero-copy">从破损的船舱望出去，光环只占一角。<br>贴近吸积盘，那道细线铺满了整个画面。</p>
         <div class="hero-buttons">
-          <a class="hero-cta" href="./sfx/" id="work-link">打开音效库 ↗</a>
+          <a class="hero-cta" href="./spotlight/gargantua.mp4" id="work-link">播放无声精选 00:17</a>
           <button type="button" class="hero-cta secondary" id="work-play" hidden>播放短片</button>
           <a class="hero-cta secondary" href="./04-cartridge.html" id="hero-shelf">打开卡带柜 →</a>
         </div>
       </div>
-      <div class="stage-art" id="work-art" aria-hidden="true">
-        <img id="work-img" src="./spotlight/sfx.webp" fetchpriority="high" alt="">
+      <button type="button" class="stage-art" id="work-art" aria-label="播放黑洞精选">
+        <img id="work-img" src="./spotlight/gargantua.webp" fetchpriority="high" alt="">
         <video id="work-clip" playsinline muted preload="none" hidden></video>
-      </div>
+      </button>
       <div class="work-strip">
         <div class="strip-heading">
           <span id="premieres-title">精选作品</span>
@@ -1058,7 +1102,7 @@
   </footer>
 
   <dialog id="work-dialog" aria-labelledby="film-name">
-    <header><strong id="film-name"></strong><button type="button" id="film-close" aria-label="关闭短片">×</button></header>
+    <header><strong id="film-name"></strong><button type="button" id="film-next" hidden>下一部 →</button><button type="button" id="film-close" aria-label="关闭短片">×</button></header>
     <video id="work-film" playsinline controls preload="none"></video>
     <a id="film-fallback" hidden>直接打开短片 ↗</a>
   </dialog>
@@ -1463,7 +1507,18 @@
       if (inView.has(pitCanvas)) stepPit(performance.now());
     }
 
-    const highlights = [
+    const shorts = [
+      {id:'gargantua', tag:'BLENDER / BLACK HOLE', accent:'#ffdfb6', time:'00:17',
+        zh:['黑洞 · 卡冈图雅','从破损的船舱望出去，光环只占一角。','贴近吸积盘，那道细线铺满了整个画面。'],
+        en:['Gargantua','A sliver of light beyond the damaged hull.','Skim the disk and it fills the entire frame.']},
+      {id:'miller', tag:'BLENDER / MILLER’S PLANET', accent:'#93eadc', time:'00:16',
+        zh:['米勒星球','飞船刚落到水面，远处的山就动了。','浪头翻过来，舷窗外只剩一片白。'],
+        en:['Miller’s Planet','The lander touches down. The hills start to move.','A wall of water breaks over the windows.']},
+      {id:'gate', tag:'BLENDER / FPV', accent:'#b4d9ff', time:'00:13',
+        zh:['飞越东方之门','沿着苏州中轴线加速，贴近玻璃幕墙。','翻过塔顶，金鸡湖出现在脚下。'],
+        en:['Gate of the Orient','Race past the glass facade in Suzhou.','Roll over the roof to reveal Jinji Lake.']}
+    ].map(h => ({...h, silent:true, img:'./spotlight/'+h.id+'.webp', movie:'./spotlight/'+h.id+'.mp4'}));
+    const products = [
       {id:'mulight-sfx', tag:'SOUND DESIGN', img:'./spotlight/sfx.webp', movie:'sfx600', time:'00:36',
         zh:['沐光音效库','600 条免费 WAV，分成 22 个剪辑场景。','看波形、听落点，把声音对准动作。','打开音效库'],
         en:['Mulight SFX','600 free WAVs for 22 editing scenarios.','Audition a cue and line it up with the action.','Browse sounds']},
@@ -1480,6 +1535,7 @@
         zh:['腰髋练习','同一个臀桥，为什么两边看起来不一样？','把动作停在最高点，转动模型看细节。','打开 3D 练习'],
         en:['Motion Lab','Two bridges, two different movements.','Freeze both at the top and rotate the models.','Open 3D practice']}
     ].map(h => ({...h, p:PROJECTS.find(p => p.id === h.id), img:h.img || CARTRIDGES[h.id]?.poster})).filter(h=>h.p?.demoUrl && h.img);
+    const highlights = [...shorts, ...products];
     const hero = document.querySelector('.hero');
     const art = document.getElementById('work-img');
     const clip = document.getElementById('work-clip');
@@ -1487,34 +1543,48 @@
     const play = document.getElementById('work-play');
     const cinema = document.getElementById('work-dialog');
     const film = document.getElementById('work-film');
+    const nextFilm = document.getElementById('film-next');
+    const workArt = document.getElementById('work-art');
     let shownWork, galleryLang;
     function showWork(work, lang) {
       const switched = work !== shownWork;
       shownWork = work;
       const [title,line,more,action] = work[lang];
-      hero.style.setProperty('--spot',work.p.accent);
+      const zh = lang==='zh';
+      hero.style.setProperty('--spot',work.accent || work.p.accent);
+      hero.toggleAttribute('data-film', !!work.silent);
       document.getElementById('work-type').textContent = String(highlights.indexOf(work)+1).padStart(2,'0') + ' / ' + String(highlights.length).padStart(2,'0') + '　 ' + work.tag;
       document.getElementById('hero-title').textContent = title;
       document.getElementById('hero-copy').replaceChildren(line,document.createElement('br'),more);
       const link = document.getElementById('work-link');
-      link.textContent = action + ' ↗';
-      link.href = work.p.demoUrl;
+      link.hidden = !!work.silent;
+      link.textContent = action ? action + ' ↗' : '';
+      link.href = work.p?.demoUrl || work.movie;
       play.hidden = !work.movie;
-      play.textContent = work.movie ? (lang === 'zh' ? '播放短片   ' : 'Play film   ') + work.time : '';
-      document.getElementById('hero-shelf').hidden = !!work.movie;
+      const label = work.silent ? (zh?'无声精选':'Silent clip') : (zh?'播放短片':'Play film');
+      play.textContent = work.movie ? label + '  ' + work.time : '';
+      workArt.setAttribute('aria-label', (work.movie ? (zh?'播放':'Play ') : (zh?'打开':'Open ')) + title);
+      document.getElementById('hero-shelf').hidden = !!work.movie && !work.silent;
       for (const b of strip.children) b.setAttribute('aria-pressed',String(b.dataset.work === work.id));
       if (!switched) return;
       hero.dataset.work = work.id;
       art.src = work.img;
       clip.pause();
       clip.hidden = true;
-      if (work.id === 'mulight-sfx' && !motionPaused && !navigator.connection?.saveData) {
-        clip.src = './spotlight/assembly.mp4';
+      if ((work.id === 'mulight-sfx' || work.id === 'gargantua') && !motionPaused && !navigator.connection?.saveData) {
+        clip.src = work.silent ? work.movie+'#t=0,5.85' : './spotlight/assembly.mp4';
         clip.muted = true;
         clip.play().catch(()=>{clip.hidden=true});
+      } else if (clip.hasAttribute('src')) {
+        clip.removeAttribute('src');
+        clip.load();
       }
     }
-    clip.onplaying = () => {clip.hidden = shownWork?.id !== 'mulight-sfx' || motionPaused};
+    workArt.onclick = () => shownWork?.movie ? play.click() : document.getElementById('work-link').click();
+    clip.onplaying = () => {clip.hidden = !['mulight-sfx','gargantua'].includes(shownWork?.id) || motionPaused};
+    clip.ontimeupdate = () => {
+      if (shownWork?.id === 'gargantua' && clip.currentTime >= 5.6) clip.pause();
+    };
     clip.onerror = clip.onended = () => {clip.hidden=true};
     function renderGallery(lang) {
       if (!highlights.length || galleryLang === lang) return;
@@ -1526,31 +1596,47 @@
         const b = document.createElement('button');
         b.type='button';
         b.dataset.work=h.id;
+        if (h.silent) b.dataset.length=h.time;
         const pic = new Image();
         pic.alt='';
         pic.src=h.img;
         const name = document.createElement('span');
-        name.textContent = h[lang][0];
+        name.textContent = h.id==='gargantua' && lang==='zh' ? '黑洞' : h[lang][0];
         b.append(pic,name);
-        b.onclick=()=>showWork(h,lang);
+        b.onclick=()=>{
+          if (shownWork === h) { workArt.click(); return; }
+          showWork(h,lang);
+          if (matchMedia('(max-width:780px)').matches && hero.getBoundingClientRect().top < -80) hero.scrollIntoView({behavior:reduceMotion?'instant':'smooth'});
+        };
         return b;
       }));
-      showWork(shownWork||highlights[0],lang);
+      showWork(shownWork||highlights.find(h=>h.id===location.hash.slice(1))||highlights[0],lang);
     }
+    window.addEventListener('hashchange', () => {
+      const match=highlights.find(h=>h.id===location.hash.slice(1));
+      if (match) {showWork(match,getLang());hero.scrollIntoView();}
+    });
     play.onclick = () => {
       if (!shownWork?.movie) return;
       const lang=getLang();
-      document.getElementById('film-name').textContent=shownWork[lang][0];
+      document.getElementById('film-name').textContent=shownWork[lang][0]+(shownWork.silent?(lang==='zh'?' · 无声精选':' · Silent clip'):'');
+      nextFilm.hidden=!shownWork.silent;
+      nextFilm.textContent=lang==='zh'?'下一部 →':'Next →';
       document.getElementById('film-close').setAttribute('aria-label',lang==='zh'?'关闭短片':'Close video');
       const fallback=document.getElementById('film-fallback');
       fallback.hidden=true;
-      film.src='./mulight-editor/showcase/'+shownWork.movie+'.mp4';
+      film.poster=shownWork.img;
+      film.src=shownWork.silent ? shownWork.movie : './mulight-editor/showcase/'+shownWork.movie+'.mp4';
       fallback.href=film.src;
       fallback.textContent=lang==='zh'?'直接打开短片 ↗':'Open film ↗';
       film.onerror=()=>{fallback.hidden=false};
       clip.pause();
-      cinema.showModal();
+      if (!cinema.open) cinema.showModal();
       film.play().catch(()=>{ /* Native controls remain available. */ });
+    };
+    nextFilm.onclick=()=>{
+      showWork(shorts[(shorts.indexOf(shownWork)+1)%shorts.length],getLang());
+      play.click();
     };
     document.getElementById('film-close').onclick=()=>cinema.close();
     cinema.onclick=e=>{if(e.target===cinema) cinema.close()};
