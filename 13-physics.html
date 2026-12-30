@@ -260,8 +260,8 @@
       .toy-btn:hover { transform: none; }
     }
   </style>
-  <link rel="modulepreload" href="./data/projects.js">
-  <link rel="modulepreload" href="./shared/switcher.js">
+  <link rel="modulepreload" href="./data/projects.js?v=ml24">
+  <link rel="modulepreload" href="./shared/switcher.js?v=ml24">
 </head>
 <body>
   <section class="stage-wrap">
@@ -307,8 +307,8 @@
   </dialog>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, syncLiveStars } from './data/projects.js';
-    import { mountSwitcher } from './shared/switcher.js';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, syncLiveStars } from './data/projects.js?v=ml24';
+    import { mountSwitcher } from './shared/switcher.js?v=ml24';
 
     mountSwitcher('13');
 
@@ -411,7 +411,14 @@
       return null;
     }
 
+    let pendingProject = null;
+    canvas.addEventListener('click', () => {
+      if (pendingProject) openDialog(pendingProject);
+      pendingProject = null;
+    });
+    canvas.addEventListener('pointercancel', () => { drag = hoverBody = pendingProject = null; });
     canvas.addEventListener('pointerdown', e => {
+      pendingProject = null;
       const pt = getPt(e);
       const hit = hitTest(pt);
       if (hit) {
@@ -453,7 +460,7 @@
         const dist = Math.hypot(pt.x - startX, pt.y - startY);
         const elapsed = performance.now() - downTime;
         if (!moved || (elapsed < 220 && dist < 16)) {
-          openDialog(drag.project);
+          pendingProject = drag.project;
         }
       }
       drag = null;

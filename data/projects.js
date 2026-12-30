@@ -135,7 +135,7 @@ export const PROJECTS = [
       "en": "600 free WAV effects in 22 scene categories. Preview waveforms, find sync points, download single files or the whole library, and explore 50 prompts."
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-sfx",
-    "demoUrl": "https://heymulight.com/mulight-sfx/sfx600/"
+    "demoUrl": "https://heymulight.com/sfx/"
   },
   {
     "id": "liujing-360",
@@ -625,19 +625,27 @@ export const PROJECTS = [
   },
   {
     "id": "mulight-road-lab",
-    "code": "ML-23",
+    "code": "ML-24",
     "name": "mulight-road-lab",
+    "title": {
+      "zh": "生死 27 秒",
+      "en": "27 Seconds"
+    },
     "category": "visual",
-    "featured": false,
+    "featured": true,
     "stars": 0,
     "forks": 0,
-    "lang": "HTML",
+    "lang": "Three.js",
     "updated": "2026-12",
     "accent": "#8ED8FF",
-    "freq": 880,
+    "freq": 440,
     "kind": {
-      "zh": "互动视听作品",
-      "en": "INTERACTIVE"
+      "zh": "道路视角挑战",
+      "en": "Road Lab"
+    },
+    "desc": {
+      "zh": "白车停在斑马线前，你会直接走吗？坐进旁边那辆车的驾驶席，看看前方的盲区。六个路口，六次选择。",
+      "en": "A car stops at a crosswalk. Would you cross? Switch to the next driver's seat to see the blind spot, then try all six scenes."
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-road-lab",
     "demoUrl": "https://heymulight.com/mulight-road-lab/"
@@ -652,18 +660,18 @@ export const PROJECTS = [
     },
     "category": "ai",
     "featured": true,
-    "stars": 1,
+    "stars": 4,
     "forks": 0,
     "lang": "Python",
     "updated": "2026-12",
     "accent": "#FF955C",
     "freq": 659.25,
     "kind": {
-      "zh": "多轨剪辑 · Windows",
-      "en": "Video editing · Windows"
+      "zh": "Codex 剪辑 · 剪映精剪",
+      "en": "Codex to Jianying"
     },
     "desc": {
-      "zh": "让 Codex 把视频、人声、配乐和音效排进时间线。用中文微调单个片段，预览后把分轨草稿交给剪映专业版。",
+      "zh": "告诉 Codex 想怎么剪，在时间线上看它改了哪一段。可以自己挪切点、调字幕，再把画面和声音分轨送到剪映精剪。",
       "en": "Arrange video, voice, music and effects on a timeline with Codex. Refine a clip in Chinese, preview the cut and hand off editable tracks to Jianying Pro on Windows."
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-editor",

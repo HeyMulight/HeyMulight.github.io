@@ -1,4 +1,4 @@
-import { getLang, setLang } from '../data/projects.js';
+import { getLang, setLang } from '../data/projects.js?v=ml24';
 
 const UNIVERSES = [
   { id: 'main', href: './index.html', zh: '主站融合', en: 'Main Mix' },
@@ -104,6 +104,14 @@ export function mountSwitcher(currentId) {
         box-shadow: -8px 0 12px rgba(12, 14, 20, 0.9);
       }
     }
+    @media (max-width: 520px) {
+      #ml-proto-switcher { left:6px; right:6px; padding:4px; gap:0; justify-content:space-between; }
+      #ml-proto-switcher a, #ml-proto-switcher button { font-size:clamp(11px,3vw,12px); padding:10px 4px; }
+      #ml-proto-switcher .ml-sep { display:none; }
+      #ml-proto-switcher .ml-lang { position:static; box-shadow:none; }
+      #ml-proto-switcher a { font-size:0; }
+      #ml-proto-switcher a::before { content:attr(data-short); font-size:clamp(11px,3vw,12px); }
+    }
   `;
   document.head.appendChild(style);
 
@@ -116,7 +124,7 @@ export function mountSwitcher(currentId) {
     const active = currentId === 'hub' ? 'main' : currentId;
     nav.innerHTML = `
       <span class="ml-label">${lang === 'zh' ? '切换形态' : 'Mode'}</span>
-      ${UNIVERSES.map(u => `<a href="${u.href}" ${active === u.id ? 'aria-current="page"' : ''}>${u[lang]}</a>`).join('')}
+      ${UNIVERSES.map((u,i) => `<a href="${u.href}" aria-label="${u[lang]}" data-short="${(lang === 'zh' ? ['主站','硬件','卡带','桌面','物理','光场'] : ['Home','Deck','Cards','OS','Pit','Light'])[i]}" ${active === u.id ? 'aria-current="page"' : ''}>${u[lang]}</a>`).join('')}
       <span class="ml-sep" aria-hidden="true"></span>
       <button type="button" class="ml-lang" id="ml-lang-toggle">${lang === 'zh' ? '中 / EN' : 'EN / 中'}</button>
     `;

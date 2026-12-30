@@ -784,10 +784,13 @@
       .header-inner { gap:8px; }
       .nav-links { gap:12px; }
     }
+    @media (max-width: 720px) {
+      .physics-shell { height: 664px; }
+    }
     @media (max-width: 560px) {
       .header-inner, .hero-inner, .section, .physics-section, .universe-footer { padding-left: 16px; padding-right: 16px; }
       .hybrid-deck { padding: 18px; border-radius: 22px; }
-      .wordmark { font-size:16px; }
+      .wordmark img { display:block; width:clamp(95px,25vw,128px);height:auto; }
       .nav-links { gap:10px; }
       .nav-links a, .nav-links button { font-size:12px; }
       .nav-links #nav-shelf { padding:6px 9px; }
@@ -799,7 +802,9 @@
       .cart-slot .cart-name { overflow-wrap:anywhere; font-size:14px; }
       .cart-slot .cart-row { font-size:10px; }
       .nav-links .hide-sm { display: none; }
-      .physics-shell { height: 520px; }
+      .pit-hud { padding:16px 14px; gap:8px; }
+      .pit-controls { gap:6px; }
+      .pit-btn { padding:7px 10px; font-size:12px; }
     }
     @media (max-width: 400px) {
       .nav-links > a[href^="https://github.com"] { display:none; }
@@ -812,14 +817,14 @@
       .hero-cta, .btn-primary, .cart-slot, .portal-card, .pit-btn { transition: none; }
     }
   </style>
-  <link rel="modulepreload" href="./data/projects.js?v=ml23">
-  <link rel="modulepreload" href="./shared/switcher.js">
-  <link rel="modulepreload" href="./data/cartridges.js?v=ml23">
+  <link rel="modulepreload" href="./data/projects.js?v=ml24">
+  <link rel="modulepreload" href="./shared/switcher.js?v=ml24">
+  <link rel="modulepreload" href="./data/cartridges.js?v=ml24">
 </head>
 <body>
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="wordmark display" href="#top">MULIGHT</a>
+      <a class="wordmark display" href="#top"><img src="./shared/mulight-white.svg" width="145" height="27" alt="MULIGHT"></a>
       <nav class="nav-links">
         <a href="./04-cartridge.html" id="nav-shelf">卡带柜</a>
         <a href="#console" id="nav-console" class="hide-sm">互动展台</a>
@@ -923,7 +928,7 @@
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/human-social-copy"><span class="ar-dot" style="background:#f59e0b"></span><span>Human Social Copy</span></a><div class="ar-desc">AI 写作模块</div><div class="ar-meta">Skill / MD</div><div class="ar-links"><a href="https://github.com/HeyMulight/human-social-copy">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/ai-puppet-studio"><span class="ar-dot" style="background:#38bdf8"></span><span>AI Puppet Studio</span></a><div class="ar-desc">WEBGL2 引擎</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://heymulight.com/ai-puppet-studio/" style="color:#38bdf8">体验 ↗</a><a href="https://github.com/HeyMulight/ai-puppet-studio">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/city-forge-studio"><span class="ar-dot" style="background:#10b981"></span><span>City Forge 未来城市</span></a><div class="ar-desc">3D 城市沙盘</div><div class="ar-meta">Three.js</div><div class="ar-links"><a href="https://heymulight.com/city-forge-studio/" style="color:#10b981">体验 ↗</a><a href="https://github.com/HeyMulight/city-forge-studio">GitHub ↗</a></div></div>
-      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-sfx"><span class="ar-dot" style="background:#fb923c"></span><span>沐光音效库 · 600 条 WAV</span></a><div class="ar-desc">声音工坊磁带</div><div class="ar-meta">Web Audio</div><div class="ar-links"><a href="https://heymulight.com/mulight-sfx/sfx600/" style="color:#fb923c">体验 ↗</a><a href="https://github.com/HeyMulight/mulight-sfx">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-sfx"><span class="ar-dot" style="background:#fb923c"></span><span>沐光音效库 · 600 条 WAV</span></a><div class="ar-desc">声音工坊磁带</div><div class="ar-meta">Web Audio</div><div class="ar-links"><a href="https://heymulight.com/sfx/" style="color:#fb923c">体验 ↗</a><a href="https://github.com/HeyMulight/mulight-sfx">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/liujing-360"><span class="ar-dot" style="background:#e879f9"></span><span>六境 · 6K 360°</span></a><div class="ar-desc">6K 全景胶片</div><div class="ar-meta">Panoramic Web</div><div class="ar-links"><a href="https://heymulight.com/liujing-360/" style="color:#e879f9">体验 ↗</a><a href="https://github.com/HeyMulight/liujing-360">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/hades-roguelike-release"><span class="ar-dot" style="background:#f43f5e"></span><span>冥界无尽录</span></a><div class="ar-desc">肉鸽游戏卡带</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://heymulight.com/hades-roguelike-release/" style="color:#f43f5e">体验 ↗</a><a href="https://github.com/HeyMulight/hades-roguelike-release">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/binance-wallet-multi"><span class="ar-dot" style="background:#eab308"></span><span>多钱包管理 Skill</span></a><div class="ar-desc">钱包会话</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/binance-wallet-multi">GitHub ↗</a></div></div>
@@ -942,7 +947,8 @@
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/keel-breakwater"><span class="ar-dot" style="background:#ff956a"></span><span>Keel · 雨夜机甲</span></a><div class="ar-desc">镜头手记</div><div class="ar-meta">Blender</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#keel-breakwater" style="color:#ff956a">体验 ↗</a><a href="https://github.com/HeyMulight/keel-breakwater">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/nightfall-09"><span class="ar-dot" style="background:#7ce1c9"></span><span>夜航 09</span></a><div class="ar-desc">镜头手记</div><div class="ar-meta">Blender</div><div class="ar-links"><a href="https://heymulight.com/04-cartridge.html#nightfall-09" style="color:#7ce1c9">体验 ↗</a><a href="https://github.com/HeyMulight/nightfall-09">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-motion-lab"><span class="ar-dot" style="background:#74e5b1"></span><span>3D 腰髋练习</span></a><div class="ar-desc">动作对照与跟练</div><div class="ar-meta">Three.js</div><div class="ar-links"><a href="https://heymulight.com/mulight-motion-lab/" style="color:#74e5b1">练习 ↗</a><a href="https://github.com/HeyMulight/mulight-motion-lab">GitHub ↗</a></div></div>
-      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-editor"><span class="ar-dot" style="background:#bdf674"></span><span>沐光剪辑台</span></a><div class="ar-desc">多轨剪辑 · Windows</div><div class="ar-meta">Python</div><div class="ar-links"><a href="https://github.com/HeyMulight/mulight-editor#安装" style="color:#bdf674">安装说明 ↗</a><a href="https://github.com/HeyMulight/mulight-editor">GitHub ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-road-lab">生死 27 秒</a><div class="ar-desc">道路视角挑战</div><div class="ar-meta">Three.js</div><div class="ar-links"><a href="./mulight-road-lab/">开始挑战 ↗</a></div></div>
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/mulight-editor">沐光剪辑台</a><div class="ar-desc">Codex 剪辑 · 剪映精剪</div><div class="ar-meta">Python</div><div class="ar-links"><a href="./mulight-editor/">打开剪辑台 ↗</a></div></div>
     </div>
   </section>
 
@@ -997,9 +1003,9 @@
   </dialog>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml23';
-    import { CARTRIDGES } from './data/cartridges.js?v=ml23';
-    import { mountSwitcher } from './shared/switcher.js';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml24';
+    import { CARTRIDGES } from './data/cartridges.js?v=ml24';
+    import { mountSwitcher } from './shared/switcher.js?v=ml24';
 
     mountSwitcher('main');
 
@@ -1011,7 +1017,7 @@
     ];
 
     const FEATURED = PROJECTS.filter(p => p.featured);
-    const spotlight = ['keel-breakwater', 'nightfall-09', 'mulight-motion-lab', 'mulight-editor'];
+    const spotlight = ['mulight-editor', 'mulight-road-lab', 'mulight-sfx', 'mulight-motion-lab', 'liujing-360', 'city-forge-studio', 'keel-breakwater'];
     const featuredRank = p => spotlight.includes(p.id) ? spotlight.indexOf(p.id) : spotlight.length;
     FEATURED.sort((a,b) => featuredRank(a) - featuredRank(b));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1034,6 +1040,7 @@
       if (!soundOn) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1150,10 +1157,11 @@
       sctx.lineWidth = 3;
       sctx.beginPath();
       const cycles = 2.2 + cur.freq / 340;
+      const shape = [a => 2 * Math.asin(Math.sin(a)) / Math.PI, Math.sin, a => Math.sign(Math.sin(a)), a => 2 * (a - Math.floor(a + 0.5))][waveIdx];
       for (let x = 0; x <= w; x += 4) {
         const phase = (x / w) * Math.PI * 2 * cycles + scopePhase;
         const env = Math.sin((x / w) * Math.PI);
-        const y = h / 2 + Math.sin(phase) * (h * 0.34 * scopeEnergy * env);
+        const y = h / 2 + shape(waveIdx === 3 ? phase / (2 * Math.PI) : phase) * (h * 0.38 * (0.38 + 0.62 * scopeEnergy) * env);
         if (x === 0) sctx.moveTo(x, y);
         else sctx.lineTo(x, y);
       }
@@ -1175,23 +1183,30 @@
       pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    let pitTime = 0, pitCeiling = 0;
     function spawnPit() {
       const lang = getLang();
-      const compact = pw < 520;
+      pitTime = 0;
+      pitCeiling = document.querySelector('.pit-hud').offsetHeight - 4;
+      const compact = pw < 600;
       pctx.font = compact
         ? '700 12px "Plus Jakarta Sans", "PingFang SC", sans-serif'
         : '700 13px "Plus Jakarta Sans", "PingFang SC", sans-serif';
-      const minY = compact ? 132 : 92;
-      pitBodies = PROJECTS.map((p, i) => {
-        const label = p.stars > 0 ? `${p.title[lang]} ★${p.stars}` : p.title[lang];
-        const bw = Math.min(pw - 24, Math.max(compact ? 96 : 118, pctx.measureText(label).width + (compact ? 24 : 32)));
-        const bh = compact ? (p.featured ? 34 : 30) : (p.featured ? 42 : 36);
-        const x = 12 + ((i * 127) % Math.max(50, pw - bw - 24));
+      const minY = pitCeiling;
+      pitDrag = pitHover = null;
+      const items = compact ? [...FEATURED, ...PROJECTS.filter(p => !p.featured)] : PROJECTS;
+      const columns = Math.max(2, Math.floor((pw - 24) / (compact ? 146 : 200)));
+      const cell = (pw - 24) / columns;
+      pitBodies = items.map((p, i) => {
+        const label = p.stars > 0 && !compact ? `${p.title[lang]} ★${p.stars}` : p.title[lang];
+        const bw = Math.min(cell - 5, Math.max(compact ? 86 : 118, pctx.measureText(label).width + (compact ? 24 : 32)));
+        const bh = compact ? (p.featured ? 33 : 30) : (p.featured ? 42 : 36);
+        const x = 12 + (i % columns) * cell + (cell - bw) * 0.5;
         const y = pitZeroG
           ? minY + ((i * 49) % Math.max(80, ph - minY - 60))
-          : -20 - (i % 6) * 38 - Math.floor(i / 6) * 64;
+          : minY + 12 - Math.floor(i / columns) * (compact ? 40 : 50);
         return {
-          project: p, label, w: bw, h: bh, x, y,
+          project: p, label, w: bw, h: bh, x, y, entered: pitZeroG,
           vx: (Math.random() - 0.5) * 3.8,
           vy: pitZeroG ? (Math.random() - 0.5) * 2 : 1.5 + Math.random() * 2,
           angle: (Math.random() - 0.5) * 0.1,
@@ -1212,7 +1227,14 @@
       return null;
     }
 
+    // Let the pointer gesture finish before opening a light-dismiss dialog.
+    let pitSelection = null;
+    pitCanvas.addEventListener('click', () => {
+      if (pitSelection) openDetail(pitSelection);
+      pitSelection = null;
+    });
     pitCanvas.addEventListener('pointerdown', e => {
+      pitSelection = null;
       const pt = pitPoint(e);
       const hit = pitHit(pt);
       if (hit) {
@@ -1242,18 +1264,18 @@
       pitDrag.angle = Math.max(-0.2, Math.min(0.2, pitDrag.vx * 0.012));
       plx = pt.x; ply = pt.y;
     });
+    pitCanvas.addEventListener('pointercancel', () => { pitDrag = pitHover = null; pitCanvas.style.cursor = 'default'; });
     pitCanvas.addEventListener('pointerup', e => {
       if (pitDrag) {
         const pt = pitPoint(e);
         const dist = Math.hypot(pt.x - psx, pt.y - psy);
-        if (!pMoved || (performance.now() - pDown < 220 && dist < 16)) openDetail(pitDrag.project);
+        if (!pMoved || (performance.now() - pDown < 220 && dist < 16)) pitSelection = pitDrag.project;
       }
       pitDrag = null;
       pitCanvas.style.cursor = pitHover ? 'pointer' : 'default';
     });
 
-    function stepPit() {
-      pctx.clearRect(0, 0, pw, ph);
+    function advancePit() {
       const floorY = ph - 16;
       for (const b of pitBodies) {
         if (b !== pitDrag) {
@@ -1267,30 +1289,55 @@
           b.angle = (b.angle + b.va) * 0.96; b.va *= 0.94;
           if (b.x < 10) { b.x = 10; b.vx *= -0.6; }
           if (b.x + b.w > pw - 10) { b.x = pw - 10 - b.w; b.vx *= -0.6; }
-          if (pitZeroG && b.y < 84) { b.y = 84; b.vy *= -0.65; }
+          if (b.y >= pitCeiling || pitZeroG) b.entered = true;
+          if (b.entered && b.y < pitCeiling) { b.y = pitCeiling; b.vy = Math.abs(b.vy) * 0.65; }
           if (b.y + b.h > floorY) { b.y = floorY - b.h; b.vy *= -0.45; b.vx *= 0.9; }
         }
       }
+      // Resolve stacks from the floor up. Tall piles on narrow screens need more passes.
+      for (let pass = 0; pass < (pw < 700 ? 14 : 5); pass++) resolveStack(floorY, pass);
+    }
+    function resolveStack(floorY, pass) {
       for (let i = 0; i < pitBodies.length; i++) {
         for (let j = i + 1; j < pitBodies.length; j++) {
           const a = pitBodies[i], b = pitBodies[j];
           const dx = (a.x + a.w / 2) - (b.x + b.w / 2);
           const dy = (a.y + a.h / 2) - (b.y + b.h / 2);
-          const px = (a.w + b.w) / 2 - Math.abs(dx);
-          const py = (a.h + b.h) / 2 - Math.abs(dy);
+          const px = (a.w + b.w) / 2 + 2 - Math.abs(dx);
+          const py = (a.h + b.h) / 2 + 3 - Math.abs(dy);
           if (px > 0 && py > 0) {
             if (px < py) {
               const s = dx < 0 ? -px * 0.5 : px * 0.5;
-              if (a !== pitDrag) { a.x += s; a.vx += s * 0.12; }
-              if (b !== pitDrag) { b.x -= s; b.vx -= s * 0.12; }
+              if (a !== pitDrag) { a.x += s; if (!pass) a.vx += s * 0.12; }
+              if (b !== pitDrag) { b.x -= s; if (!pass) b.vx -= s * 0.12; }
             } else {
               const s = dy < 0 ? -py * 0.5 : py * 0.5;
-              if (a !== pitDrag) { a.y += s; a.vy *= 0.72; }
-              if (b !== pitDrag) { b.y -= s; b.vy *= 0.72; }
+              const impulse = (a.vy - b.vy) * dy < 0 ? (a.vy - b.vy) * (pass ? 0.5 : 0.59) : 0;
+              if (a !== pitDrag) { a.y += s; a.vy -= impulse; }
+              if (b !== pitDrag) { b.y -= s; b.vy += impulse; }
             }
           }
         }
       }
+      for (const b of pitBodies) {
+        if (b === pitDrag) continue;
+        b.x = Math.min(pw - 10 - b.w, Math.max(10, b.x));
+        if (b.y + b.h >= floorY) { b.y = floorY - b.h; b.vy = Math.min(0,b.vy); }
+        if (b.entered) b.y = Math.max(pitCeiling, b.y);
+      }
+    }
+    function stepPit(now) {
+      // Run fixed simulation ticks even on low frame rate displays.
+      if (!pitTime || now - pitTime > 500) pitTime = now - 17;
+      while (now - pitTime >= 1000/60) {
+        advancePit();
+        pitTime += 1000/60;
+      }
+      pctx.clearRect(0, 0, pw, ph);
+      pctx.save();
+      pctx.beginPath();
+      pctx.rect(0, pitCeiling - 3, pw, ph - pitCeiling + 3);
+      pctx.clip();
       for (const b of pitBodies) {
         pctx.save();
         pctx.translate(b.x + b.w / 2, b.y + b.h / 2);
@@ -1314,22 +1361,29 @@
           pctx.fill();
         }
         pctx.fillStyle = '#121316';
-        pctx.font = '700 13px "Plus Jakarta Sans", "PingFang SC", sans-serif';
+        pctx.font = pw < 520 ? '700 12px "Plus Jakarta Sans", sans-serif' : '700 13px "Plus Jakarta Sans", "PingFang SC", sans-serif';
         pctx.textAlign = 'center';
         pctx.textBaseline = 'middle';
-        pctx.fillText(b.label, b.project.featured ? 0 : 5, 0.5);
+        pctx.fillText(b.label, b.project.featured ? 0 : 5, 0.5, b.w - (b.project.featured ? 16 : 32));
         pctx.restore();
       }
+      pctx.restore();
     }
 
+    // Skip animations outside the viewport.
+    const inView = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const e of entries) e.isIntersecting ? inView.add(e.target) : inView.delete(e.target);
+    }, {rootMargin:'100px'});
+    for (const c of [fluidCanvas, scopeCanvas, pitCanvas]) observer.observe(c);
     function mainLoop() {
-      if (!motionPaused) {
+      requestAnimationFrame(mainLoop);
+      if (!motionPaused && inView.has(fluidCanvas)) {
         ft += 0.012;
         drawFluid();
       }
-      drawScope();
-      stepPit();
-      requestAnimationFrame(mainLoop);
+      if (inView.has(scopeCanvas)) drawScope();
+      if (inView.has(pitCanvas)) stepPit(performance.now());
     }
 
     /* ---------- RENDER UI ---------- */
@@ -1363,7 +1417,7 @@
         btn.addEventListener('click', () => {
           moodIdx = Number(btn.dataset.mood);
           drawFluid();
-          render();
+          document.querySelectorAll('.mood-pill').forEach(pill => pill.setAttribute('aria-selected', String(pill === btn)));
         });
       });
 
@@ -1371,7 +1425,7 @@
       document.getElementById('console-heading').textContent = lang === 'zh' ? '旗舰作品控制台' : 'Flagship Console Deck';
       document.getElementById('console-sub').textContent =
         lang === 'zh'
-          ? '融合硬件合成器按键与实体卡带读卡槽：点选任意卡带切换示波波形、触发音阶并启动在线体验。'
+          ? '选一盒卡带，听它的声音。点「音色」切换波形，点左侧按钮打开作品。'
           : 'Tactile hardware synth meets collectible cartridges — pick any module to audition its waveform and launch.';
       document.getElementById('oled-glow').style.background =
         `radial-gradient(circle at 88% 15%, ${cur.accent}, transparent 60%)`;
@@ -1467,7 +1521,7 @@
       document.getElementById('pit-title').textContent = lang === 'zh' ? '重力项目池 · 抓住随便甩' : 'Gravity Project Pit · Grab & Fling';
       document.getElementById('pit-sub').textContent =
         lang === 'zh'
-          ? '按住任意胶囊积木拖拽碰撞，轻点直接弹出项目详情与 Demo 入口。'
+          ? '拖住项目甩出去，或轻点查看详情。'
           : 'Drag and toss any capsule across the pit, or click one to inspect its repo and live demo.';
       document.getElementById('pit-zerog').textContent = lang === 'zh' ? (pitZeroG ? '失重：开' : '失重模式') : (pitZeroG ? 'Zero-G: On' : 'Zero-G');
       document.getElementById('pit-shake').textContent = lang === 'zh' ? '震一下' : 'Shake';
@@ -1504,7 +1558,7 @@
     }
 
     document.getElementById('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; render(); });
-    document.getElementById('sound-toggle').addEventListener('click', () => { soundOn = !soundOn; render(); });
+    document.getElementById('sound-toggle').addEventListener('click', () => { soundOn = !soundOn; if (soundOn) playTone(FEATURED.find(p => p.id === selectedFeaturedId).freq); render(); });
     document.getElementById('deck-prev').addEventListener('click', () => stepFeatured(-1));
     document.getElementById('deck-next').addEventListener('click', () => stepFeatured(1));
     document.getElementById('deck-wave').addEventListener('click', () => {
@@ -1542,6 +1596,7 @@
     resizePit();
     render();
     spawnPit();
+    drawScope();
     mainLoop();
     syncLiveStars(() => { render(); spawnPit(); });
   </script>

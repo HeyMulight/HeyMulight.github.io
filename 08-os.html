@@ -413,8 +413,8 @@
       .os-window, .finder-card, .dock-item, .os-cta { transition: none; }
     }
   </style>
-  <link rel="modulepreload" href="./data/projects.js">
-  <link rel="modulepreload" href="./shared/switcher.js">
+  <link rel="modulepreload" href="./data/projects.js?v=ml24">
+  <link rel="modulepreload" href="./shared/switcher.js?v=ml24">
 </head>
 <body>
   <header class="menubar">
@@ -504,8 +504,8 @@
   <nav class="dock" aria-label="Application dock" id="dock"></nav>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
-    import { mountSwitcher } from './shared/switcher.js';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml24';
+    import { mountSwitcher } from './shared/switcher.js?v=ml24';
 
     mountSwitcher('08');
 

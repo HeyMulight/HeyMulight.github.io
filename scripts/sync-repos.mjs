@@ -37,6 +37,13 @@ function titleCase(slug) {
     .replace(/\b\w/g, ch => ch.toUpperCase());
 }
 
+// Partial overrides (for instance, an accent alone) must work in every mode.
+function localized(value, fallback) {
+  const text = v => typeof v === 'string' ? v.trim() : '';
+  const common = text(value) || text(value?.zh) || text(value?.en);
+  return { zh: text(value?.zh) || common || fallback.zh, en: text(value?.en) || common || fallback.en };
+}
+
 async function fetchAllRepos() {
   const headers = {
     Accept: 'application/vnd.github+json',
@@ -60,23 +67,35 @@ async function fetchAllRepos() {
   return repos;
 }
 
-async function main() {
-  const curated = JSON.parse(fs.readFileSync(curatedPath, 'utf8'));
+export function buildProjects(curated, repos) {
   const excludeSet = new Set((curated.exclude || []).map(s => s.toLowerCase()));
   const overrides = curated.overrides || {};
   const minYear = Number(curated.minYear || 2026);
 
-  const repos = await fetchAllRepos();
   const projects = [];
   const usedNames = new Set();
 
   // First pass: preserve curated order for known overrides that still exist
   const byLower = new Map(repos.map(r => [r.name.toLowerCase(), r]));
   let nextNum = 1;
+  // Reserve explicit serials first, even when the entry comes later in the file.
+  const reserved = new Set(Object.values(overrides).map(o => o?.code).filter(Boolean));
+  const usedCodes = new Set();
+  let serial = 1;
+  function allocateCode(requested) {
+    let code = requested;
+    if (!code || usedCodes.has(code)) {
+      do { code = 'ML-' + String(serial++).padStart(2, '0'); }
+      while (reserved.has(code) || usedCodes.has(code));
+    }
+    usedCodes.add(code);
+    return code;
+  }
 
-  for (const [key, ov] of Object.entries(overrides)) {
+  for (const [key, override] of Object.entries(overrides)) {
+    const ov = override || {};
     const repo = byLower.get(key.toLowerCase());
-    if (!repo || repo.private) continue;
+    if (!repo || repo.private || usedNames.has(key.toLowerCase())) continue;
     const topics = (repo.topics || []).map(t => t.toLowerCase());
     if (topics.includes('hide') || topics.includes('hidden')) continue;
 
@@ -85,12 +104,15 @@ async function main() {
       ? false
       : (topics.includes('featured') || topics.includes('showcase') || Boolean(ov.featured));
 
+    const category = ['visual','game','web3','ai'].includes(ov.category) ? ov.category : detectCategory(repo);
+    const name = titleCase(repo.name) || repo.name;
+    const description = (repo.description || '').trim();
     projects.push({
       id: repo.name.toLowerCase(),
-      code: ov.code || `ML-${String(nextNum).padStart(2, '0')}`,
+      code: allocateCode(ov.code),
       name: repo.name,
-      title: ov.title,
-      category: ov.category || detectCategory(repo),
+      title: localized(ov.title, { zh: name, en: name }),
+      category,
       featured,
       stars: repo.stargazers_count || 0,
       forks: repo.forks_count || 0,
@@ -98,8 +120,8 @@ async function main() {
       updated: (repo.pushed_at || '').slice(0, 7) || '2026-01',
       accent: ov.accent || PALETTE[nextNum % PALETTE.length],
       freq: ov.freq || SCALE[nextNum % SCALE.length],
-      kind: ov.kind || defaultKind(ov.category || detectCategory(repo)),
-      desc: ov.desc,
+      kind: localized(ov.kind, defaultKind(category)),
+      desc: localized(ov.desc, { zh: description || '打开 GitHub 查看项目说明。', en: description || 'View the project on GitHub.' }),
       repoUrl: repo.html_url,
       demoUrl: (ov.demoUrl || repo.homepage || '').trim()
     });
@@ -136,7 +158,7 @@ async function main() {
     const cleanDesc = (repo.description || '').trim() || `Open-source project by ${USERNAME}.`;
     const item = {
       id: repo.name.toLowerCase(),
-      code: `ML-${String(nextNum).padStart(2, '0')}`,
+      code: allocateCode(),
       name: repo.name,
       title: { zh: titleCase(repo.name), en: titleCase(repo.name) },
       category: cat,
@@ -158,6 +180,17 @@ async function main() {
   }
 
   const finalProjects = [...autoFeatured, ...projects, ...autoRegular];
+  if (!finalProjects.some(p => p.featured) || finalProjects.some(p =>
+      !p.title.zh || !p.title.en || !p.desc.zh || !p.desc.en || !p.kind.zh || !p.kind.en ||
+      !Number.isFinite(p.freq) || p.freq <= 0 || !/^#[a-f0-9]{6}$/i.test(p.accent))) {
+    throw new Error('Invalid or missing project data. Keeping the previous catalogue.');
+  }
+  return finalProjects;
+}
+
+async function main() {
+  const curated = JSON.parse(fs.readFileSync(curatedPath, 'utf8'));
+  const finalProjects = buildProjects(curated, await fetchAllRepos());
 
   const fileContent = `// Auto-synced with GitHub repositories by .github/workflows/sync-repos.yml
 // Curated overrides live in data/curated.json
@@ -231,10 +264,10 @@ export async function syncLiveStars(onUpdate) {
 `;
 
   fs.writeFileSync(outputPath, fileContent, 'utf8');
-  console.log(`Synced ${finalProjects.length} projects (${autoFeatured.length} new featured, ${autoRegular.length} new regular).`);
+  console.log(`Synced ${finalProjects.length} projects.`);
 }
 
-main().catch(err => {
+if (path.resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) main().catch(err => {
   console.error(err);
   process.exit(1);
 });

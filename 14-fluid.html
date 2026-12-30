@@ -387,8 +387,8 @@
       .nav-links { gap: 14px; }
     }
   </style>
-  <link rel="modulepreload" href="./data/projects.js">
-  <link rel="modulepreload" href="./shared/switcher.js">
+  <link rel="modulepreload" href="./data/projects.js?v=ml24">
+  <link rel="modulepreload" href="./shared/switcher.js?v=ml24">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -435,8 +435,8 @@
   </section>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js';
-    import { mountSwitcher } from './shared/switcher.js';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml24';
+    import { mountSwitcher } from './shared/switcher.js?v=ml24';
 
     mountSwitcher('14');
 
@@ -548,7 +548,8 @@
           ? `${totals.demos} 个支持浏览器直接在线交互的作品`
           : `${totals.demos} interactive builds playable directly in browser`;
 
-      const featured = PROJECTS.filter(p => p.featured).slice(0, 6);
+      const order = ['mulight-road-lab','mulight-editor','mulight-sfx','mulight-motion-lab','liujing-360','city-forge-studio'];
+      const featured = [...new Set([...order.map(id => PROJECTS.find(p => p.id === id)), ...PROJECTS])].filter(p => p?.featured).slice(0, 6);
       document.getElementById('exhibit-list').innerHTML = featured.map(p => `
         <article class="exhibit-item">
           <div class="exhibit-art" style="background: radial-gradient(circle at 75% 22%, ${p.accent}88, transparent 60%), linear-gradient(155deg, #131826, #090c13);">

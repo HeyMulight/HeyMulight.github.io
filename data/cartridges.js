@@ -1,5 +1,15 @@
 // Order here controls the shelf. GitHub sync keeps the shared catalogue up to date.
 export const CARTRIDGES = {
+  "mulight-road-lab": {
+    "keys": "沐光实验室 生死27秒 交通安全 道路安全 斑马线 盲区 司机 视角 挑战 3D road safety blind spot",
+    "how": {
+      "zh": "在斑马线前做一次选择，暂停画面，切换到司机视角。拖动时间轴，找出行人第一次出现在视野里的瞬间。",
+      "en": "Make a choice at the crossing. Pause, switch to the driver's view and scrub until the pedestrian is visible."
+    },
+    "topics": ["road-safety", "threejs", "webgl2", "simulation"],
+    "label": {"zh":"开始挑战","en":"Start challenge"},
+    "poster": "./cartridges/mulight-road-lab.jpg"
+  },
   "keel-breakwater": {
     "keys": "机甲 巨兽 雨夜 科幻 4k 镜头 分镜 渲染 短片 电影 逐帧 breakwater mecha",
     "how": {
@@ -83,8 +93,8 @@ export const CARTRIDGES = {
   "mulight-editor": {
     "keys": "沐光剪辑台 剪映专业版 视频剪辑 视频编辑 剪辑工具 自动剪辑 多轨时间线 草稿 分轨 视频配乐 音效 配音 拟音 中文指令 监看 音频剪辑 剪辑台 Codex技能 muguang-sound sound effects multitrack timeline audio mixing",
     "how": {
-      "zh": "在 Windows 上按说明安装。生成项目后，选中一条音效，点「指令微调」，输入「往后移 0.2 秒，降低 3 dB」。核对起点和音量，再应用或撤销。",
-      "en": "Install the skill on Windows. In a generated project, select a sound effect and choose 指令微调. Enter “往后移 0.2 秒，降低 3 dB” to delay it by 0.2 s and lower it by 3 dB. Review the changes before applying."
+      "zh": "点「直接打开网页版」试剪。想让 Codex 帮忙，就复制安装指令发给它。剪好后在沐光对照改动，导入剪映继续精剪。",
+      "en": "Try the web editor or copy the install prompt into Codex. Review changes in Mulight and send the separate tracks to Jianying."
     },
     "topics": [
       "codex-skill",
@@ -103,7 +113,7 @@ export const CARTRIDGES = {
       "windows"
     ],
     "poster": "./cartridges/mulight-editor.png",
-    "guideUrl": "https://github.com/HeyMulight/mulight-editor#安装",
+    "guideUrl": "https://heymulight.com/mulight-editor/#codex",
     "downloadUrl": "https://github.com/HeyMulight/mulight-editor/archive/refs/heads/main.zip"
   },
   "hades-roguelike-release": {
