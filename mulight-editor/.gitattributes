@@ -1,0 +1,3 @@
+launch.cmd -text whitespace=cr-at-eol
+*.py text eol=lf
+*.zip -text
