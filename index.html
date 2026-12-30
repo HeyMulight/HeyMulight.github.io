@@ -6,6 +6,10 @@
   <title>Mulight — 沐光创意开源展厅</title>
   <meta name="description" content="AI 创意工程师 Mulight 的开源作品与互动实验场：WebGL2 骨骼人偶、Three.js 未来城市、6K 全景短片、独立游戏、沐光音效库与 AI Skills。" />
   <link rel="canonical" href="https://heymulight.com/" />
+  <link rel="icon" href="/favicon.ico?v=mulight1" sizes="16x16 32x32 48x48" type="image/x-icon" />
+  <link rel="icon" href="/shared/mulight-app.svg" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="apple-mobile-web-app-title" content="MULIGHT" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heymulight.com/" />
   <meta property="og:title" content="Mulight — 光影、代码与可玩的实验场" />
@@ -78,12 +82,16 @@
       gap: 20px;
     }
     .wordmark {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      min-height: 42px;
+      width: clamp(166px, 14vw, 192px);
       color: #ffffff;
       text-decoration: none;
     }
+    .wordmark img { display:block; width:100%; height:auto; }
+    .wordmark:focus-visible { outline:2px solid white; outline-offset:4px; }
     .nav-links {
       display: flex;
       align-items: center;
@@ -179,10 +187,6 @@
     .nav-links #nav-shelf {
       color:white; padding:7px 14px; border-radius:999px; background:#0e1b355c;
       border:1px solid #ffffff55; display:inline-flex; align-items:center; gap:7px;
-    }
-    #nav-shelf::before, .hero-kicker::before {
-      content:""; display:inline-block; width:19px; height:10px;
-      background:repeating-linear-gradient(112deg,#9bf6df 0 3px,transparent 3px 6px);
     }
     .nav-links #nav-shelf:hover { background:#172c43; }
     .deck-cover { width:100%; aspect-ratio:1.94; object-fit:contain; display:block; background:#0a1019; }
@@ -758,11 +762,10 @@
     @media (max-width: 560px) {
       .header-inner, .hero-inner, .section, .physics-section, .universe-footer { padding-left: 16px; padding-right: 16px; }
       .hybrid-deck { padding: 18px; border-radius: 22px; }
-      .wordmark img { display:block; width:clamp(95px,25vw,128px);height:auto; }
+      .wordmark { width:clamp(116px,35vw,158px); }
       .nav-links { gap:10px; }
       .nav-links a, .nav-links button { font-size:12px; }
       .nav-links #nav-shelf { padding:6px 9px; }
-      #nav-shelf::before { display:none; }
       .hero-kicker { font-size:10px; }
       .hero-buttons a { font-size:13px; padding:11px 15px; }
       .hero-inner { padding-block:85px 76px; }
@@ -795,7 +798,7 @@
     .hero-intro { position:relative; z-index:1; }
     .hero-kicker,.strip-heading { font:600 12px/1.4 Consolas,monospace; letter-spacing:.14em; color:#eaf3fc; }
     .hero-kicker { display:flex; align-items:center; gap:12px; color:var(--spot); }
-    .hero-kicker::before { width:24px; height:12px; background:repeating-linear-gradient(112deg,var(--spot) 0 3px,transparent 3px 6px); }
+    .hero-kicker::before { content:""; width:24px; height:2px; background:var(--spot); }
     .hero-title,html[lang="en"] .hero-title {
       font:800 clamp(46px,6.35vw,98px)/1.12 "Plus Jakarta Sans","Microsoft YaHei",system-ui,sans-serif;
       margin:22px 0; letter-spacing:-.055em; max-width:none;
@@ -895,6 +898,7 @@
       .hero-buttons .hero-cta { padding:12px 14px; }
     }
     @media(max-width:780px) {
+      .header-inner { padding:10px 5vw; }
       .hero-inner { grid-template-columns:1fr; padding:82px 5vw 86px; gap:18px; }
       .stage-art, .hero[data-work] .stage-art { grid-column:1; grid-row:1; width:100%; margin:0; height:min(50vw,290px); aspect-ratio:auto; }
       .hero[data-work="gargantua"] .stage-art { width:110%; margin-left:-5%; height:min(55.7vw,300px); }
@@ -938,7 +942,7 @@
 <body>
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="wordmark display" href="#top"><img src="./shared/mulight-white.svg" width="145" height="27" alt="MULIGHT"></a>
+      <a class="wordmark" href="#top"><img src="./shared/mulight-white.svg" width="192" height="36" alt="MULIGHT" fetchpriority="high"></a>
       <nav class="nav-links">
         <a href="./04-cartridge.html" id="nav-shelf">卡带柜</a>
         <a href="#console" id="nav-console" class="hide-sm">互动展台</a>
