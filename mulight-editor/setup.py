@@ -17,11 +17,11 @@ from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, build_opener
 
 ORIGIN = "https://heymulight.com/"
-RELEASE = "mulight-editor/6.1-600-r12/"
+RELEASE = "mulight-editor/6.1-600-r13/"
 FULL = "Mulight-6.1-600.zip"
 DIGEST = {
-    FULL: "530a7610080fa894702ee6025c59dffe50b1819327a110098d0343ecae78551a",
-    "core.zip": "8b043952d46ffd46fcce96b3c29ea16e0d286d6d47fcd382a9495576b9f58df4",
+    FULL: "e719218b6177170ec18a26984784773bbee18dd04134a3bc8fdb482160bc3e5a",
+    "core.zip": "5af79076f6db8d387920ca58ae083a76ed195e226b43b83724959b629df3d66d",
     "launch.cmd": "f5aba543b1fdb499a392f58d7e19d3e5fb5116863ef45b583a0fcfbefe4a22b4",
 }
 
@@ -82,7 +82,7 @@ def unpack(work, root, local=None):
             download(RELEASE + name, DIGEST[name], archive, 24_000_000)
     print(name, "SHA-256 OK", DIGEST[name], flush=True)
     with zipfile.ZipFile(archive) as z:
-        expected = 756 if name == FULL else 156
+        expected = 757 if name == FULL else 157
         if len(z.infolist()) != expected or sum(m.file_size for m in z.infolist()) > 240_000_000:
             raise ValueError("invalid package size")
         for item in z.infolist():
