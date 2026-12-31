@@ -1,4 +1,4 @@
-import { getLang, setLang } from '../data/projects.js?v=ml24';
+import { getLang, setLang } from '../data/projects.js?v=ml25';
 
 const UNIVERSES = [
   { id: 'main', href: './index.html', zh: '主站融合', en: 'Main Mix' },

@@ -1,5 +1,5 @@
-import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=ml24';
-import { CARTRIDGES } from '../data/cartridges.js?v=ml24';
+import { PROJECTS, getLang, setLang, syncLiveStars } from '../data/projects.js?v=ml25';
+import { CARTRIDGES } from '../data/cartridges.js?v=ml25';
 
 const order = new Map(Object.keys(CARTRIDGES).map((id, i) => [id, i]));
 const projects = PROJECTS.map(p => {
@@ -53,7 +53,7 @@ function select(p,remember=false){
  $('spec').textContent=[p.kind[lang],p.lang,p.stars?'★ '+p.stars:''].filter(Boolean).join('   /   ');
  $('desc').textContent=p.desc[lang];
  $('guide').textContent=p.how[lang];
- $('howtitle').textContent=p.category==='game'?T('第一局怎么玩','How to play'):p.id==='nightfall-09'||p.id==='keel-breakwater'?T('看哪一镜','Shot notes'):T('上手示例','Try it');
+ $('howtitle').textContent=p.category==='game'?T('第一局怎么玩','How to play'):p.id==='nightfall-09'||p.id==='keel-breakwater'||p.id==='night-guy'?T('看哪一镜','Shot notes'):T('上手示例','Try it');
  let actions=$('cta');actions.replaceChildren();
  if(p.demoUrl)actions.append(link(mobile.matches&&p.mobile?p.mobile:p.demoUrl,p.label[lang]));
  if(p.guideUrl)actions.append(link(p.guideUrl,T('安装说明','Install guide')));

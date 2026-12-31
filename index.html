@@ -808,9 +808,9 @@
     }
 
   </style>
-  <link rel="modulepreload" href="./data/projects.js?v=ml24">
-  <link rel="modulepreload" href="./shared/switcher.js?v=ml24">
-  <link rel="modulepreload" href="./data/cartridges.js?v=ml24">
+  <link rel="modulepreload" href="./data/projects.js?v=ml25">
+  <link rel="modulepreload" href="./shared/switcher.js?v=ml25">
+  <link rel="modulepreload" href="./data/cartridges.js?v=ml25">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -921,6 +921,7 @@
 
     <div class="archive-list" id="archive-list">
       <!-- Direct links remain usable when a module is slow or unavailable. -->
+      <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/night-guy"><span class="ar-dot" style="background:#ff737d"></span><span>夜凯 · 最后一击</span></a><div class="ar-desc">《火影忍者》同人重制 · 无声中字</div><div class="ar-meta">1080p</div><div class="ar-links"><a href="https://heymulight.com/night-guy/" style="color:#ff737d">观看 ↗</a><a href="https://github.com/HeyMulight/night-guy">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/human-social-copy"><span class="ar-dot" style="background:#f59e0b"></span><span>Human Social Copy</span></a><div class="ar-desc">AI 写作模块</div><div class="ar-meta">Skill / MD</div><div class="ar-links"><a href="https://github.com/HeyMulight/human-social-copy">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/ai-puppet-studio"><span class="ar-dot" style="background:#38bdf8"></span><span>AI Puppet Studio</span></a><div class="ar-desc">WEBGL2 引擎</div><div class="ar-meta">TypeScript</div><div class="ar-links"><a href="https://heymulight.com/ai-puppet-studio/" style="color:#38bdf8">体验 ↗</a><a href="https://github.com/HeyMulight/ai-puppet-studio">GitHub ↗</a></div></div>
       <div class="archive-row"><a class="ar-title" href="https://github.com/HeyMulight/city-forge-studio"><span class="ar-dot" style="background:#10b981"></span><span>City Forge 未来城市</span></a><div class="ar-desc">3D 城市沙盘</div><div class="ar-meta">Three.js</div><div class="ar-links"><a href="https://heymulight.com/city-forge-studio/" style="color:#10b981">体验 ↗</a><a href="https://github.com/HeyMulight/city-forge-studio">GitHub ↗</a></div></div>
@@ -1005,9 +1006,9 @@
   </dialog>
 
   <script type="module">
-    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml24';
-    import { CARTRIDGES } from './data/cartridges.js?v=ml24';
-    import { mountSwitcher } from './shared/switcher.js?v=ml24';
+    import { PROFILE, CATEGORIES, PROJECTS, getLang, getTotals, syncLiveStars } from './data/projects.js?v=ml25';
+    import { CARTRIDGES } from './data/cartridges.js?v=ml25';
+    import { mountSwitcher } from './shared/switcher.js?v=ml25';
 
     mountSwitcher('main');
 
@@ -1078,7 +1079,7 @@
       document.getElementById('dlg-desc').textContent = p.desc[lang];
       document.getElementById('dlg-meta').innerHTML = `<span>${p.lang}</span><span>★ ${p.stars}</span><span>${p.updated}</span>`;
       document.getElementById('dlg-actions').innerHTML = `
-        ${p.demoUrl ? `<a class="btn-primary" href="${p.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
+        ${p.demoUrl ? `<a class="btn-primary" href="${p.demoUrl}" target="_blank" rel="noreferrer">${p.id === 'night-guy' ? (lang === 'zh' ? '观看短片 ↗' : 'Watch film ↗') : (lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗')}</a>` : ''}
         ${installLink(p, lang, true)}
         <a class="${p.demoUrl || CARTRIDGES[p.id]?.guideUrl ? 'btn-ghost' : 'btn-primary'}" href="${p.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '打开 GitHub 仓库 ↗' : 'View on GitHub ↗'}</a>
       `;
@@ -1452,6 +1453,7 @@
       const lang = getLang();
       const totals = getTotals();
       const cur = FEATURED.find(p => p.id === selectedFeaturedId) || FEATURED[0];
+      const chapterFilm = cur.id === 'night-guy';
 
       document.title = lang === 'zh' ? 'Mulight — 沐光创意开源展厅' : 'Mulight — Interactive GitHub Studio';
       document.getElementById('nav-console').textContent = lang === 'zh' ? '互动展台' : 'Console';
@@ -1510,11 +1512,19 @@
       document.getElementById('oled-desc').textContent = cur.desc[lang];
       document.getElementById('oled-specs').innerHTML = `<span>${cur.lang}</span><span>★ ${cur.stars}</span><span>${cur.updated}</span>`;
       document.getElementById('oled-actions').innerHTML = `
-        ${cur.demoUrl ? `<a class="btn-primary" href="${cur.demoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗'}</a>` : ''}
+        ${cur.demoUrl ? `<a class="btn-primary" href="${cur.demoUrl}" target="_blank" rel="noreferrer">${cur.id === 'night-guy' ? (lang === 'zh' ? '观看短片 ↗' : 'Watch film ↗') : (lang === 'zh' ? '启动在线 Demo ↗' : 'Launch Demo ↗')}</a>` : ''}
         ${installLink(cur, lang, true)}
-        <a class="${cur.demoUrl || CARTRIDGES[cur.id]?.guideUrl ? 'btn-ghost' : 'btn-primary'}" href="${cur.repoUrl}" target="_blank" rel="noreferrer">${lang === 'zh' ? '查看 GitHub 源码 ↗' : 'GitHub Repo ↗'}</a>
+        <a class="${cur.demoUrl || CARTRIDGES[cur.id]?.guideUrl ? 'btn-ghost' : 'btn-primary'}" href="${cur.repoUrl}" target="_blank" rel="noreferrer">${chapterFilm ? 'GitHub ↗' : (zh ? '查看 GitHub 源码 ↗' : 'GitHub Repo ↗')}</a>
       `;
 
+      if (chapterFilm) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn-ghost';
+        button.textContent = zh ? '站内播放' : 'Play here';
+        button.onclick = () => playFilm(cur.title[lang], CARTRIDGES[cur.id].movie, CARTRIDGES[cur.id].poster);
+        document.getElementById('oled-actions').append(button);
+      }
       const trailer = projectFilms[cur.id];
       if (trailer) {
         const button = document.createElement('button');
@@ -1594,7 +1604,7 @@
           <div class="ar-desc">${p.desc[lang]}</div>
           <div class="ar-meta">${p.lang} · ★${p.stars}</div>
           <div class="ar-links">
-            ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color:${p.accent}">Demo ↗</a>` : ''}
+            ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" style="color:${p.accent}">${p.id === 'night-guy' ? (zh ? '观看' : 'Watch') : 'Demo'} ↗</a>` : ''}
             ${installLink(p, lang)}
             <a href="${p.repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>

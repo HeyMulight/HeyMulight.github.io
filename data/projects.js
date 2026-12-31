@@ -676,6 +676,33 @@ export const PROJECTS = [
     },
     "repoUrl": "https://github.com/HeyMulight/mulight-editor",
     "demoUrl": "https://heymulight.com/mulight-editor/"
+  },
+  {
+    "id": "night-guy",
+    "code": "ML-25",
+    "name": "night-guy",
+    "title": {
+      "zh": "夜凯 · 最后一击",
+      "en": "Night Guy · The Final Strike"
+    },
+    "category": "visual",
+    "featured": true,
+    "stars": 0,
+    "forks": 0,
+    "lang": "1080p",
+    "updated": "2026-12",
+    "accent": "#ff737d",
+    "freq": 783.99,
+    "kind": {
+      "zh": "同人短片 · 无声中字",
+      "en": "FAN FILM · SILENT"
+    },
+    "desc": {
+      "zh": "《火影忍者》同人重制。赤龙在迈特凯身后成形，冲刺的最后一刻，可以停下来逐帧看。全片 2 分 11 秒，无声，内嵌中文字幕。",
+      "en": "An unofficial Naruto fan remake. See the red dragon form behind Might Guy, then step through the final dash. Silent, with Chinese subtitles. 2:11."
+    },
+    "repoUrl": "https://github.com/HeyMulight/night-guy",
+    "demoUrl": "https://heymulight.com/night-guy/"
   }
 ];
 

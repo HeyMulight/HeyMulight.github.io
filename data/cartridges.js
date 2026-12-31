@@ -1,5 +1,27 @@
 // Order here controls the shelf. GitHub sync keeps the shared catalogue up to date.
 export const CARTRIDGES = {
+  "night-guy": {
+    "keys": "火影 火影忍者 夜凯 迈特凯 迈特·凯 八门遁甲 宇智波斑 赤龙 最后一击 同人 重制 动画 动漫 复刻 短片 可灵 naruto night guy might gai madara fan remake",
+    "how": {
+      "zh": "点「播放短片」直接看，或打开分章播放页，跳到 00:31 看赤龙现形。暂停后可按帧查看。",
+      "en": "Play here, or open the chapter player and jump to 00:31 for the dragon. Pause to step through the frames."
+    },
+    "topics": [
+      "naruto",
+      "night-guy",
+      "anime",
+      "fan-film",
+      "ai-animation",
+      "frame-by-frame"
+    ],
+    "label": {
+      "zh": "分章播放",
+      "en": "Chapter player"
+    },
+    "poster": "./cartridges/night-guy.jpg",
+    "movie": "https://heymulight.com/night-guy/media/night-guy.mp4",
+    "duration": "2:11"
+  },
   "mulight-road-lab": {
     "keys": "沐光实验室 生死27秒 交通安全 道路安全 斑马线 盲区 司机 视角 挑战 3D road safety blind spot",
     "how": {
