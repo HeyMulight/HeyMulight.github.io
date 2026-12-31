@@ -17,11 +17,11 @@ from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, build_opener
 
 ORIGIN = "https://heymulight.com/"
-RELEASE = "mulight-editor/6.1-600-r9/"
+RELEASE = "mulight-editor/6.1-600-r10/"
 FULL = "Mulight-6.1-600.zip"
 DIGEST = {
-    FULL: "e77f5e61045b86affc882f11f77ef27133ad223cdec83d9dfd66a9e07b011600",
-    "core.zip": "0cea4d65a7087bd3a4212d149805bbcda3873db6f0c5493a4fc8764be0f76866",
+    FULL: "6f6d831e5638a9f0e24bd67ca7ae971131d8855da2d76195900b0cfcae5f6c4e",
+    "core.zip": "8c6db0c4fef0ed3369b5f5d7ae8efc23ef1db733b5a435027db9f34d7e3b2662",
     "launch.cmd": "f5aba543b1fdb499a392f58d7e19d3e5fb5116863ef45b583a0fcfbefe4a22b4",
 }
 
@@ -31,11 +31,18 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def download(name, sha, target, limit, attempts=2):
-    url = ORIGIN + quote(name)
+MIRROR = "https://raw.githubusercontent.com/HeyMulight/HeyMulight.github.io/main/"
+OFFLINE = ORIGIN + RELEASE + "Mulight-Setup.exe"
+
+def download(name, sha, target, limit, attempts=3):
     for attempt in range(attempts):
+        # The backup host serves the same immutable version and digest.
+        base = MIRROR if attempt == 1 and name.startswith(RELEASE) else ORIGIN
+        url = base + quote(name)
+        if attempt and name.startswith(RELEASE):
+            print("网络重试", attempt+1, "/", attempts, url, flush=True)
         try:
-            with build_opener(NoRedirect).open(url, timeout=30) as response:
+            with build_opener(NoRedirect).open(url, timeout=18) as response:
                 if response.status != 200 or response.url != url:
                     raise ValueError("unexpected response")
                 h = hashlib.sha256()
@@ -51,22 +58,31 @@ def download(name, sha, target, limit, attempts=2):
         except (OSError, http.client.HTTPException, ValueError) as err:
             if attempt + 1 == attempts:
                 raise RuntimeError(f"{url} · {err}") from err
-            time.sleep(1)
+            time.sleep(1 + attempt)
 
 
-def unpack(work, root):
+def unpack(work, root, local=None):
     archive = work / "bundle.zip"
     name = FULL
-    print("官网完整包", ORIGIN + RELEASE + name, flush=True)
-    try:
-        download(RELEASE + name, DIGEST[name], archive, 100_000_000, attempts=1)
-    except RuntimeError as exc:
-        print("完整包下载失败，改用官网核心包和音效库。", exc, flush=True)
-        name = "core.zip"
-        download(RELEASE + name, DIGEST[name], archive, 24_000_000)
+    if local:
+        if not local.is_file() or local.stat().st_size>100_000_000:
+            raise ValueError("未找到完整离线包或文件过大")
+        data=local.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=DIGEST[FULL]:
+            raise ValueError("离线包校验不匹配，请选择本版本官网完整包")
+        archive.write_bytes(data)
+        print("使用本地完整包，跳过下载",flush=True)
+    else:
+        print("官网完整包", ORIGIN + RELEASE + name, flush=True)
+        try:
+            download(RELEASE + name, DIGEST[name], archive, 100_000_000)
+        except RuntimeError as exc:
+            print("完整包下载失败，改用官网核心包和音效库。", exc, flush=True)
+            name = "core.zip"
+            download(RELEASE + name, DIGEST[name], archive, 24_000_000)
     print(name, "SHA-256 OK", DIGEST[name], flush=True)
     with zipfile.ZipFile(archive) as z:
-        expected = 754 if name == FULL else 154
+        expected = 756 if name == FULL else 156
         if len(z.infolist()) != expected or sum(m.file_size for m in z.infolist()) > 240_000_000:
             raise ValueError("invalid package size")
         for item in z.infolist():
@@ -168,7 +184,13 @@ def main():
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--serve", action="store_true", help="在持续命令会话中运行面板")
     parser.add_argument("--open", action="store_true", help="只打开已装版本，跳过下载与安装")
+    pref=parser.add_mutually_exclusive_group()
+    pref.add_argument("--default-editor",action="store_true",help="添加默认剪辑偏好到对应范围 AGENTS.md")
+    pref.add_argument("--clear-default-editor",action="store_true",help="移除未修改的沐光偏好")
+    parser.add_argument("--archive",type=Path,help="从同版本完整 ZIP 离线安装并校验")
     args = parser.parse_args()
+    if args.open and (args.archive or args.default_editor or args.clear_default_editor):
+        parser.error("--open 只打开，不安装或变更偏好")
     if not args.mode and not args.open:
         parser.error("选择 --global 或 --project 安装，或用 --open 只打开已装版本")
     ws = args.workspace.resolve(strict=True)
@@ -182,13 +204,16 @@ def main():
     if args.open:
         return open_panel(ws, args.mode == "--project", env)
     if args.mode == "--global" and not writable_user(ws, env):
+        print("若宿主不允许写入，可在 Windows 浏览器下载离线安装器后双击（仅个人安装）", OFFLINE, file=sys.stderr)
         return 2
     with tempfile.TemporaryDirectory(prefix=".mulight-", dir=ws) as tmp:
         work = Path(tmp).resolve()
         root = work / "package"
-        complete(root, unpack(work, root))
+        complete(root, unpack(work, root,args.archive))
         cmd = [sys.executable, "-B", "-X", "utf8", str(root / "install.py"),
                args.mode, "--codex", "--workspace", str(ws)]
+        if args.default_editor:cmd.append("--default-editor")
+        if args.clear_default_editor:cmd.append("--clear-default-editor")
         if args.serve:
             cmd.append("--prepare-only")
         rc = subprocess.run(cmd, cwd=ws, env=env).returncode
@@ -206,5 +231,8 @@ if __name__ == "__main__":
         raise SystemExit(130)
     except (OSError, RuntimeError, ValueError, zipfile.BadZipFile) as exc:
         print("安装未完成。", exc, file=sys.stderr)
+        if sys.platform=="win32" and "--global" in sys.argv:
+            print("无需 PowerShell。浏览器下载当前用户离线安装器后双击",OFFLINE,file=sys.stderr)
+            print("备用下载 https://raw.githubusercontent.com/HeyMulight/mulight-editor/windows-setup/Mulight-Setup.exe",file=sys.stderr)
         print("离线安装说明", ORIGIN + "mulight-editor/#offline", file=sys.stderr)
         raise SystemExit(1)
