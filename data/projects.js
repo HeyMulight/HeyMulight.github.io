@@ -703,6 +703,114 @@ export const PROJECTS = [
     },
     "repoUrl": "https://github.com/HeyMulight/night-guy",
     "demoUrl": "https://heymulight.com/night-guy/"
+  },
+  {
+    "id": "mulight-cinema-skills",
+    "code": "ML-26",
+    "name": "mulight-cinema-skills",
+    "title": {
+      "zh": "Mulight Cinema Skills",
+      "en": "Mulight Cinema Skills"
+    },
+    "category": "visual",
+    "featured": false,
+    "stars": 0,
+    "forks": 0,
+    "lang": "Python",
+    "updated": "2027-01",
+    "accent": "#2dd4bf",
+    "freq": 523.25,
+    "kind": {
+      "zh": "互动视听作品",
+      "en": "INTERACTIVE"
+    },
+    "desc": {
+      "zh": "沐光影像 · 影片剪辑与 Blender 三维两套独立 Codex 技能的安装导航，保留旧版合辑和下载链接。",
+      "en": "沐光影像 · 影片剪辑与 Blender 三维两套独立 Codex 技能的安装导航，保留旧版合辑和下载链接。"
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-cinema-skills",
+    "demoUrl": ""
+  },
+  {
+    "id": "mulight-blender",
+    "code": "ML-27",
+    "name": "mulight-blender",
+    "title": {
+      "zh": "Mulight Blender",
+      "en": "Mulight Blender"
+    },
+    "category": "visual",
+    "featured": false,
+    "stars": 0,
+    "forks": 0,
+    "lang": "HTML",
+    "updated": "2027-01",
+    "accent": "#60a5fa",
+    "freq": 587.33,
+    "kind": {
+      "zh": "互动视听作品",
+      "en": "INTERACTIVE"
+    },
+    "desc": {
+      "zh": "沐光影像 · Blender 三维 Codex Skill。建模、运镜、灯光、材质、动画与渲染，附 3 部作品拆解、10 张截图和棚拍练习。",
+      "en": "沐光影像 · Blender 三维 Codex Skill。建模、运镜、灯光、材质、动画与渲染，附 3 部作品拆解、10 张截图和棚拍练习。"
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-blender",
+    "demoUrl": ""
+  },
+  {
+    "id": "mulight-film-edit",
+    "code": "ML-28",
+    "name": "mulight-film-edit",
+    "title": {
+      "zh": "Mulight Film Edit",
+      "en": "Mulight Film Edit"
+    },
+    "category": "visual",
+    "featured": false,
+    "stars": 0,
+    "forks": 0,
+    "lang": "HTML",
+    "updated": "2027-01",
+    "accent": "#84cc16",
+    "freq": 659.25,
+    "kind": {
+      "zh": "互动视听作品",
+      "en": "INTERACTIVE"
+    },
+    "desc": {
+      "zh": "沐光影像 · 影片剪辑 Codex Skill。素材筛选、节奏、声音、字幕与审片，附 3 部作品拆解、9 张截图和 2 个剪辑工具。",
+      "en": "沐光影像 · 影片剪辑 Codex Skill。素材筛选、节奏、声音、字幕与审片，附 3 部作品拆解、9 张截图和 2 个剪辑工具。"
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-film-edit",
+    "demoUrl": ""
+  },
+  {
+    "id": "mulight-voice-library",
+    "code": "ML-29",
+    "name": "mulight-voice-library",
+    "title": {
+      "zh": "Mulight Voice Library",
+      "en": "Mulight Voice Library"
+    },
+    "category": "visual",
+    "featured": false,
+    "stars": 0,
+    "forks": 0,
+    "lang": "JavaScript",
+    "updated": "2027-01",
+    "accent": "#a78bfa",
+    "freq": 698.46,
+    "kind": {
+      "zh": "互动视听作品",
+      "en": "INTERACTIVE"
+    },
+    "desc": {
+      "zh": "沐光配音库 · 18 种语言和方言的 AI 配音试听台，独立 Codex Skill，支持沐光剪辑台 A1 旁白工程 | Multilingual voice previews and voiceover tools",
+      "en": "沐光配音库 · 18 种语言和方言的 AI 配音试听台，独立 Codex Skill，支持沐光剪辑台 A1 旁白工程 | Multilingual voice previews and voiceover tools"
+    },
+    "repoUrl": "https://github.com/HeyMulight/mulight-voice-library",
+    "demoUrl": "https://heymulight.com/mulight-voice-library/"
   }
 ];
 
